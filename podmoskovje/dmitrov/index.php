@@ -1,0 +1,11 @@
+<?
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+$APPLICATION->SetPageProperty("title", "Фанера по низким ценам в Дмитрове | Fanera-OSB.ru");
+$APPLICATION->SetPageProperty("description", "Продажа фанеры , OSB, ЦСП с доставкой всех размеров в Дмитрове");
+$APPLICATION->SetTitle("Фанера по низким ценам в Дмитрове");
+?><p>
+ <img width="195" alt="Дмитров.jpg" src="/upload/medialibrary/bc1/7nfksnjyc2000n0xh23wtnb77zli8zhc.jpg" height="250" title="Дмитров.jpg" align="right">
+</p>
+<p>Больше 20 лет компания &laquo;Волга-Дон&raquo; работает над улучшением своего ассортимента и сервиса. Результатом этой работы стали &ndash; обширный <span style="text-decoration: underline;"><strong><a href="https://www.fanera-osb.ru/fanera/">ассортимент фанеры</a></strong></span>, ОСП, оргалита и ЦСП на наших складах в Подмосковье. Благодаря нашей репутации у поставщиков и производителей мы получаем возможность закупать фанеру по ценам, которые позволяют давать нашим клиентам едва ли не лучшие условия по ценам на большинство доступных спецификаций.</p>
+<p>У нас можно купить дешево оргалит, фанеру, ОСП и <strong><span style="text-decoration: underline;"><a href="https://www.fanera-osb.ru/csp-cementno-struzhechnaya-plita/">ЦСП с доставкой в Дмитров</a></span></strong>. Мы доставляем материалы собственным транспортом и буквально до дверей. Это позволяет не только уменьшить стоимость доставки, но и доставлять широкоформатную фанеру и листы ОСП.</p>
+<p><strong><span style="text-decoration: underline;"><a href="https://www.fanera-osb.ru/osb/">Купить ОСП</a></span></strong> и фанеру вы можете как через сайт (мы сделали отлично структурированный каталог, с которым работать просто и приятно) так и оформить заказ позвонив по телефонам из контактов. Мы также предоставляем консультации по выбору фанеры, ЦСП и OSB. Наши спецы подскажут какой ОСБ купить под те или иные задачи, сориентируют по цене доставки и расскажут о брендах в наличии.</p><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

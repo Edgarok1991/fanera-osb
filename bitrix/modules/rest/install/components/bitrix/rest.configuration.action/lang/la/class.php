@@ -1,0 +1,5 @@
+<?php
+$MESS["REST_CONFIGURATION_ACTION_TITLE_EXPORT"] = "Exportar";
+$MESS["REST_CONFIGURATION_ACTION_TITLE_IMPORT"] = "Importar";
+$MESS["REST_CONFIGURATION_ACTION_TITLE_LOAD_MARKETPLACE_2"] = "Publique su solución CRM preestablecida en Bitrix24.Market";
+$MESS["REST_CONFIGURATION_ACTION_TITLE_LOAD_MARKETPLACE_2_MSGVER_1"] = "Publique su solución CRM predeterminada en Bitrix24 Market";

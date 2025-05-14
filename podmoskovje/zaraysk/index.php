@@ -1,0 +1,11 @@
+<?
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+$APPLICATION->SetPageProperty("title", "Фанера по низким ценам в Зарайске | Fanera-OSB.ru");
+$APPLICATION->SetPageProperty("description", "Продажа фанеры , OSB, ЦСП с доставкой всех размеров в Зарайске");
+$APPLICATION->SetTitle("Фанера по низким ценам в Зарайске");
+?><p>
+ <img width="200" alt="Зарайск.jpg" src="/upload/medialibrary/d28/ooufs9ve6vtoee1k2i14neoviyxopq4z.jpg" height="250" title="Зарайск.jpg" align="right">
+</p>
+<p>
+<p>На сайте <a href="http://www.fanera-osb.ru">www.fanera-osb.ru</a> вы найдете все необходимое для того, чтобы <strong><span style="text-decoration: underline;"><a href="https://www.fanera-osb.ru/osb/">купить ОСП</a></span></strong>, ЦСП или оргалит, а также оформить заявку на OSB с доставкой в Зарайск. Мы выложили все имеющиеся на складах материалы на сайт и сформировали из них удобный каталог. С помощью простого фильтра можно найти и купить ЦСП, ОСП, фанеру и другие древесно-плитные материалы. Мы следим за тем, чтобы на сайте был не только актуальный ассортимент, но и цены.</p>
+<p>Если вам нужна дешево <strong><span style="text-decoration: underline;"><a href="https://www.fanera-osb.ru/fanera/">фанера</a></span></strong> и вы сомневаетесь какую купить с доставкой в Зарайск &ndash; обращайтесь за консультациями к нашим специалистам. В компании ООО &laquo;Волга-Дон&raquo; работают настоящие профессионалы своего дела и они с радостью помогут вам определиться с оптимальными по цене и качеству вариантами. Мы не делаем различий между оптом и розницей, хотите ли вы дешево купить оргалит, оформить доставку на ламинированную фанеру или закупить оптовую партию ЦСП &ndash; вы всегда можете рассчитывать на квалифицированную помощь в выборе и быструю доставку. По наличию можно также <strong><span style="text-decoration: underline;"><a href="https://www.fanera-osb.ru/dvp-orgalit/">купить ДВП</a></span></strong>, заказать доставку OSB в Зарайск и распил любых материалов под нужные вам размеры.</p><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

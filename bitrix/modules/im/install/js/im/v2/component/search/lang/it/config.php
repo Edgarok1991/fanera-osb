@@ -1,0 +1,6 @@
+<?php
+$MESS["IM_SEARCH_SECTION_CHAT_PARTICIPANTS"] = "Membri della chat";
+$MESS["IM_SEARCH_SECTION_DEPARTMENTS"] = "Reparti";
+$MESS["IM_SEARCH_SECTION_RECENT"] = "Ricerca recente";
+$MESS["IM_SEARCH_SECTION_TITLE_SHOW_MORE"] = "Mostra altro";
+$MESS["IM_SEARCH_SECTION_USERS_AND_CHATS"] = "Utenti e chat";

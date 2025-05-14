@@ -1,0 +1,6 @@
+<?php
+$MESS["IM_SEARCH_SECTION_CHAT_PARTICIPANTS"] = "Członkowie czatu";
+$MESS["IM_SEARCH_SECTION_DEPARTMENTS"] = "Działy";
+$MESS["IM_SEARCH_SECTION_RECENT"] = "Ostatnie wyszukiwanie";
+$MESS["IM_SEARCH_SECTION_TITLE_SHOW_MORE"] = "Pokaż więcej";
+$MESS["IM_SEARCH_SECTION_USERS_AND_CHATS"] = "Użytkownicy i czaty";

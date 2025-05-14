@@ -1,0 +1,364 @@
+php_flag display_errors on
+
+Options -Indexes 
+ErrorDocument 404 /404.php
+
+RewriteCond %{HTTP_HOST} ^www\.(.*) [NC] # Если есть www в начале домена
+RewriteRule ^(.*)$ https://fanera-osb.ru/$1 [R=301,L]  #Подставляем адрес без www и протокол  https  
+
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} \.html$
+RewriteRule ^(.*)\.html$ $1/ [R=301,L]
+
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !(.*)/$
+RewriteRule ^(.*[^/])$ $1/ [L,R=301]
+
+<IfModule mod_php.c>
+  php_flag session.use_trans_sid off
+</IfModule>
+
+<IfModule mod_php7.c>
+  php_flag session.use_trans_sid off
+  php_value max_input_vars 10000
+</IfModule>
+
+<IfModule mod_headers.c>
+	<FilesMatch "\.(js|css|txt)$">
+		Header set Cache-Control "max-age=604800"
+	</FilesMatch>
+	<FilesMatch "\.(flv|swf|ico|gif|jpg|jpeg|png)$">
+		Header set Cache-Control "max-age=2592000"
+	</FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  Options +FollowSymLinks
+  RewriteEngine On
+			
+	# ASPRO_ROBOTS Serve robots.txt with robots.php only if the latter exists
+	RewriteCond %{REQUEST_FILENAME} robots.txt
+	RewriteCond %{DOCUMENT_ROOT}/robots.php -f
+	RewriteRule ^(.*)$ /robots.php [L]
+   
+ #Redirect list
+Redirect 301 /fanera/f/sel_pw_property-vlagostoykaya/ https://fanera-osb.ru/fanera/f/svoystva_materiala_vlagostoykaya/
+Redirect 301 /fanera/f/sel_pw_purpose-dlya_opalubki/ https://fanera-osb.ru/fanera/f/primenenie_dlya_opalubki/
+Redirect 301 /fanera/f/country-rossiya/ https://fanera-osb.ru/fanera/f/strana_proizvodstva_rossiya/
+Redirect 301 /fanera/f/country-kitay/ https://fanera-osb.ru/fanera/
+Redirect 301 /fanera/f/sel_pw_material-berezovaya/ https://fanera-osb.ru/fanera/fsf/beryozovaya/
+Redirect 301 /fanera/f/sel_pw_grade-stroitelnaya/ https://fanera-osb.ru/fanera/f/sort_fanery_stroitelnaya/
+Redirect 301 /fanera/f/sel_pw_material-khvoynaya/ https://fanera-osb.ru/fanera/fsf/khvoynaya/
+Redirect 301 /fanera/f/sel_thickness-3_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_3_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-3_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_3_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-3_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_3_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_thickness-4_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_4_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-4_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_4_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-4_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_4_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-4_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_4_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-4_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_4_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_thickness-6_5_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_5_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-6_5_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_5_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_thickness-6_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-6_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-6_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-6_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-6_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-6_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_mm/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_thickness-7_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_7_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-7_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_7_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_thickness-8_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_8_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-8_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_8_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-8_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_8_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_thickness-9_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_9_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-9_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_9_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-9_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_9_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-9_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_9_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-9_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_9_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-9_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_9_mm/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_thickness-10_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_10_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-10_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_10_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-10_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_10_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-10_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_10_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_thickness-12_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_12_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-12_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_12_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-12_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_12_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-12_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_12_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-12_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_12_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-12_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_12_mm/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_thickness-15_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_15_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-15_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_15_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-15_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_15_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-15_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_15_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-15_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_15_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-15_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_15_mm/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_thickness-18_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_18_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-18_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_18_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-18_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_18_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-18_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_18_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-18_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_18_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-18_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_18_mm/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_thickness-20_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_20_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-20_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_20_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-20_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_20_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_thickness-21_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_21_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-21_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_21_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-21_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_21_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-21_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_21_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-21_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_21_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-21_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_21_mm/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_thickness-24_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_24_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/sel_thickness-24_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_24_mm/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/sel_thickness-24_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_24_mm/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-24_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_24_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-24_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_24_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-24_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_24_mm/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_thickness-27_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_27_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-27_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_27_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-27_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_27_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-27_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_27_mm/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_thickness-30_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_30_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-30_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_30_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-30_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_30_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-30_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_30_mm/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_thickness-35_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_35_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-35_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_35_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-35_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_35_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-35_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_35_mm/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_thickness-40_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_40_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/sel_thickness-40_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_40_mm/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/sel_thickness-40_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_40_mm/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/sel_thickness-40_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_40_mm/format_fanery_3000_1500_mm/
+Redirect 301 /osb/f/sel_brand-murom/ https://fanera-osb.ru/osb/f/brend_murom/
+Redirect 301 /osb/f/sel_brand-kronospan/ https://fanera-osb.ru/osb/f/brend_kronoshpan_kronospan/
+Redirect 301 /osb/f/country-rossiya/ https://fanera-osb.ru/osb/
+Redirect 301 /osb/f/country-rossiya/sel_brand-kronospan/ https://fanera-osb.ru/osb/f/brend_kronoshpan_kronospan/
+Redirect 301 /osb/f/country-rossiya/sel_brand-kronospan/sel_osb_type-osb_3/ https://fanera-osb.ru/osb/f/brend_kronoshpan_kronospan/
+Redirect 301 /osb/f/country-belarus/sel_brand-kronospan/ https://fanera-osb.ru/osb/f/brend_kronoshpan_kronospan/
+Redirect 301 /osb/f/country-belarus/sel_brand-kronospan/sel_osb_type-osb_3/ https://fanera-osb.ru/osb/f/brend_kronoshpan_kronospan/
+Redirect 301 /osb/f/country-belarus/ https://fanera-osb.ru/osb/
+Redirect 301 /osb/f/country-belarus/sel_brand-kronospan/sel_osb_type-osb_4/ https://fanera-osb.ru/osb/f/brend_kronoshpan_kronospan/
+Redirect 301 /osb/f/sel_brand-kalevala/ https://fanera-osb.ru/osb/f/brend_kalevala/
+Redirect 301 /osb/f/sel_brand-taleon/ https://fanera-osb.ru/osb/f/brend_talion_ultralam/
+Redirect 301 /tolshchina-osb/ https://fanera-osb.ru/articles/osb/tolshchina-osb/
+Redirect 301 /osb-paneli-na-pol/ https://fanera-osb.ru/articles/osb/osb-paneli-na-pol/
+Redirect 301 /pravilno-ulozhit-osb-na-pol/ https://fanera-osb.ru/articles/osb/pravilno-ulozhit-osb-na-pol/
+Redirect 301 /nastil-pola-iz-osb/ https://fanera-osb.ru/articles/osb/nastil-pola-iz-osb/
+Redirect 301 /fanera-osb-dlya-pola/ https://fanera-osb.ru/articles/osb/fanera-osb-dlya-pola/
+Redirect 301 /obreshetka-pola-pod-osb/ https://fanera-osb.ru/articles/osb/obreshetka-pola-pod-osb/
+Redirect 301 /chem-pokryt-osb/ https://fanera-osb.ru/articles/osb/chem-pokryt-osb/
+Redirect 301 /primenenie-osb-dlya-pola/ https://fanera-osb.ru/articles/osb/primenenie-osb-dlya-pola/
+Redirect 301 /kak-lakirovat-pol-iz-osb/ https://fanera-osb.ru/articles/osb/kak-lakirovat-pol-iz-osb/
+Redirect 301 /kak-sdelat-pokrytie-dlya-pola-iz-osb/ https://fanera-osb.ru/articles/osb/kak-sdelat-pokrytie-dlya-pola-iz-osb/
+Redirect 301 /chem-krasit-osb-na-polu/ https://fanera-osb.ru/articles/osb/chem-krasit-osb-na-polu/
+Redirect 301 /ukladka-osb-na-staryy-pol/ https://fanera-osb.ru/articles/osb/ukladka-osb-na-staryy-pol/
+Redirect 301 /chistovoy-pol-iz-osb-plity/ https://fanera-osb.ru/articles/osb/chistovoy-pol-iz-osb-plity/
+Redirect 301 /nalivnoy-pol-na-osb/ https://fanera-osb.ru/articles/osb/nalivnoy-pol-na-osb/
+Redirect 301 /kreplenie-osb-na-pol/ https://fanera-osb.ru/articles/osb/kreplenie-osb-na-pol/
+Redirect 301 /osb-iz-severnoy-ameriki/ https://fanera-osb.ru/articles/osb/osb-iz-severnoy-ameriki/
+Redirect 301 /chto-takoe-osb-plity/ https://fanera-osb.ru/articles/osb/chto-takoe-osb-plity/
+Redirect 301 /analiz-rynka-osb/ https://fanera-osb.ru/articles/osb/analiz-rynka-osb/
+Redirect 301 /razvitie-tekhnologii-proizvodstva-plit-osb/ https://fanera-osb.ru/articles/osb/razvitie-tekhnologii-proizvodstva-plit-osb/
+Redirect 301 /probkovyy-dizayner/ https://fanera-osb.ru/articles/osb/probkovyy-dizayner/
+Redirect 301 /osb-i-okruzhayushchaya-sreda/ https://fanera-osb.ru/articles/osb/osb-i-okruzhayushchaya-sreda/
+Redirect 301 /fiziko-tekhnicheskie-kharakteristiki-plit-osb/ https://fanera-osb.ru/articles/osb/fiziko-tekhnicheskie-kharakteristiki-plit-osb/
+Redirect 301 /kolichestvo-listov-i-razmery/ https://fanera-osb.ru/articles/osb/kolichestvo-listov-i-razmery/
+Redirect 301 /usloviya-transportirovki-i-khraneniya-osb/ https://fanera-osb.ru/articles/osb/usloviya-transportirovki-i-khraneniya-osb/
+Redirect 301 /novaya-osb-tekhnologiya/ https://fanera-osb.ru/articles/osb/novaya-osb-tekhnologiya/
+Redirect 301 /orientirovanno-struzhechnaya-plita-osb-3/ https://fanera-osb.ru/articles/osb/orientirovanno-struzhechnaya-plita-osb-3/
+Redirect 301 /informatsiya-dlya-skachivaniya/ https://fanera-osb.ru/articles/osb/informatsiya-dlya-skachivaniya/
+Redirect 301 /novyy-ognestoykiy-produkt-ot-kronoply/ https://fanera-osb.ru/articles/osb/novyy-ognestoykiy-produkt-ot-kronoply/
+Redirect 301 /standart-osp-plit-csa-o325/ https://fanera-osb.ru/articles/osb/standart-osp-plit-csa-o325/
+Redirect 301 /amerikanskiy-standart-osb-plit-ps-2/ https://fanera-osb.ru/articles/osb/amerikanskiy-standart-osb-plit-ps-2/
+Redirect 301 /amerikanskiy-standart-ps-2/ https://fanera-osb.ru/articles/osb/amerikanskiy-standart-ps-2/
+Redirect 301 /proizvodstvo-osb-plit-v-rossii/ https://fanera-osb.ru/articles/osb/proizvodstvo-osb-plit-v-rossii/
+Redirect 301 /proizvodstvo-osp-v-rossii/ https://fanera-osb.ru/articles/osb/proizvodstvo-osp-v-rossii/
+Redirect 301 /proizvodstvo-osb-osp-v-rossii/ https://fanera-osb.ru/articles/osb/proizvodstvo-osb-osp-v-rossii/
+Redirect 301 /osb-v-chaykovskom/ https://fanera-osb.ru/articles/osb/osb-v-chaykovskom/
+Redirect 301 /nemetskiy-biznes-zainteresovan-v-uralskikh-osb/ https://fanera-osb.ru/articles/osb/nemetskiy-biznes-zainteresovan-v-uralskikh-osb/
+Redirect 301 /novyy-zavod-po-proizvodstvu-osb/ https://fanera-osb.ru/articles/osb/novyy-zavod-po-proizvodstvu-osb/
+Redirect 301 /proekt-stroitelstva-zavoda-osp-v-rossii/ https://fanera-osb.ru/articles/osb/proekt-stroitelstva-zavoda-osp-v-rossii/
+Redirect 301 /proekt-syktyvkarskogo-zavoda-osb/ https://fanera-osb.ru/articles/osb/proekt-syktyvkarskogo-zavoda-osb/
+Redirect 301 /sroki-realizatsii-proekta-po-pererabotke-drevesiny-v-vologde/ https://fanera-osb.ru/articles/osb/sroki-realizatsii-proekta-po-pererabotke-drevesiny-v-vologde/
+Redirect 301 /oris-perenosit-proekt-v-permskiy-kray/ https://fanera-osb.ru/articles/osb/oris-perenosit-proekt-v-permskiy-kray/
+Redirect 301 /novyy-zavod-po-proizvodstvu-osb-v-evrope/ https://fanera-osb.ru/articles/osb/novyy-zavod-po-proizvodstvu-osb-v-evrope/
+Redirect 301 /v-zavod-osb-kalevala-vlozhat-10-mlrd-rubley/ https://fanera-osb.ru/articles/osb/v-zavod-osb-kalevala-vlozhat-10-mlrd-rubley/
+Redirect 301 /novyy-zavod-osb-v-tomskoy-oblasti/ https://fanera-osb.ru/articles/osb/novyy-zavod-osb-v-tomskoy-oblasti/
+Redirect 301 /novyy-vneshniy-vid-osb/ https://fanera-osb.ru/articles/osb/novyy-vneshniy-vid-osb/
+Redirect 301 /krono-swiss-predstavila-novyy-logotip-kontserna/ https://fanera-osb.ru/articles/osb/krono-swiss-predstavila-novyy-logotip-kontserna/
+Redirect 301 /fanera-ili-osb-na-pol/ https://fanera-osb.ru/articles/info/fanera-ili-osb-na-pol/
+Redirect 301 /materialy-osb-csp-na-pol/ https://fanera-osb.ru/articles/info/materialy-osb-csp-na-pol/
+Redirect 301 /osb-plita-vred-dlya-zdorovya-cheloveka/ https://fanera-osb.ru/articles/info/osb-plita-vred-dlya-zdorovya-cheloveka/
+Redirect 301 /slovar-terminov/ https://fanera-osb.ru/articles/info/slovar-terminov/
+Redirect 301 /sravnenie-plit-osb-i-fanery/ https://fanera-osb.ru/articles/info/sravnenie-plit-osb-i-fanery/
+Redirect 301 /krupneyshaya-v-mire-ustanovka-dlya-proizvodstva-plit-osb/ https://fanera-osb.ru/articles/prochee/krupneyshaya-v-mire-ustanovka-dlya-proizvodstva-plit-osb/
+Redirect 301 /iz-chego-sostoit-laminat/ https://fanera-osb.ru/articles/prochee/iz-chego-sostoit-laminat/
+Redirect 301 /napolnye-pokrytiya-laminat-ili-linoleum/ https://fanera-osb.ru/articles/prochee/napolnye-pokrytiya-laminat-ili-linoleum/
+Redirect 301 /informatsiya-o-osb-osp/ https://fanera-osb.ru/articles/prochee/informatsiya-o-osb-osp/
+Redirect 301 /standarty-csa-o325-csa-o437/ https://fanera-osb.ru/articles/prochee/standarty-csa-o325-csa-o437/
+Redirect 301 /standart-en-12872/ https://fanera-osb.ru/articles/prochee/standart-en-12872/
+Redirect 301 /standart-en-12-369/ https://fanera-osb.ru/articles/prochee/standart-en-12-369/
+Redirect 301 /standart-en-300/ https://fanera-osb.ru/articles/prochee/standart-en-300/
+Redirect 301 /obustroystvo-proizvodstva-osb/ https://fanera-osb.ru/articles/prochee/obustroystvo-proizvodstva-osb/
+Redirect 301 /kupit-osb/ https://fanera-osb.ru/articles/prochee/kupit-osb/
+Redirect 301 /izmeritelnaya-video-sistema/ https://fanera-osb.ru/articles/prochee/izmeritelnaya-video-sistema/
+Redirect 301 /razmery-fanery/ https://fanera-osb.ru/articles/fanera/razmery-fanery/
+Redirect 301 /ekspluatatsiya-osb-kronospan/ https://fanera-osb.ru/articles/osb/rukovodstvo-po-ekspluatatsii-plit-osb-kompanii-kronospan/
+Redirect 301 /kak-delaetsya-obreshetka-pod-osb-dlya-sten/ https://fanera-osb.ru/articles/osb/kak-delaetsya-obreshetka-pod-osb-dlya-sten/
+Redirect 301 /kak-i-chem-zadelyvat-shvy-osb-na-polu/ https://fanera-osb.ru/articles/osb/kak-i-chem-zadelyvat-shvy-osb-na-polu/
+Redirect 301 /kakov-dolzhen-byt-shag-lag-dlya-pola-iz-osp/ https://fanera-osb.ru/articles/osb/kakov-dolzhen-byt-shag-lag-dlya-pola-iz-osp/
+Redirect 301 /kakoy-tolshchiny-nuzhna-osb-na-steny-karkasnogo-doma/ https://fanera-osb.ru/articles/osb/kakoy-tolshchiny-nuzhna-osb-na-steny-karkasnogo-doma/
+Redirect 301 /kakoy-tolshchiny-osb-stelit-na-kryshu/ https://fanera-osb.ru/articles/osb/kakoy-tolshchiny-osb-stelit-na-kryshu/
+Redirect 301 /kak-rasschitat-kolichestvo-plit-osb-na-steny/ https://fanera-osb.ru/articles/osb/kak-rasschitat-kolichestvo-plit-osb-na-steny/
+Redirect 301 /kak-rasschitat-osp-na-pol/ https://fanera-osb.ru/articles/osb/kak-rasschitat-osp-na-pol/
+Redirect 301 /kleim-osb-na-pol/ https://fanera-osb.ru/articles/osb/kleim-osb-na-pol/
+Redirect 301 /kreplenie-plit-osb-na-steny/ https://fanera-osb.ru/articles/osb/kreplenie-plit-osb-na-steny/
+Redirect 301 /montaz-osb-kronospan/ https://fanera-osb.ru/articles/osb/rukovodstvo-po-montazhu-plit-osb-kompanii-kronospan/
+Redirect 301 /osb-kronospan/ https://fanera-osb.ru/articles/osb/proizvoditel-osb-plit-kronospan/
+Redirect 301 /osb-na-pol-garazha/ https://fanera-osb.ru/articles/osb/osb-na-pol-garazha/
+Redirect 301 /podlozhka-pod-osb-na-pol/ https://fanera-osb.ru/articles/osb/podlozhka-pod-osb-na-pol/
+Redirect 301 /pol-na-balkone-iz-osb/ https://fanera-osb.ru/articles/osb/pol-na-balkone-iz-osb/
+Redirect 301 /stena-iz-osb-i-penoplasta-sip-panel/ https://fanera-osb.ru/articles/osb/stena-iz-osb-i-penoplasta-sip-panel/
+Redirect 301 /uteplenie-sten-iz-osb/ https://fanera-osb.ru/articles/osb/uteplenie-sten-iz-osb/
+Redirect 301 /csp-cementno-struzhechnaya-plita/f/sel_pw_property-vlagostoykaya/ https://fanera-osb.ru/csp-cementno-struzhechnaya-plita/
+Redirect 301 /csp-cementno-struzhechnaya-plita/f/sel_thickness-10_mm/ https://fanera-osb.ru/csp-cementno-struzhechnaya-plita/
+Redirect 301 /dsp-vlagostoykaya-quick-deck/f/sel_thickness-22_mm/ https://fanera-osb.ru/dsp-vlagostoykaya-quick-deck/
+Redirect 301 /fanera/f/sel_pw_kind-fsf/ https://fanera-osb.ru/fanera/fsf/
+Redirect 301 /fanera/f/sel_pw_property-vodostoykaya/ https://fanera-osb.ru/fanera/f/svoystva_materiala_vodostoykaya/
+Redirect 301 /fanera/f/sel_pw_purpose-dlya_krovli/ https://fanera-osb.ru/fanera/f/primenenie_osnovanie_pod_krovlyu/
+Redirect 301 /fanera/f/sel_pw_purpose-dlya_lazernoy_rezki/ https://fanera-osb.ru/fanera/f/primenenie_dlya_lazernoy_rezki/
+Redirect 301 /fanera/f/sel_pw_size-1525_1525/ https://fanera-osb.ru/fanera/f/format_fanery_1525_1525_mm/
+Redirect 301 /fanera/f/sel_pw_size-2000_1220/ https://fanera-osb.ru/fanera/f/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2440_1220/ https://fanera-osb.ru/fanera/f/format_fanery_2440_1220_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1250/ https://fanera-osb.ru/fanera/f/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-2500_1500/ https://fanera-osb.ru/fanera/f/format_fanery_2500_1250_mm/
+Redirect 301 /fanera/f/sel_pw_size-3000_1500/ https://fanera-osb.ru/fanera/f/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_pw_size-3050_1525/ https://fanera-osb.ru/fanera/f/format_fanery_3000_1500_mm/
+Redirect 301 /fanera/f/sel_pw_size-760_760/ https://fanera-osb.ru/fanera/f/format_fanery_760_760_mm/
+Redirect 301 /fanera/f/sel_vendor-sveza/ https://fanera-osb.ru/fanera/f/brend_sveza/
+Redirect 301 /fanera/fk/f/sel_thickness-10_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_10_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-12_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_12_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-15_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_15_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-18_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_18_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-20_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_20_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-21_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_21_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-24_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_24_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-3_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_3_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-35_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_35_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-4_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_4_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-40_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_40_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-6_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-8_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_8_mm/vid_fk/
+Redirect 301 /fanera/fk/f/sel_thickness-9_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_9_mm/vid_fk/
+Redirect 301 /fanera/fsf/f/sel_pw_grade-sort_1_2/ https://fanera-osb.ru/fanera/fsf/beryozovaya/1-2/
+Redirect 301 /fanera/fsf/f/sel_pw_grade-sort_2_2/ https://fanera-osb.ru/fanera/fsf/beryozovaya/2-2/
+Redirect 301 /fanera/fsf/f/sel_pw_grade-sort_2_3/ https://fanera-osb.ru/fanera/fsf/beryozovaya/2-3/
+Redirect 301 /fanera/fsf/f/sel_pw_grade-sort_3_3/ https://fanera-osb.ru/fanera/fsf/beryozovaya/3-3/
+Redirect 301 /fanera/fsf/f/sel_pw_grade-sort_4_4/ https://fanera-osb.ru/fanera/fsf/beryozovaya/4-4/
+Redirect 301 /fanera/fsf/f/sel_pw_size-2440_1220/ https://fanera-osb.ru/fanera/f/format_fanery_2440_1220_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_pw_size-2500_1250/ https://fanera-osb.ru/fanera/f/format_fanery_2500_1250_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_pw_size-3000_1500/ https://fanera-osb.ru/fanera/f/format_fanery_3000_1500_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-12_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_12_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-15_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_15_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-18_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_18_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-21_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_21_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-24_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_24_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-27_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_27_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-30_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_30_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-35_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_35_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-4_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_4_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-40_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_40_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-6_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf/f/sel_thickness-9_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_9_mm/vid_fsf_berezovaya/
+Redirect 301 /fanera/fsf-beryozovaya/ https://fanera-osb.ru/fanera/fsf/beryozovaya/
+Redirect 301 /fanera/fsf-khvoynaya/ https://fanera-osb.ru/fanera/fsf/khvoynaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_pw_purpose-dlya_opalubki/ https://fanera-osb.ru/fanera/f/primenenie_dlya_opalubki/
+Redirect 301 /fanera/laminirovannaya/f/sel_pw_size-3000_1500/ https://fanera-osb.ru/fanera/f/format_fanery_3000_1500_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_pw_surface-riflenaya_setka/ https://fanera-osb.ru/fanera/f/poverkhnost_riflenaya_setka/
+Redirect 301 /fanera/laminirovannaya/f/sel_thickness-12_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_12_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_thickness-15_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_15_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_thickness-18_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_18_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_thickness-21_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_21_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_thickness-24_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_24_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_thickness-27_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_27_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_thickness-30_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_30_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_thickness-40_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_40_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_thickness-6_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_6_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_thickness-9_mm/ https://fanera-osb.ru/fanera/f/tolshchina_fanery_9_mm/vid_laminirovannaya/
+Redirect 301 /fanera/laminirovannaya/f/sel_vendor-sveza/ https://fanera-osb.ru/fanera/f/brend_sveza/
+Redirect 301 /osb/f/sel_osb_type-osb_4/ https://fanera-osb.ru/articles/osb/plity-osb-4/
+Redirect 301 /osb/f/sel_place-dlya_krovli/ https://fanera-osb.ru/osb/f/primenenie_osnovanie_pod_krovlyu/
+Redirect 301 /osb/f/sel_place-dlya_naruzhnoy_otdelki/ https://fanera-osb.ru/osb/f/primenenie_na_steny/
+Redirect 301 /osb/f/sel_place-dlya_opalubki/ https://fanera-osb.ru/osb/f/primenenie_dlya_upakovki/
+Redirect 301 /osb/f/sel_place-na_pol/ https://fanera-osb.ru/osb/f/primenenie_na_pol/
+Redirect 301 /osb/f/sel_prop-shpuntovannaya/ https://fanera-osb.ru/osb/
+Redirect 301 /osb/f/sel_prop-vlagostoykaya/ https://fanera-osb.ru/osb/
+Redirect 301 /osb/f/sel_size-1220x2440/ https://fanera-osb.ru/osb/f/format_osb_1220_2440_mm/
+Redirect 301 /osb/f/sel_size-1250x2500/ https://fanera-osb.ru/osb/f/format_osb_1250_2500_mm/
+Redirect 301 /osb/f/sel_size-1250x2800/ https://fanera-osb.ru/osb/f/format_osb_1250_2800_mm/
+Redirect 301 /osb/f/sel_thickness-12_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_12_mm/
+Redirect 301 /osb/f/sel_thickness-15_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_15_mm/
+Redirect 301 /osb/f/sel_thickness-18_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_18_mm/
+Redirect 301 /osb/f/sel_thickness-20_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_20_mm/
+Redirect 301 /osb/f/sel_thickness-22_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_22_mm/
+Redirect 301 /osb/f/sel_thickness-25_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_25_mm/
+Redirect 301 /osb/f/sel_thickness-30_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_30_mm/
+Redirect 301 /osb/f/sel_thickness-32_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_32_mm/
+Redirect 301 /osb/f/sel_thickness-35_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_35_mm/
+Redirect 301 /osb/f/sel_thickness-40_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_40_mm/
+Redirect 301 /osb/f/sel_thickness-6_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_6_mm/
+Redirect 301 /osb/f/sel_thickness-8_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_8_mm/
+Redirect 301 /osb/f/sel_thickness-9_mm/ https://fanera-osb.ru/osb/f/tolshchina_osb_9_mm/
+Redirect 301 /fanera/f/vid_fk/sort_fanery_sort_1_1/ https://fanera-osb.ru/fanera/fk/1-1/
+Redirect 301 /fanera/f/vid_fk/sort_fanery_sort_1_2/ https://fanera-osb.ru/fanera/fk/1-2/
+Redirect 301 /fanera/f/vid_fk/sort_fanery_sort_2_2/ https://fanera-osb.ru/fanera/fk/2-2/
+Redirect 301 /fanera/f/vid_fk/sort_fanery_sort_2_3/ https://fanera-osb.ru/fanera/fk/2-3/
+Redirect 301 /fanera/f/vid_fk/sort_fanery_sort_2_4/ https://fanera-osb.ru/fanera/fk/2-4/
+Redirect 301 /fanera/f/vid_fk/sort_fanery_sort_3_3/ https://fanera-osb.ru/fanera/fk/3-3/
+Redirect 301 /fanera/f/vid_fk/sort_fanery_sort_3_4/ https://fanera-osb.ru/fanera/fk/3-4/
+Redirect 301 /fanera/f/vid_fk/sort_fanery_sort_4_4/ https://fanera-osb.ru/fanera/fk/4-4/
+Redirect 301 /fanera/f/vid_fk/sort_fanery_sort_stroitelnaya/ https://fanera-osb.ru/fanera/fk/stroitelnaya/
+Redirect 301 /fanera/f/vid_fsf_berezovaya/sort_fanery_sort_1_2/ https://fanera-osb.ru/fanera/fsf/beryozovaya/1-2/
+Redirect 301 /fanera/f/vid_fsf_berezovaya/sort_fanery_sort_2_2/ https://fanera-osb.ru/fanera/fsf/beryozovaya/2-2/
+Redirect 301 /fanera/f/vid_fsf_berezovaya/sort_fanery_sort_2_3/ https://fanera-osb.ru/fanera/fsf/beryozovaya/2-3/
+Redirect 301 /fanera/f/vid_fsf_berezovaya/sort_fanery_sort_2_4/ https://fanera-osb.ru/fanera/fsf/beryozovaya/2-4/
+Redirect 301 /fanera/f/vid_fsf_berezovaya/sort_fanery_sort_3_3/ https://fanera-osb.ru/fanera/fsf/beryozovaya/3-3/
+Redirect 301 /fanera/f/vid_fsf_berezovaya/sort_fanery_sort_3_4/ https://fanera-osb.ru/fanera/fsf/beryozovaya/3-4/
+Redirect 301 /fanera/f/vid_fsf_berezovaya/sort_fanery_sort_4_4/ https://fanera-osb.ru/fanera/fsf/beryozovaya/4-4/
+Redirect 301 /fanera/f/vid_fsf_berezovaya/sort_fanery_stroitelnaya/ https://fanera-osb.ru/fanera/fsf/beryozovaya/stroitelnaya/
+Redirect 301 /fanera/f/vid_fsf_khvoynaya/sort_fanery_sort_1_3/ https://fanera-osb.ru/fanera/fsf/khvoynaya/1-3/
+Redirect 301 /fanera/f/vid_fsf_khvoynaya/sort_fanery_sort_3_3/ https://fanera-osb.ru/fanera/fsf/khvoynaya/3-3/
+Redirect 301 /catalog/osbplita/osb-3/ https://fanera-osb.ru/osb/
+Redirect 301 /fanera/f/sel_pw_surface-riflenaya_setka/ https://fanera-osb.ru/fanera/f/poverkhnost_riflenaya_setka/
+Redirect 301 /fanera/f/sel_pw_surface-gladkaya/ https://fanera-osb.ru/fanera/f/poverkhnost_gladkaya/
+Redirect 301 /fanera/f/sel_pw_surface-shlifovannaya/ https://fanera-osb.ru/fanera/f/poverkhnost_shlifovannaya/
+Redirect 301 /fanera/f/sel_pw_surface-neshlifovannaya/ https://fanera-osb.ru/fanera/f/poverkhnost_neshlifovannaya/
+Redirect 301 /fanera/f/sel_pw_property-stroitelnaya/ https://fanera-osb.ru/fanera/f/sort_fanery_is_stroitelnaya/sostav_drevesina_is_bereza/
+Redirect 301 /contacts/abbakumova/ https://yandex.ru/navi/org/fanera_osb/130889877445?si=b2c5ajdpejr35kfuhyztmna670
+
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-l
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !/bitrix/urlrewrite.php$
+  RewriteRule ^(.*)$ /bitrix/urlrewrite.php [L]
+  RewriteRule .* - [E=REMOTE_USER:%{HTTP:Authorization}]
+
+</IfModule>
+
+<IfModule mod_dir.c>
+  DirectoryIndex index.php index.html
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive on
+  ExpiresByType image/jpeg "access plus 3 day"
+  ExpiresByType image/gif "access plus 3 day"
+  ExpiresByType image/png "access plus 3 day"
+  ExpiresByType text/css "access plus 3 day"
+  ExpiresByType application/javascript "access plus 3 day"  
+</IfModule>

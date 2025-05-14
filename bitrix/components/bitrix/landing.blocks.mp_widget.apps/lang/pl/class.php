@@ -1,0 +1,3 @@
+<?php
+$MESS["LANDING_WIDGET_CLASS_APPS_DESKTOP_TITLE"] = "Aplikacja desktopowa";
+$MESS["LANDING_WIDGET_CLASS_APPS_MOBILE_TITLE"] = "Aplikacja mobilna";

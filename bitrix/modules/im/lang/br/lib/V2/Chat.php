@@ -1,0 +1,26 @@
+<?php
+$MESS["IM_CHANNEL_AVATAR_CHANGE_F"] = "#USER_NAME# mudou o ícone do canal.";
+$MESS["IM_CHANNEL_AVATAR_CHANGE_M"] = "#USER_NAME# mudou o ícone do canal.";
+$MESS["IM_CHANNEL_JOIN_F"] = "#USER_1_NAME# convidou #USER_2_NAME# para o canal.";
+$MESS["IM_CHANNEL_JOIN_M"] = "#USER_1_NAME# convidou #USER_2_NAME# para o canal.";
+$MESS["IM_CHAT_AVATAR_CHANGE_F"] = "#USER_NAME# mudou o ícone de bate-papo.";
+$MESS["IM_CHAT_AVATAR_CHANGE_M"] = "#USER_NAME# mudou o ícone de bate-papo.";
+$MESS["IM_CHAT_CAN_POST_ALL"] = "Todos os participantes do bate-papo";
+$MESS["IM_CHAT_CAN_POST_ALL_MSGVER_1"] = "Todos os participantes";
+$MESS["IM_CHAT_CAN_POST_MANAGERS"] = "Administradores do bate-papo";
+$MESS["IM_CHAT_CAN_POST_MANAGERS_MSGVER_1"] = "Proprietário e administradores";
+$MESS["IM_CHAT_CAN_POST_NONE"] = "Ninguém";
+$MESS["IM_CHAT_CAN_POST_OWNER"] = "Proprietário do bate-papo";
+$MESS["IM_CHAT_CAN_POST_OWNER_MSGVER_1"] = "Proprietário";
+$MESS["IM_CHAT_JOIN_F"] = "#USER_1_NAME# convidou #USER_2_NAME# para conversar.";
+$MESS["IM_CHAT_JOIN_M"] = "#USER_1_NAME# convidou #USER_2_NAME# para conversar.";
+$MESS["IM_CHAT_KICK_F"] = "#USER_1_NAME# removeu #USER_2_NAME# do bate-papo.";
+$MESS["IM_CHAT_KICK_M"] = "#USER_1_NAME# removeu #USER_2_NAME# do bate-papo.";
+$MESS["IM_CHAT_KICK_NOTIFICATION_F"] = "#USER_NAME# removeu você do bate-papo.";
+$MESS["IM_CHAT_KICK_NOTIFICATION_M"] = "#USER_NAME# removeu você do bate-papo.";
+$MESS["IM_CHAT_LEAVE_F"] = "#USER_NAME# saiu do bate-papo.";
+$MESS["IM_CHAT_LEAVE_M"] = "#USER_NAME# saiu do bate-papo.";
+$MESS["IM_CHAT_NAME_FORMAT"] = "#COLOR# Bate-papo ##NUMBER#";
+$MESS["IM_CHAT_SELF_JOIN"] = "#USERS_NAME# entrou no bate-papo";
+$MESS["IM_CHAT_SELF_JOIN_F"] = "#USER_NAME# entrou no bate-papo";
+$MESS["IM_CHAT_SELF_JOIN_M"] = "#USER_NAME# entrou no bate-papo";

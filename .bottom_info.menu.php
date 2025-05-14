@@ -1,0 +1,32 @@
+<?
+$aMenuLinks = Array(
+	Array(
+		"", 
+		"", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Оргалит (ДВП)", 
+		"https://fanera-osb.ru/dvp-orgalit/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Распил", 
+		"https://fanera-osb.ru/raspil/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Распродажа", 
+		"https://fanera-osb.ru/sales/", 
+		Array(), 
+		Array(), 
+		"" 
+	)
+);
+?>

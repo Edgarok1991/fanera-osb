@@ -1,0 +1,37 @@
+(20.01.2023 14:54:29) Location:
+Array
+(
+    [CITY] => Array
+        (
+            [type] => CITY
+            [query] => Макеевка%
+        )
+
+    [REGION] => Array
+        (
+            [type] => REGION
+            [query] => Донецкая Народная%
+        )
+
+    [PERSON_TYPE] => 1
+)
+
+
+(08.04.2023 06:15:14) Location:
+Array
+(
+    [REGION] => Array
+        (
+            [type] => REGION
+            [query] => Кемеровская область - Кузбасс%
+        )
+
+    [PERSON_TYPE] => 1
+    [DELIVERY] => Array
+        (
+            [0] => 7
+        )
+
+)
+
+

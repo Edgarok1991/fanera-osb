@@ -1,0 +1,32 @@
+<?
+$aMenuLinks = Array(
+	Array(
+		"Каталог", 
+		"#", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Фанера", 
+		"https://fanera-osb.ru/fanera/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"OSB-плиты", 
+		"https://fanera-osb.ru/osb/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Цементно-стружечные плиты (ЦСП)", 
+		"https://fanera-osb.ru/csp-cementno-struzhechnaya-plita/", 
+		Array(), 
+		Array(), 
+		"" 
+	)
+);
+?>

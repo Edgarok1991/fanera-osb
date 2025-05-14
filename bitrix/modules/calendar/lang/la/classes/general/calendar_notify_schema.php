@@ -1,0 +1,9 @@
+<?php
+$MESS["EC_NS_CHANGE"] = "Evento editado";
+$MESS["EC_NS_DELETE_LOCATION"] = "Eliminar la sala de reuniones";
+$MESS["EC_NS_DELETE_LOCATION_MSGVER_1"] = "Sala de reuniones eliminada";
+$MESS["EC_NS_EVENT_COMMENT"] = "Nuevo comentario en un evento";
+$MESS["EC_NS_INFO"] = "Confirmar o declinar la asistencia al evento";
+$MESS["EC_NS_INFO_MSGVER_1"] = "Asistencia al evento confirmada o rechazada";
+$MESS["EC_NS_INVITE"] = "Invitación al evento";
+$MESS["EC_NS_REMINDER"] = "Recordatorio de evento";

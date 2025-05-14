@@ -1,0 +1,1 @@
+<?=date("Y")?> &copy; создание сайта <a href="https://leann.ru" target="_blank">LEANN </a>

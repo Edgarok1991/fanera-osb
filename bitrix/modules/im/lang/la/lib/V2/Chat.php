@@ -1,0 +1,26 @@
+<?php
+$MESS["IM_CHANNEL_AVATAR_CHANGE_F"] = "#USER_NAME# cambió el icono del canal.";
+$MESS["IM_CHANNEL_AVATAR_CHANGE_M"] = "#USER_NAME# cambió el icono del canal.";
+$MESS["IM_CHANNEL_JOIN_F"] = "#USER_1_NAME# invitó a #USER_2_NAME# al canal.";
+$MESS["IM_CHANNEL_JOIN_M"] = "#USER_1_NAME# invitó a #USER_2_NAME# al canal.";
+$MESS["IM_CHAT_AVATAR_CHANGE_F"] = "#USER_NAME# cambió el icono del chat.";
+$MESS["IM_CHAT_AVATAR_CHANGE_M"] = "#USER_NAME# cambió el icono del chat.";
+$MESS["IM_CHAT_CAN_POST_ALL"] = "Todos los miembros del chat";
+$MESS["IM_CHAT_CAN_POST_ALL_MSGVER_1"] = "Todos los miembros";
+$MESS["IM_CHAT_CAN_POST_MANAGERS"] = "Administradores del chat";
+$MESS["IM_CHAT_CAN_POST_MANAGERS_MSGVER_1"] = "Propietario y administradores";
+$MESS["IM_CHAT_CAN_POST_NONE"] = "Nadie";
+$MESS["IM_CHAT_CAN_POST_OWNER"] = "Propietario del chat";
+$MESS["IM_CHAT_CAN_POST_OWNER_MSGVER_1"] = "Propietario";
+$MESS["IM_CHAT_JOIN_F"] = "#USER_1_NAME# invitó a #USER_2_NAME# al chat.";
+$MESS["IM_CHAT_JOIN_M"] = "#USER_1_NAME# invitó a #USER_2_NAME# al chat.";
+$MESS["IM_CHAT_KICK_F"] = "#USER_1_NAME# expulsó a #USER_2_NAME# del chat.";
+$MESS["IM_CHAT_KICK_M"] = "#USER_1_NAME# expulsó a #USER_2_NAME# del chat.";
+$MESS["IM_CHAT_KICK_NOTIFICATION_F"] = "#USER_NAME# lo eliminó del chat.";
+$MESS["IM_CHAT_KICK_NOTIFICATION_M"] = "#USER_NAME# lo eliminó del chat.";
+$MESS["IM_CHAT_LEAVE_F"] = "#USER_NAME# dejó el chat.";
+$MESS["IM_CHAT_LEAVE_M"] = "#USER_NAME# dejó el chat.";
+$MESS["IM_CHAT_NAME_FORMAT"] = "Chat #COLOR# ##NUMBER#";
+$MESS["IM_CHAT_SELF_JOIN"] = "#USERS_NAME# se han unido al chat";
+$MESS["IM_CHAT_SELF_JOIN_F"] = "#USER_NAME# se han unido al chat";
+$MESS["IM_CHAT_SELF_JOIN_M"] = "#USER_NAME# se han unido al chat";

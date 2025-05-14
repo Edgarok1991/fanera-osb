@@ -1,0 +1,1 @@
+<?define("corsik_yadelivery_TEMPORARY_CACHE", "fWUNBS0yB1VgAi9qA2UHcVVz");?>

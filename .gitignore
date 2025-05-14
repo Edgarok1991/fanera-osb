@@ -1,0 +1,78 @@
+# Logs, backups, and trash
+*.log
+*.bak
+Thumbs.db
+desktop.ini
+.DS_Store
+.DS_Store?
+
+# Кэш
+/cache/*
+/bitrix/cache/*
+/bitrix/managed_cache/*
+/bitrix/php_interface/after_connect.php
+
+# Временные файлы
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+test
+
+# Archives
+*.7z
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.tgz
+*.zip
+
+
+# Конфигурационные файлы
+/.settings/*
+/local/php_interface/.settings.php
+
+# Директории, которые не нужно отслеживать
+/bitrix/updates/
+!/.gitignore
+
+# Файлы, генерируемые системой
+/.idea/
+/*.iml
+/.vscode/
+.idea
+.vscode
+.svn
+
+# Директории для загрузки
+/upload/tmp/
+
+# Project files
+node_modules
+#*cache
+tmp
+
+
+# Video & audio
+*.wmv
+*.mpg
+*.mpeg
+*.mp4
+*.mov
+*.flv
+*.avi
+*.ogv
+*.ogg
+*.webm
+*.wav
+*.mp3
+*.wma
+*.psd
+
+#Под вопросом
+#/upload/resize_cache/
+#/upload/*
+#/upload/1c_catalog/*
