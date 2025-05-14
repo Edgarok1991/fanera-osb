@@ -72,10 +72,12 @@ tmp
 *.wma
 *.psd
 
-#Под вопросом
+#автогенерации
 /upload/1c_catalog/rests___*
 /upload/1c_exchange/documents___*
 /bitrix/catalog_export/*
+
+#Под вопросом
 #/upload/resize_cache/
 #/upload/*
 #/upload/1c_catalog/*
