@@ -48,6 +48,7 @@ $MESS["LANDING_BLOCK_STYLE_BORDER_SIDES_COLOR"] = "Couleur des bordures de droit
 $MESS["LANDING_BLOCK_STYLE_BORDER_TOP_COLOR"] = "Couleur de la bordure supérieure";
 $MESS["LANDING_BLOCK_STYLE_BORDER_WIDTH"] = "Largeur de la bordure";
 $MESS["LANDING_BLOCK_STYLE_BUTTON_COLOR"] = "Couleur du bouton";
+$MESS["LANDING_BLOCK_STYLE_BUTTON_COLOR_HOVER"] = "Couleur de survol du bouton";
 $MESS["LANDING_BLOCK_STYLE_COLOR_HOVER"] = "La couleur apparaît si le curseur survole";
 $MESS["LANDING_BLOCK_STYLE_COLUMNS_ON_ROW"] = "Colonnes par ligne";
 $MESS["LANDING_BLOCK_STYLE_DEVICE_DISPLAY"] = "Vue de l'appareil";

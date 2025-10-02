@@ -9,4 +9,8 @@ class Mapping extends Reference\Model
     {
         return (int)$this->getField('marketCategoryId');
     }
+    public function getMarketCategoryName()
+    {
+        return (string)$this->getField('marketCategoryName');
+    }
 }

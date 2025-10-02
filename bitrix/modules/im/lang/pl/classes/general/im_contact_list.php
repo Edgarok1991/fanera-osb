@@ -11,4 +11,4 @@ $MESS["IM_CL_GROUP_SG"] = "Ekstranet:";
 $MESS["IM_CL_SEARCH_EMPTY"] = "Nie podano żadnej frazy";
 $MESS["IM_FILE"] = "Plik";
 $MESS["IM_QUOTE"] = "Cytat";
-$MESS["IM_SEARCH_OL"] = "Open Channel";
+$MESS["IM_SEARCH_OL"] = "Otwarty kanał";

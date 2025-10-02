@@ -1,6 +1,4 @@
 <?
-$MESS["COPY_FOLDER"] = "Dossier dans lequel seront copiés des fichiers (par rapport à la racine du site) : ";
-$MESS["COPY_PUBLIC_FILES"] = "Copier les fichiers publiques";
 $MESS["FORM_ATTENTION"] = "Attention ! Le module sera supprimé du système.";
 $MESS["FORM_BACK"] = "Retourner";
 $MESS["FORM_COMPLETE"] = "L'installation est terminée.";
@@ -25,5 +23,4 @@ $MESS["FORM_UNINSTALL_TITLE"] = "Web Forms module de désinstallation";
 $MESS["FORM_URL_PUBLIC"] = "Dossier des fichiers de démonstration : ";
 $MESS["FORM_WRONG_MAIN_VERSION"] = "Pour installer ce module, vous devez mettre à jour le noyau du système à la version #VER#";
 $MESS["FORM_YOU_CAN_SAVE_TABLES"] = "Vous pouvez stocker des données dans les tables de la base de données, si vous installez le drapeau &quot;Enregistrer les tables&quot;";
-$MESS["INSTALL_PUBLIC_REW"] = "Remplacer les fichiers existants";
 ?>

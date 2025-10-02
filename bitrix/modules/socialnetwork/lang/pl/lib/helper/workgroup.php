@@ -16,11 +16,11 @@ $MESS["SOCIALNETWORK_HELPER_WORKGROUP_TYPE_PROJECT_SCRUM_TASK_RESPONSIBLE_MASTER
 $MESS["SOCIALNETWORK_ITEM_WORKGROUP_PROJECT_PRESET_COLLAB"] = "Collab";
 $MESS["SOCIALNETWORK_ITEM_WORKGROUP_PROJECT_PRESET_COLLAB_DESC"] = "Skonfiguruj collaba, aby współpracować z zespołami zewnętrznymi i klientami. Historia komunikacji w ramach collaba będzie przechowywana w Bitrix24. Wszyscy uczestnicy będą widzieć postępy projektu, otrzymywać powiadomienia i reagować.";
 $MESS["SOCIALNETWORK_ITEM_WORKGROUP_PROJECT_PRESET_GROUP"] = "Grupa robocza";
-$MESS["SOCIALNETWORK_ITEM_WORKGROUP_PROJECT_PRESET_GROUP_DESC"] = "Dyskutuj i wymieniaj się pomysłami, planuj wspólne spotkania i rozmowy telefoniczne, przechowuj dokumenty na dysku grupy roboczej.";
+$MESS["SOCIALNETWORK_ITEM_WORKGROUP_PROJECT_PRESET_GROUP_DESC"] = "Dyskutuj i wymieniaj się pomysłami, planuj wspólne spotkania i połączenia, przechowuj dokumenty na dysku grupy roboczej.";
 $MESS["SOCIALNETWORK_ITEM_WORKGROUP_PROJECT_PRESET_PROJECT"] = "Projekt";
 $MESS["SOCIALNETWORK_ITEM_WORKGROUP_PROJECT_PRESET_PROJECT_DESC"] = "Wykorzystaj wszystkie dostępne narzędzia do zarządzania projektem: Kanban, listę zadań, wykres Gantta, terminy czy kalendarz. Przypisz kierownika i ustal terminy.";
 $MESS["SOCIALNETWORK_ITEM_WORKGROUP_PROJECT_PRESET_SCRUM"] = "Zespół Scrum";
-$MESS["SOCIALNETWORK_ITEM_WORKGROUP_PROJECT_PRESET_SCRUM_DESC"] = "Wykorzystuj metodologię Scrum w organizacji pracy: rejestr zadań, sprinty, spotkania, rozmowy telefoniczne, wewnętrzne czaty zespołu.";
+$MESS["SOCIALNETWORK_ITEM_WORKGROUP_PROJECT_PRESET_SCRUM_DESC"] = "Wykorzystuj metodologię Scrum w organizacji pracy: rejestr zadań, sprinty, spotkania, połączenia, wewnętrzne czaty zespołu.";
 $MESS["SOCIALNETWORK_ITEM_WORKGROUP_TYPE_GP_CLOSED"] = "Prywatna";
 $MESS["SOCIALNETWORK_ITEM_WORKGROUP_TYPE_GP_CLOSED_DESC"] = "Widoczna wyłącznie dla członków. Aby dołączyć, wymagane jest zaproszenie.";
 $MESS["SOCIALNETWORK_ITEM_WORKGROUP_TYPE_GP_CLOSED_DESC3"] = "Zespół prywatny. Dostęp wyłącznie na zaproszenie.";

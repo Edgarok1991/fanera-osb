@@ -10,4 +10,5 @@ $MESS["DOCUMENT_CONTROLLER_DELETE_ERROR"] = "Błąd podczas usuwania obiektu mag
 $MESS["DOCUMENT_CONTROLLER_MANAGEMENT_NOT_ENABLED"] = "Aby przetworzyć obiekt magazynowy, włącz zarządzanie asortymentem";
 $MESS["DOCUMENT_CONTROLLER_NO_INVENTORY_MANAGEMENT_ENABLED_ERROR"] = "Zarządzanie asortymentem nie jest dostępne w Twoim planie.";
 $MESS["DOCUMENT_CONTROLLER_NO_RIGHTS_ERROR"] = "Niewystarczające uprawnienia do zapisania obiektu magazynowego";
+$MESS["DOCUMENT_CONTROLLER_NO_RIGHTS_TO_DELETE_ERROR"] = "Niewystarczające uprawnienia do usunięcia obiektu magazynowego „#DOC_TITLE#”.";
 $MESS["DOCUMENT_CONTROLLER_NO_STORE_RIGHTS_ERROR"] = "Nie można wykonać działania, ponieważ nie masz wystarczających uprawnień do wyświetlania i wybierania magazynów.";

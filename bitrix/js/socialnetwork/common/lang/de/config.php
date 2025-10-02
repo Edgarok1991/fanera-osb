@@ -2,6 +2,7 @@
 $MESS["SONET_EXT_COMMON_AJAX_ERROR"] = "Fehler bei Verarbeitung der Anfrage.";
 $MESS["SONET_EXT_COMMON_B24_SONET_GROUP_FEATURES_TEXT"] = "<p>Zugriffsrechte ermöglichen es, alle Arbeitsprozesse in einer Gruppe perfekt zu organisieren.  Sie können bestimmen, auf welche Tools Ihre Mitarbeiter zugreifen sollen und auf welche nicht.<p>Zugriffsrechte sind nur in den kostenpflichtigen Tarifen verfügbar.";
 $MESS["SONET_EXT_COMMON_B24_SONET_GROUP_FEATURES_TITLE"] = "Genießen Sie weitere Optionen in Ihrem Bitrix24";
+$MESS["SONET_EXT_COMMON_GROUP_MENU_CONVERT_TO_COLLAB"] = "Zum Collab konvertieren";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY"] = "Projektgruppe kopieren";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY_PROJECT"] = "Projekt kopieren";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY_SCRUM"] = "Scrum kopieren";

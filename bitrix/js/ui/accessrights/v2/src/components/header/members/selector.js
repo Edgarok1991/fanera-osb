@@ -1,5 +1,6 @@
 import { Type } from 'main.core';
-import { Dialog, type Item, type ItemId } from 'ui.entity-selector';
+import { Dialog, type EntityOptions, type Item, type ItemId } from 'ui.entity-selector';
+import { mapState } from 'ui.vue3.vuex';
 import { EntitySelectorContext } from '../../../integration/entity-selector/dictionary';
 
 export const Selector = {
@@ -26,50 +27,23 @@ export const Selector = {
 
 			return result;
 		},
+		...mapState({
+			options: (state) => state.application.options,
+			addUserGroupsProviderTab: (state) => state.application.options.additionalMembersParams.addUserGroupsProviderTab,
+			addProjectsProviderTab: (state) => state.application.options.additionalMembersParams.addProjectsProviderTab,
+			addStructureTeamsProviderTab: (state) => state.application.options.additionalMembersParams.addStructureTeamsProviderTab,
+			addStructureRolesProviderTab: (state) => state.application.options.additionalMembersParams.addStructureRolesProviderTab,
+		}),
 	},
 	mounted()
 	{
+		const entities = this.getEntities();
+
 		(new Dialog({
 			enableSearch: true,
 			context: EntitySelectorContext.MEMBER,
 			alwaysShowLabels: true,
-			entities: [
-				{
-					id: 'user',
-					options: {
-						intranetUsersOnly: true,
-						emailUsers: false,
-						inviteEmployeeLink: false,
-						inviteGuestLink: false,
-					},
-				},
-				{
-					id: 'department',
-					options: {
-						selectMode: 'usersAndDepartments',
-						allowSelectRootDepartment: true,
-						allowFlatDepartments: true,
-					},
-				},
-				{
-					id: 'project',
-					dynamicLoad: true,
-					options: {
-						addProjectMetaUsers: true,
-					},
-					itemOptions: {
-						default: {
-							link: '',
-							linkTitle: '',
-						},
-					},
-				},
-				{
-					id: 'site-groups',
-					dynamicLoad: true,
-					dynamicSearch: true,
-				},
-			],
+			entities,
 			targetNode: this.bindNode,
 			preselectedItems: this.selectedItems,
 			cacheable: false,
@@ -117,14 +91,35 @@ export const Selector = {
 				return ['site-groups', groupId];
 			}
 
+			if (/^(?:ATD|ATE|ATT|AD|AE|AT)[1-9]\d*$/.test(accessCode))
+			{
+				return ['structure-role', accessCode];
+			}
+
+			if (accessCode.at(0) === 'A')
+			{
+				return ['user-groups', accessCode];
+			}
+
 			if (/^SG(\d+)_([AEK])$/.test(accessCode))
 			{
-				const match = accessCode.match(/^SG(\d+)_([AEK])$/) || null;
+				return ['project-access-codes', accessCode];
+			}
 
-				const projectId = match ? match[1] : null;
-				const postfix = match ? match[2] : null;
+			if (/^SNT(\d+)$/.test(accessCode))
+			{
+				const match = accessCode.match(/^SNT(\d+)$/) || null;
+				const structureNodeId = match ? match[1] : null;
 
-				return ['project', `${projectId}:${postfix}`];
+				return ['structure-node', `${structureNodeId}:F`];
+			}
+
+			if (/^SNTR(\d+)$/.test(accessCode))
+			{
+				const match = accessCode.match(/^SNTR(\d+)$/) || null;
+				const structureNodeId = match ? match[1] : null;
+
+				return ['structure-node', structureNodeId];
 			}
 
 			return ['unknown', accessCode];
@@ -180,29 +175,37 @@ export const Selector = {
 				return `DR${item.id}`;
 			}
 
+			if (entityId === 'structure-node')
+			{
+				if (Type.isString(item.id) && item.id.endsWith(':F'))
+				{
+					const match = item.id.match(/^(\d+):F$/);
+					const originalId = match ? match[1] : null;
+
+					return `SNT${originalId}`;
+				}
+
+				return `SNTR${item.id}`;
+			}
+
 			if (entityId === 'site-groups')
 			{
 				return `G${item.id}`;
 			}
 
-			if (entityId === 'project')
+			if (entityId === 'user-groups')
 			{
-				const subType = item.customData.get('metauser');
-				const originalId = item.customData.get('projectId');
-				if (subType === 'owner')
-				{
-					return `SG${originalId}_A`;
-				}
+				return item.id;
+			}
 
-				if (subType === 'moderator')
-				{
-					return `SG${originalId}_E`;
-				}
+			if (entityId === 'structure-role')
+			{
+				return item.id;
+			}
 
-				if (subType === 'all')
-				{
-					return `SG${originalId}_K`;
-				}
+			if (entityId === 'project-access-codes')
+			{
+				return item.id;
 			}
 
 			return '';
@@ -216,15 +219,93 @@ export const Selector = {
 				case 'department':
 					return 'departments';
 				case 'socnetgroup':
-				case 'project':
+				case 'project-access-codes':
 					return 'sonetgroups';
 				case 'group':
 					return 'groups';
+				case 'structure-node':
+					return 'structureteams';
 				case 'site-groups':
+				case 'user-groups':
+				case 'structure-role':
 					return 'usergroups';
 				default:
 					return '';
 			}
+		},
+		getEntities(): EntityOptions[] {
+			const entities: EntityOptions[] = [
+				{
+					id: 'user',
+					options: {
+						intranetUsersOnly: true,
+						emailUsers: false,
+						inviteEmployeeLink: false,
+						inviteGuestLink: false,
+					},
+				},
+				{
+					id: 'department',
+					options: {
+						selectMode: 'usersAndDepartments',
+						allowSelectRootDepartment: true,
+						allowFlatDepartments: true,
+					},
+				},
+				{
+					id: 'site-groups',
+					dynamicLoad: true,
+					dynamicSearch: true,
+				},
+			];
+
+			if (this.addStructureRolesProviderTab)
+			{
+				entities.push({
+					id: 'structure-role',
+					options: {
+						includedNodeEntityTypes: ['team', 'department'],
+					},
+					dynamicLoad: true,
+					dynamicSearch: true,
+				});
+			}
+
+			if (this.addStructureTeamsProviderTab)
+			{
+				entities.push({
+					id: 'structure-node',
+					options: {
+						selectMode: 'usersAndDepartments',
+						includedNodeEntityTypes: ['team'],
+						allowSelectRootDepartment: true,
+						allowFlatDepartments: true,
+						useMultipleTabs: true,
+						visual: {
+							avatarMode: 'node',
+							tagStyle: 'none',
+						},
+					},
+				});
+			}
+
+			if (this.addProjectsProviderTab)
+			{
+				entities.push({
+					id: 'project-access-codes',
+				});
+			}
+
+			if (this.addUserGroupsProviderTab)
+			{
+				entities.push({
+					id: 'user-groups',
+					dynamicLoad: true,
+					options: {},
+				});
+			}
+
+			return entities;
 		},
 	},
 	// just a template stub

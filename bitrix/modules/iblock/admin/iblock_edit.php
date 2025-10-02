@@ -1615,7 +1615,7 @@ if (
 			{
 				if(
 					$bBizproc
-					&& $_REQUEST['BIZ_PROC_ADD_DEFAULT_TEMPLATES']=='Y'
+					&& ($_REQUEST['BIZ_PROC_ADD_DEFAULT_TEMPLATES'] ?? null) === 'Y'
 					&& CBPDocument::GetNumberOfWorkflowTemplatesForDocumentType(["iblock", "CIBlockDocument", "iblock_".$ID])<=0
 					&& $arFields["BIZPROC"] == "Y"
 				)
@@ -1735,6 +1735,7 @@ $str_SECTION_PAGE_URL="#SITE_DIR#/".$arIBTYPE["ID"]."/list.php?SECTION_ID=#SECTI
 $str_DETAIL_PAGE_URL="#SITE_DIR#/".$arIBTYPE["ID"]."/detail.php?ID=#ELEMENT_ID#";
 $str_CANONICAL_PAGE_URL="";
 $str_SORT="500";
+$str_XML_ID = '';
 $str_VERSION="1";
 $str_RSS_ACTIVE="N";
 $str_RSS_TTL="24";
@@ -1868,7 +1869,7 @@ if($bVarsFromForm)
 		$str_OF_IBLOCK_NAME = $OF_IBLOCK_NAME;
 		$str_OF_IBLOCK_TYPE_ID = $OF_IBLOCK_TYPE_ID;
 		$str_OF_CREATE_IBLOCK_TYPE_ID = ('Y' != $OF_CREATE_IBLOCK_TYPE_ID ? 'N' : 'Y');
-		$str_OF_NEW_IBLOCK_TYPE_ID = $OF_NEW_IBLOCK_TYPE_ID;
+		$str_OF_NEW_IBLOCK_TYPE_ID = (string)($OF_NEW_IBLOCK_TYPE_ID ?? '');
 
 		$int_OFFERS_PROPERTY_COUNT = intval($OFFERS_PROPERTY_COUNT);
 		if (0 >= $int_OFFERS_PROPERTY_COUNT)

@@ -1,3 +1,2 @@
-<?
-$MESS["IM_ROUTER_PAGE_TITLE"] = "Czat i Rozmowy";
-?>
+<?php
+$MESS["IM_ROUTER_PAGE_TITLE"] = "Czat i połączenia";

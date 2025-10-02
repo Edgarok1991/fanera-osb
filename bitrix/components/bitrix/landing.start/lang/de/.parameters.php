@@ -5,6 +5,7 @@ $MESS["LANDING_CMP_PAR_EDIT_FULL_PUBLICATION"] = "Alle Website-Seiten standardm�
 $MESS["LANDING_CMP_PAR_EDIT_PANEL_LIGHT_MODE"] = "Einfachen Leistenmodus im Editor nutzen";
 $MESS["LANDING_CMP_PAR_REOPEN_LOCATION_IN_SLIDER"] = "Aktuelle Seite in der Seitenleiste erneut öffnen";
 $MESS["LANDING_CMP_PAR_SHOW_MENU"] = "Menü anzeigen";
+$MESS["LANDING_CMP_PAR_SM_AI"] = "CoPilot Webdesigner";
 $MESS["LANDING_CMP_PAR_SM_DOMAINS"] = "Domains";
 $MESS["LANDING_CMP_PAR_SM_DOMAIN_EDIT"] = "Seite der Domainbearbeitung";
 $MESS["LANDING_CMP_PAR_SM_FOLDER_EDIT"] = "Seite der Ordnerbearbeitung";

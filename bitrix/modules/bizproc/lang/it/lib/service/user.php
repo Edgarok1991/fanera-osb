@@ -1,9 +1,13 @@
 <?php
 $MESS["BP_SERVICE_USER_ACTIVE"] = "Attivo";
 $MESS["BP_SERVICE_USER_DEPARTMENT"] = "Reparto (elenco ID)";
+$MESS["BP_SERVICE_USER_DEPARTMENT_1"] = "ID reparto utente (legacy)";
 $MESS["BP_SERVICE_USER_DEPARTMENT_PRINTABLE"] = "Reparto (nomi)";
+$MESS["BP_SERVICE_USER_DEPARTMENT_PRINTABLE_1"] = "Nome reparti utente (legacy)";
 $MESS["BP_SERVICE_USER_EMAIL"] = "E-mail";
 $MESS["BP_SERVICE_USER_HEAD"] = "Supervisore";
+$MESS["BP_SERVICE_USER_HR_NODE"] = "Reparti utente";
+$MESS["BP_SERVICE_USER_HR_NODE_IDS"] = "ID reparti utente";
 $MESS["BP_SERVICE_USER_IS_ABSENT"] = "Fuori ufficio (in base alla pianificazione assenze dipendenti)";
 $MESS["BP_SERVICE_USER_LAST_NAME"] = "Cognome";
 $MESS["BP_SERVICE_USER_LOGIN"] = "ID di accesso";

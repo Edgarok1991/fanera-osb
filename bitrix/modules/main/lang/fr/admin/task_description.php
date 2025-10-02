@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["TASK_BINDING_FILE"] = "Dossier / Fichiers";
 $MESS["TASK_BINDING_MODULE"] = "Module";
 $MESS["TASK_DESC_FM_FOLDER_ACCESS_DENIED"] = "Refuser l'accès à un fichier / dossier";
@@ -15,7 +15,7 @@ $MESS["TASK_DESC_MAIN_VIEW_ALL_SETTINGS_CHANGE_PROFILE"] = "Il est permis de mod
 $MESS["TASK_NAME_FM_FOLDER_ACCESS_DENIED"] = "Accès interdit";
 $MESS["TASK_NAME_FM_FOLDER_ACCESS_FULL"] = "Accès administratif complet";
 $MESS["TASK_NAME_FM_FOLDER_ACCESS_READ"] = "Lecture";
-$MESS["TASK_NAME_FM_FOLDER_ACCESS_WORKFLOW"] = "Flux de documents";
+$MESS["TASK_NAME_FM_FOLDER_ACCESS_WORKFLOW"] = "Processus d'entreprise";
 $MESS["TASK_NAME_FM_FOLDER_ACCESS_WRITE"] = "Écrire";
 $MESS["TASK_NAME_MAIN_CHANGE_PROFILE"] = "Modifier le profil personnel";
 $MESS["TASK_NAME_MAIN_DENIED"] = "Accès interdit";
@@ -23,4 +23,3 @@ $MESS["TASK_NAME_MAIN_EDIT_SUBORDINATE_USERS"] = "Afficher les paramètres; modi
 $MESS["TASK_NAME_MAIN_FULL_ACCESS"] = "Accès administratif complet";
 $MESS["TASK_NAME_MAIN_VIEW_ALL_SETTINGS"] = "Voir tous les réglages";
 $MESS["TASK_NAME_MAIN_VIEW_ALL_SETTINGS_CHANGE_PROFILE"] = "Voir tous les réglages; modifier le profil personnel";
-?>

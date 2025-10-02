@@ -174,13 +174,35 @@
 	white-space: nowrap;
 	font-size: var(--ui-font-size-sm);
 	color: var(--ui-color-palette-black-base);
-	line-height: var(--ui-font-line-height-3xs);
+	line-height: var(--ui-font-line-height-2xs);
 	cursor: default;
 }
 
 .ui-access-rights-v2-column .ui-access-rights-v2-column-item-title {
 	display: flex;
 	flex: 1;
+	align-items: center;
+}
+
+.ui-access-rights-v2-column-item-title-block {
+	display: flex;
+	flex-direction: column;
+}
+
+.ui-access-rights-v2-column-item-title-icon {
+	width: 32px;
+	height: 32px;
+	margin-right: 12px;
+}
+
+.ui-access-rights-v2-column-item-title-link {
+	color: var(--ui-color-link-primary-base);
+	cursor: pointer;
+}
+
+.ui-access-rights-v2-column-item-subtitle {
+	font-size: var(--ui-font-size-xs);
+	color: var(--ui-color-palette-gray-90);
 }
 
 .ui-access-rights-v2-column-item-title .--plus-in-circle, .ui-access-rights-v2-column-item-title .--minus-in-circle {
@@ -193,9 +215,15 @@
 	max-width: 100%;
 }
 
+.ui-access-rights-v2-column-item-title .ui-access-rights-v2-hint-container {
+	position: relative;
+	top: 2px;
+}
+
 .ui-access-rights-v2-column-item-title .ui-hint {
-	height: 18px;
-	line-height: 18px;
+	line-height: normal;
+	width: 13px;
+	height: 13px;
 }
 
 .ui-access-rights-v2-column-item-title .ui-hint-icon {
@@ -402,6 +430,13 @@ div.ui-access-rights-v2-members-item-new:last-of-type {
 	white-space: nowrap;
 	text-overflow: ellipsis;
 	max-width: 100px;
+}
+
+.ui-access-rights-v2-text-wrap {
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	word-break: break-word;
 }
 
 .ui-access-rights-v2-text-center {

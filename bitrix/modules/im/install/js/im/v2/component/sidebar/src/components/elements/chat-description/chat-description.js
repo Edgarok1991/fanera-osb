@@ -1,6 +1,7 @@
 import { Loc } from 'main.core';
 
 import { ChatType, Layout, UserType } from 'im.v2.const';
+import { CopilotManager } from 'im.v2.lib.copilot';
 
 import './chat-description.css';
 
@@ -81,9 +82,9 @@ export const ChatDescription = {
 		},
 		chatTypeText(): string
 		{
-			if (this.isCopilotLayout)
+			if (this.isAiAssistantLayout)
 			{
-				return this.$store.getters['copilot/getProvider'];
+				return CopilotManager.getAIModelName(this.dialogId);
 			}
 
 			if (this.isBot)
@@ -107,11 +108,11 @@ export const ChatDescription = {
 
 			return this.isLongDescription;
 		},
-		isCopilotLayout(): boolean
+		isAiAssistantLayout(): boolean
 		{
 			const { name: currentLayoutName } = this.$store.getters['application/getLayout'];
 
-			return currentLayoutName === Layout.copilot.name;
+			return currentLayoutName === Layout.aiAssistant;
 		},
 	},
 	methods:

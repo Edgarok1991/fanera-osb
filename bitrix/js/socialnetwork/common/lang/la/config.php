@@ -2,6 +2,7 @@
 $MESS["SONET_EXT_COMMON_AJAX_ERROR"] = "Error al procesar la solicitud";
 $MESS["SONET_EXT_COMMON_B24_SONET_GROUP_FEATURES_TEXT"] = "<p>Los permisos de acceso proporcionan una manera fácil y conveniente de simplificar el procesos de negocio en un grupo de trabajo. Podrá seleccionar las herramientas a las que sus empleados pueden acceder o no.<p>Los permisos de acceso solo están disponibles en los planes principales.";
 $MESS["SONET_EXT_COMMON_B24_SONET_GROUP_FEATURES_TITLE"] = "Obtenga más opciones para su Bitrix24";
+$MESS["SONET_EXT_COMMON_GROUP_MENU_CONVERT_TO_COLLAB"] = "Convertir en collab";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY"] = "Copiar grupo de trabajo";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY_PROJECT"] = "Copiar proyecto";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY_SCRUM"] = "Copiar Scrum";

@@ -27,6 +27,7 @@ $MESS["BPWI_OWNED_UNTIL"] = "Cerrado hasta";
 $MESS["BPWI_PAGE_TITLE"] = "Ejecución de flujos de trabajo";
 $MESS["BPWI_TERMINATE_LABEL"] = "Detener";
 $MESS["BPWI_WORKFLOW_ID_ANY"] = "(cualquiera)";
+$MESS["BPWI_WS_DOCUMENT_ID"] = "Elemento CRM";
 $MESS["BPWI_WS_MODULE_ID"] = "Módulo";
 $MESS["BPWI_WS_STARTED"] = "Iniciado el";
 $MESS["BPWI_WS_STARTED_BY"] = "Iniciado por";

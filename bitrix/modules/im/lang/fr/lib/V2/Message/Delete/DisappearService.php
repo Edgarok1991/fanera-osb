@@ -1,4 +1,5 @@
 <?php
+$MESS["DISAPPEAR_MESSAGES_CHANGE"] = "[USER=#USER_ID#][/USER] a modifié la période de suppression automatique. Désormais, chaque nouveau message sera supprimé automatiquement #NEW_TIME_UNIT# après son envoi. Les messages précédents resteront pendant #OLD_TIME_UNIT#.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_DAY"] = "Minuteur de suppression automatique modifié par le propriétaire du chat. Tous les messages expireront un jour après leur publication.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_FROM_DAY_ON_HOUR"] = "[USER=#USER_ID#][/USER] a modifié la période de suppression automatique. À partir de maintenant, chaque nouveau message sera automatiquement supprimé 1 heure après son envoi. Les messages précédents resteront pendant 1 jour.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_FROM_DAY_ON_MONTH"] = "[USER=#USER_ID#][/USER] a modifié la période de suppression automatique. À partir de maintenant, chaque nouveau message sera automatiquement supprimé 1 mois après son envoi. Les messages précédents resteront pendant 1 jour.";
@@ -20,6 +21,7 @@ $MESS["DISAPPEAR_MESSAGES_OFF_FROM_DAY"] = "[USER=#USER_ID#][/USER] a désactiv�
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_HOUR"] = "[USER=#USER_ID#][/USER] a désactivé l'option de suppression automatique des messages. Les nouveaux messages ne seront pas supprimés. Chaque message précédent sera automatiquement supprimé 1 heure après son envoi.";
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_MONTH"] = "[USER=#USER_ID#][/USER] a désactivé l'option de suppression automatique des messages. Les nouveaux messages ne seront pas supprimés. Chaque message précédent sera automatiquement supprimé 1 mois après son envoi.";
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_WEEK"] = "[USER=#USER_ID#][/USER] a désactivé l'option de suppression automatique des messages. Les nouveaux messages ne seront pas supprimés. Chaque message précédent sera automatiquement supprimé 1 semaine après son envoi.";
+$MESS["DISAPPEAR_MESSAGES_ON"] = "[USER=#USER_ID#][/USER] a activé l'option de suppression automatique des messages. Chaque message sera supprimé automatiquement #NEW_TIME_UNIT# après son envoi.";
 $MESS["DISAPPEAR_MESSAGES_ON_DAY"] = "Fonction de suppression automatique activée par le propriétaire du chat. Tous les messages expireront un jour après leur publication.";
 $MESS["DISAPPEAR_MESSAGES_ON_DAY_MSGVER_1"] = "[USER=#USER_ID#][/USER] a activé l'option de suppression automatique des messages. Chaque message sera automatiquement supprimé 1 jour après son envoi.";
 $MESS["DISAPPEAR_MESSAGES_ON_HOUR"] = "Fonction de suppression automatique activée par le propriétaire du chat. Tous les messages expireront une heure après leur publication.";
@@ -28,3 +30,7 @@ $MESS["DISAPPEAR_MESSAGES_ON_MONTH"] = "Fonction de suppression automatique acti
 $MESS["DISAPPEAR_MESSAGES_ON_MONTH_MSGVER_1"] = "[USER=#USER_ID#][/USER] a activé l'option de suppression automatique des messages. Chaque message sera automatiquement supprimé 1 mois après son envoi.";
 $MESS["DISAPPEAR_MESSAGES_ON_WEEK"] = "Fonction de suppression automatique activée par le propriétaire du chat. Tous les messages expireront une semaine après leur publication.";
 $MESS["DISAPPEAR_MESSAGES_ON_WEEK_MSGVER_1"] = "[USER=#USER_ID#][/USER] a activé l'option de suppression automatique des messages. Chaque message sera automatiquement supprimé 1 semaine après son envoi.";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_DAY"] = "1 jour";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_HOUR"] = "1 heure";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_MONTH"] = "1 mois";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_WEEK"] = "1 semaine";

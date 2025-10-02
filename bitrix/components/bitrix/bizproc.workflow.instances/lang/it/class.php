@@ -27,6 +27,7 @@ $MESS["BPWI_OWNED_UNTIL"] = "Bloccato fino al";
 $MESS["BPWI_PAGE_TITLE"] = "Flussi di lavoro in esecuzione";
 $MESS["BPWI_TERMINATE_LABEL"] = "Interrompi";
 $MESS["BPWI_WORKFLOW_ID_ANY"] = "(qualsiasi)";
+$MESS["BPWI_WS_DOCUMENT_ID"] = "Elemento CRM";
 $MESS["BPWI_WS_MODULE_ID"] = "Modulo";
 $MESS["BPWI_WS_STARTED"] = "Iniziato il";
 $MESS["BPWI_WS_STARTED_BY"] = "Iniziato da";

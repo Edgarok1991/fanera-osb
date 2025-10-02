@@ -2,6 +2,8 @@
 $MESS["IM_ELEMENTS_ATTACH_RICH_FILE_NO_NAME"] = "Sans nom";
 $MESS["IM_ELEMENTS_ATTACH_RICH_LINK_DELETE"] = "Supprimer l'aperçu du lien enrichi";
 $MESS["IM_ELEMENTS_AUTO_DELETE_NO_PERMISSION"] = "Droits insuffisants pour modifier les préférences de suppression automatique. [helpdesklink]En savoir plus[/helpdesklink]";
+$MESS["IM_ELEMENTS_AUTO_DELETE_POPUP_INFO"] = "Sélectionnez quand les messages de ce chat seront supprimés. Si vous désactivez l'option de suppression automatique, les messages existants marqués pour suppression seront supprimés automatiquement de toute façon.";
+$MESS["IM_ELEMENTS_AUTO_DELETE_POPUP_TITLE"] = "Supprimer automatiquement les messages";
 $MESS["IM_ELEMENTS_CHAT_INFO_POPUP_GROUP_CHAT"] = "Chat privé";
 $MESS["IM_ELEMENTS_CHAT_INFO_POPUP_HISTORY"] = "Historique";
 $MESS["IM_ELEMENTS_CHAT_INFO_POPUP_NO_ACCESS"] = "Accès interdit.";

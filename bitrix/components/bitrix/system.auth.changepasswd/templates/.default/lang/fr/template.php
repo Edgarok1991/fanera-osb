@@ -2,7 +2,7 @@
 $MESS["AUTH_AUTH"] = "Identification";
 $MESS["AUTH_CHANGE"] = "Changer le mot de passe";
 $MESS["AUTH_CHANGE_PASSWORD"] = "Changement de mot de passe";
-$MESS["AUTH_CHECKWORD"] = "Vérifiez la chaîne :";
+$MESS["AUTH_CHECKWORD"] = "Mot de vérification :";
 $MESS["AUTH_LOGIN"] = "Identifiant :";
 $MESS["AUTH_NEW_PASSWORD"] = "Nouveau mot de passe :";
 $MESS["AUTH_NEW_PASSWORD_CONFIRM"] = "Confirmation du mot de passe :";

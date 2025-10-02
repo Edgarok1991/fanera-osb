@@ -9,6 +9,7 @@ $MESS["BIZPROC_CMP_WORKFLOW_START_TMP_SINGLE_START_DURATION_DESCRIPTION"] = "Kon
 $MESS["BIZPROC_CMP_WORKFLOW_START_TMP_SINGLE_START_DURATION_UNDEFINED_DESCRIPTION"] = "Sie haben nicht genügend Rechte, um durchschnittliche Zeit zu kalkulieren.";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TMP_SINGLE_START_EMPTY_DURATION"] = "keine Daten";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TMP_SINGLE_START_EMPTY_RECOMMENDATION"] = "Beschreibung nicht angegeben.";
+$MESS["BIZPROC_CMP_WORKFLOW_START_TMP_SINGLE_START_EMPTY_RECOMMENDATION_1"] = "Schlagen Sie dem Workflow-Administrator vor, eine Workflow-Beschreibung hinzuzufügen.";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TMP_SINGLE_START_EXIT_DIALOG_CANCEL"] = "Nein";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TMP_SINGLE_START_EXIT_DIALOG_CONFIRM"] = "Ja, absagen.";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TMP_SINGLE_START_EXIT_DIALOG_DESCRIPTION"] = "Wenn Sie den Start abbrechen, werden die Informationen, die Sie in den Feldern angegeben haben, verlorengehen. Möchten Sie den Start abbrechen?";

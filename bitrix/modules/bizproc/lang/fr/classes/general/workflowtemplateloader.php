@@ -12,4 +12,4 @@ $MESS["BPCGWTL_INVALID8"] = "Le champ '#NAME#' doit être obligatoirement rempli
 $MESS["BPCGWTL_INVALID_WF_ID"] = "Le modèle du processus d’entreprise avec le code '#ID#' est introuvable.";
 $MESS["BPCGWTL_UNKNOWN_ERROR"] = "Erreur inconnue.";
 $MESS["BPCGWTL_WRONG_TEMPLATE"] = "Modèle du processus d'entreprise incorrect";
-$MESS["BPWTL_ERROR_MESSAGE_PREFIX"] = "Action '#TITLE#':";
+$MESS["BPWTL_ERROR_MESSAGE_PREFIX"] = "Activité \"#TITLE#\" :";

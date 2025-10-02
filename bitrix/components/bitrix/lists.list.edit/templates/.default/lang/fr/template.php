@@ -67,3 +67,4 @@ $MESS["CT_BLLE_TOOLBAR_LIST_TITLE"] = "Aperçu et correction des éléments de l
 $MESS["CT_BLLE_TOOLBAR_MIGRATE_PROCESSES"] = "Déplacer vers les processus d'entreprise";
 $MESS["CT_BLLE_TOOLBAR_MIGRATE_WARNING_PROCESS"] = "Êtes-vous sûr que vous voulez déplacer cette liste ?";
 $MESS["CT_BLLE_TOOLBAR_RETURN_LIST_ELEMENT"] = "REVENIR À LA LISTE";
+$MESS["CT_BLLE_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Retour à la liste";

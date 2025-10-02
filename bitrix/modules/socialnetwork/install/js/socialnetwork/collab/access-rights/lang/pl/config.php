@@ -1,5 +1,8 @@
 <?php
 $MESS["SN_COLLAB_ACCESS_RIGHTS"] = "Uprawnienia dostępu";
+$MESS["SN_COLLAB_ACCESS_RIGHTS_ALLOW_GUESTS_INVITATION_LABEL"] = "Zezwalaj na zapraszanie gości do tego Collabu:";
+$MESS["SN_COLLAB_ACCESS_RIGHTS_ALLOW_GUESTS_INVITATION_LABEL_HINT_DISABLED"] = "Administrator Bitrix24 wyłączył zaproszenia do tego Collabu.";
+$MESS["SN_COLLAB_ACCESS_RIGHTS_ALLOW_GUESTS_INVITATION_LABEL_HINT_ENABLED"] = "Członkowie Collabu mogą zapraszać gości.";
 $MESS["SN_COLLAB_ACCESS_RIGHTS_BUTTON_CANCEL"] = "Anuluj";
 $MESS["SN_COLLAB_ACCESS_RIGHTS_BUTTON_SAVE"] = "Zapisz";
 $MESS["SN_COLLAB_ACCESS_RIGHTS_CHAT_LABEL"] = "Użytkownicy mogący publikować wiadomości:";

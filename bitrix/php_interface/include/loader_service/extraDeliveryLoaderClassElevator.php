@@ -24,7 +24,7 @@ class extraDeliveryLoaderClassElevator extends \Bitrix\Sale\Delivery\ExtraServic
 	{
 		if($this->value == "Y"){
 			//$result = floatval($this->getPrice()) + floatval($this->getPrice()/2)*ceil($this->orderWeight);
-			$result = 4000 + 2000 * ceil($this->orderWeight / 1000);
+			$result = 4000 * ceil($this->orderWeight / 1000);
 		}else{
 			$result = 0;
 		}			

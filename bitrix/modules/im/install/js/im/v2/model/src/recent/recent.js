@@ -10,16 +10,19 @@ import { formatFieldsWithConfig, convertObjectKeysToCamelCase } from 'im.v2.mode
 import { recentFieldsConfig } from './format/field-config';
 import { CallsModel } from './nested-modules/calls';
 
-import type { GetterTree, ActionTree, MutationTree } from 'ui.vue3.vuex';
+import type { Store, GetterTree, ActionTree, MutationTree } from 'ui.vue3.vuex';
 import type { ImModelMessage, ImModelChat } from 'im.v2.model';
 
 import type { RecentItem as ImModelRecentItem } from '../type/recent-item';
+
+type RecentStore = Store<RecentState>;
 
 type RecentState = {
 	collection: {[dialogId: string]: ImModelRecentItem},
 	recentCollection: Set<string>,
 	unreadCollection: Set<string>,
 	copilotCollection: Set<string>,
+	aiAssistantCollection: Set<string>,
 	channelCollection: Set<string>,
 	collabCollection: Set<string>,
 };
@@ -27,8 +30,6 @@ type RecentState = {
 type SetDraftPayload = {
 	id: string | number,
 	text: string,
-	collectionName: string,
-	addMethodName: string
 };
 
 export class RecentModel extends BuilderModel
@@ -52,6 +53,7 @@ export class RecentModel extends BuilderModel
 			recentCollection: new Set(),
 			unreadCollection: new Set(),
 			copilotCollection: new Set(),
+			aiAssistantCollection: new Set(),
 			channelCollection: new Set(),
 			collabCollection: new Set(),
 		};
@@ -110,6 +112,16 @@ export class RecentModel extends BuilderModel
 					return state.collection[id];
 				});
 			},
+			/** @function recent/getAiAssistantCollection */
+			getAiAssistantCollection: (state: RecentState): ImModelRecentItem[] => {
+				return [...state.aiAssistantCollection].filter((dialogId) => {
+					const dialog = this.store.getters['chats/get'](dialogId);
+
+					return Boolean(dialog);
+				}).map((id) => {
+					return state.collection[id];
+				});
+			},
 			/** @function recent/getChannelCollection */
 			getChannelCollection: (state: RecentState): ImModelRecentItem[] => {
 				return [...state.channelCollection].filter((dialogId) => {
@@ -136,11 +148,7 @@ export class RecentModel extends BuilderModel
 					return state.collection[dialogId];
 				});
 
-				const filteredCollection = recentCollectionAsArray.filter((item) => {
-					return !item.isBirthdayPlaceholder && !item.isFakeElement && item.messageId;
-				});
-
-				return [...filteredCollection].sort((a, b) => {
+				return recentCollectionAsArray.sort((a, b) => {
 					const messageA: ImModelMessage = this.#getMessage(a.messageId);
 					const messageB: ImModelMessage = this.#getMessage(b.messageId);
 
@@ -204,11 +212,18 @@ export class RecentModel extends BuilderModel
 					return false;
 				}
 
+				const isNotes = Number.parseInt(dialogId, 10) === Core.getUserId();
+				if (isNotes)
+				{
+					return false;
+				}
+
 				const dialog = this.store.getters['chats/get'](dialogId);
 				if (!dialog || dialog.type !== ChatType.user)
 				{
 					return false;
 				}
+
 				const hasVacation = this.store.getters['users/hasVacation'](dialogId);
 				if (!hasVacation)
 				{
@@ -249,6 +264,18 @@ export class RecentModel extends BuilderModel
 
 				return message.date;
 			},
+			/** @function recent/isInRecentCollection */
+			isInRecentCollection: (state: RecentState) => (dialogId: string): boolean => {
+				return state.recentCollection.has(dialogId);
+			},
+			/** @function recent/isInCollabCollection */
+			isInCollabCollection: (state: RecentState) => (dialogId: string): boolean => {
+				return state.collabCollection.has(dialogId);
+			},
+			/** @function recent/isInCopilotCollection */
+			isInCopilotCollection: (state: RecentState) => (dialogId: string): boolean => {
+				return state.copilotCollection.has(dialogId);
+			},
 		};
 	}
 
@@ -258,7 +285,7 @@ export class RecentModel extends BuilderModel
 	{
 		return {
 			/** @function recent/setRecent */
-			setRecent: async (store, payload: Array | Object) => {
+			setRecent: async (store: RecentStore, payload: Array | Object) => {
 				const itemIds = await Core.getStore().dispatch('recent/store', payload);
 
 				store.commit('setRecentCollection', itemIds);
@@ -266,35 +293,42 @@ export class RecentModel extends BuilderModel
 				this.#updateUnloadedRecentCounters(payload);
 			},
 			/** @function recent/setUnread */
-			setUnread: async (store, payload: Array | Object) => {
+			setUnread: async (store: RecentStore, payload: Array | Object) => {
 				const itemIds = await this.store.dispatch('recent/store', payload);
 				store.commit('setUnreadCollection', itemIds);
 			},
 			/** @function recent/setCopilot */
-			setCopilot: async (store, payload: Array | Object) => {
+			setCopilot: async (store: RecentStore, payload: Array | Object) => {
 				const itemIds = await this.store.dispatch('recent/store', payload);
 				store.commit('setCopilotCollection', itemIds);
 
 				this.#updateUnloadedCopilotCounters(payload);
 			},
+			/** @function recent/setAiAssistant */
+			setAiAssistant: async (store: RecentStore, payload: Array | Object) => {
+				const itemIds = await this.store.dispatch('recent/store', payload);
+				store.commit('setAiAssistantCollection', itemIds);
+
+				this.#updateUnloadedCopilotCounters(payload);
+			},
 			/** @function recent/setChannel */
-			setChannel: async (store, payload: Array | Object) => {
+			setChannel: async (store: RecentStore, payload: Array | Object) => {
 				const itemIds = await this.store.dispatch('recent/store', payload);
 				store.commit('setChannelCollection', itemIds);
 			},
 			/** @function recent/setCollab */
-			setCollab: async (store, payload: Array | Object) => {
+			setCollab: async (store: RecentStore, payload: Array | Object) => {
 				const itemIds = await this.store.dispatch('recent/store', payload);
 				store.commit('setCollabCollection', itemIds);
 
 				this.#updateUnloadedCollabCounters(payload);
 			},
 			/** @function recent/clearChannelCollection */
-			clearChannelCollection: (store) => {
+			clearChannelCollection: (store: RecentStore) => {
 				store.commit('clearChannelCollection');
 			},
 			/** @function recent/store */
-			store: (store, payload: Array | Object) => {
+			store: (store: RecentStore, payload: Array | Object) => {
 				if (!Array.isArray(payload) && Type.isPlainObject(payload))
 				{
 					payload = [payload];
@@ -330,7 +364,7 @@ export class RecentModel extends BuilderModel
 				return [...itemsToAdd, ...itemsToUpdate].map((item) => item.dialogId);
 			},
 			/** @function recent/update */
-			update: (store, payload: { id: string | number, fields: Object }) => {
+			update: (store: RecentStore, payload: { id: string | number, fields: Object }) => {
 				const { id, fields } = payload;
 				const existingItem: ImModelRecentItem = store.state.collection[id];
 				if (!existingItem)
@@ -344,7 +378,7 @@ export class RecentModel extends BuilderModel
 				});
 			},
 			/** @function recent/unread */
-			unread: (store, payload: { id: string | number, action: boolean }) => {
+			unread: (store: RecentStore, payload: { id: string | number, action: boolean }) => {
 				const existingItem = store.state.collection[payload.id];
 				if (!existingItem)
 				{
@@ -357,7 +391,7 @@ export class RecentModel extends BuilderModel
 				});
 			},
 			/** @function recent/pin */
-			pin: (store, payload: { id: string | number, action: boolean }) => {
+			pin: (store: RecentStore, payload: { id: string | number, action: boolean }) => {
 				const existingItem = store.state.collection[payload.id];
 				if (!existingItem)
 				{
@@ -370,7 +404,7 @@ export class RecentModel extends BuilderModel
 				});
 			},
 			/** @function recent/like */
-			like: (store, payload: { id: string | number, messageId: number, liked: boolean }) => {
+			like: (store: RecentStore, payload: { id: string | number, messageId: number, liked: boolean }) => {
 				const existingItem: ImModelRecentItem = store.state.collection[payload.id];
 				if (!existingItem)
 				{
@@ -389,26 +423,8 @@ export class RecentModel extends BuilderModel
 					fields: { liked: payload.liked === true },
 				});
 			},
-			/** @function recent/setRecentDraft */
-			setRecentDraft: (store, payload: { id: string | number, text: string }) => {
-				Core.getStore().dispatch('recent/setDraft', {
-					id: payload.id,
-					text: payload.text,
-					collectionName: 'recentCollection',
-					addMethodName: 'setRecentCollection',
-				});
-			},
-			/** @function recent/setCopilotDraft */
-			setCopilotDraft: (store, payload: { id: string | number, text: string }) => {
-				Core.getStore().dispatch('recent/setDraft', {
-					id: payload.id,
-					text: payload.text,
-					collectionName: 'copilotCollection',
-					addMethodName: 'setCopilotCollection',
-				});
-			},
 			/** @function recent/setDraft */
-			setDraft: (store, payload: SetDraftPayload) => {
+			setDraft: (store: RecentStore, payload: SetDraftPayload) => {
 				const isRemovingDraft = !Type.isStringFilled(payload.text);
 				if (isRemovingDraft && this.#shouldDeleteItemWithDraft(payload))
 				{
@@ -417,36 +433,28 @@ export class RecentModel extends BuilderModel
 					return;
 				}
 
-				let existingItem = store.state.collection[payload.id];
-				if (!existingItem && !isRemovingDraft)
+				const existingCollectionItem = store.state.recentCollection.has(payload.id);
+				const needsFakeItem = !existingCollectionItem && !isRemovingDraft;
+				if (needsFakeItem)
 				{
-					store.commit('add', { ...this.getElementState(), ...this.#prepareFakeItemWithDraft(payload) });
-					existingItem = store.state.collection[payload.id];
+					this.#handleFakeItemWithDraft(payload, store);
 				}
 
-				const existingCollectionItem = store.state[payload.collectionName].has(payload.id);
-				if (!existingCollectionItem)
-				{
-					if (isRemovingDraft)
-					{
-						return;
-					}
-					store.commit(payload.addMethodName, [payload.id.toString()]);
-				}
-
-				const fields = this.#formatFields({ draft: { text: payload.text.toString() } });
-				if (fields.draft.text === existingItem.draft.text)
+				const existingItem = store.state.collection[payload.id];
+				if (!existingItem)
 				{
 					return;
 				}
 
-				store.commit('update', {
-					dialogId: existingItem.dialogId,
-					fields,
+				void Core.getStore().dispatch('recent/update', {
+					id: payload.id,
+					fields: {
+						draft: { text: payload.text.toString() },
+					},
 				});
 			},
 			/** @function recent/delete */
-			delete: (store, payload: { id: string | number }) => {
+			delete: (store: RecentStore, payload: { id: string | number }) => {
 				const existingItem = store.state.collection[payload.id];
 				if (!existingItem)
 				{
@@ -455,6 +463,7 @@ export class RecentModel extends BuilderModel
 
 				store.commit('deleteFromRecentCollection', existingItem.dialogId);
 				store.commit('deleteFromCopilotCollection', existingItem.dialogId);
+				store.commit('deleteFromAiAssistantCollection', existingItem.dialogId);
 				store.commit('deleteFromChannelCollection', existingItem.dialogId);
 				store.commit('deleteFromCollabCollection', existingItem.dialogId);
 				const canDelete = this.#canDelete(existingItem.dialogId);
@@ -469,7 +478,7 @@ export class RecentModel extends BuilderModel
 				});
 			},
 			/** @function recent/clearUnread */
-			clearUnread: (store) => {
+			clearUnread: (store: RecentStore) => {
 				store.commit('clearUnread');
 			},
 		};
@@ -498,6 +507,14 @@ export class RecentModel extends BuilderModel
 			},
 			deleteFromCopilotCollection: (state: RecentState, payload: string) => {
 				state.copilotCollection.delete(payload);
+			},
+			setAiAssistantCollection: (state: RecentState, payload: string[]) => {
+				payload.forEach((dialogId) => {
+					state.aiAssistantCollection.add(dialogId);
+				});
+			},
+			deleteFromAiAssistantCollection: (state: RecentState, payload: string) => {
+				state.aiAssistantCollection.delete(payload);
 			},
 			deleteFromChannelCollection: (state: RecentState, payload: string) => {
 				state.channelCollection.delete(payload);
@@ -622,6 +639,16 @@ export class RecentModel extends BuilderModel
 		const { type } = this.#getDialog(dialogId);
 
 		return !NOT_DELETABLE_TYPES.includes(type);
+	}
+
+	#handleFakeItemWithDraft(payload: SetDraftPayload, store: RecentStore): void
+	{
+		const existingItem = store.state.collection[payload.id];
+		if (!existingItem)
+		{
+			store.commit('add', { ...this.getElementState(), ...this.#prepareFakeItemWithDraft(payload) });
+		}
+		store.commit('setRecentCollection', [payload.id.toString()]);
 	}
 
 	#prepareFakeItemWithDraft(payload: SetDraftPayload): Partial<ImModelRecentItem>

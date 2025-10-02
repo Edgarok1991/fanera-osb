@@ -6,3 +6,4 @@ $MESS["CT_BL_SEQ_BIZPROC_TITLE"] = "Le processus d'entreprise séquentiel est un
 $MESS["CT_BL_STATE_BIZPROC"] = "Processus d'entreprise avec statut";
 $MESS["CT_BL_STATE_BIZPROC_TITLE"] = "Le processus d'entreprise avec les statuts est un long processus d’entreprise avec le partage des droits d'accès pour gérer des documents de statut différent.";
 $MESS["CT_BL_TOOLBAR_RETURN_LIST_ELEMENT"] = "Revenir à la liste";
+$MESS["CT_BL_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Retour à la liste";

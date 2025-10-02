@@ -346,7 +346,11 @@ abstract class EntityRunForm extends Ui\Reference\RunForm
 
 	protected function preloadEntities()
 	{
-		$requested = array_flip((array)$this->request->get('id'));
+        $ids = array_filter(
+            (array)$this->request->get('id'),
+            'is_numeric'
+        );
+        $requested = $ids ? array_flip($ids) : [];
 		$exists = [];
 
 		foreach ($this->models() as $model)

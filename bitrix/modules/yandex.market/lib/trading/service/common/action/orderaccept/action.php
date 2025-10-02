@@ -79,6 +79,7 @@ class Action extends TradingService\Common\Action\Cart\Action
 				$this->completeOrder();
 
 				$orderNum = $this->getOrderNum();
+                $this->sendUpdateToMarket($orderNum);
 
 				$this->logOrder($orderNum);
 				$this->collectOrder($orderNum, $hasWarnings);
@@ -690,4 +691,16 @@ class Action extends TradingService\Common\Action\Cart\Action
 	{
 		return [];
 	}
+
+    protected function sendUpdateToMarket($externalId)
+    {
+        $order = $this->request->getOrder();
+        $status = $order->getStatus();
+
+        if ($status === 'UNPAID') {
+            return;
+        }
+        $orderFacade = $this->provider->getModelFactory()->getOrderFacadeClassName();
+        $orderFacade::updateOrderNumber($this->provider->getOptions(), $order->getId(), $externalId);
+    }
 }

@@ -1,6 +1,4 @@
 <?
-$MESS["COPY_FOLDER"] = "Folder, do którego pliki zostaną skopiowane (w odniesieniu do folderu głównego):";
-$MESS["COPY_PUBLIC_FILES"] = "Kopiuj publiczne pliki";
 $MESS["FORM_ATTENTION"] = "Ostrzeżenie! Moduł zostanie odinstalowany.";
 $MESS["FORM_BACK"] = "Powrót";
 $MESS["FORM_COMPLETE"] = "Instalacja zakończona.";
@@ -24,5 +22,4 @@ $MESS["FORM_SITE"] = "Strona";
 $MESS["FORM_UNINSTALL_TITLE"] = "Deinstalacja modułu Formularze Sieciowe";
 $MESS["FORM_URL_PUBLIC"] = "Folder dla plików demonstracyjnych:";
 $MESS["FORM_WRONG_MAIN_VERSION"] = "Aby zainstalować ten moduł musisz zaktualizować redzeń systemu do wersji #VER#";
-$MESS["INSTALL_PUBLIC_REW"] = "Zastąp istniejące pliki";
 ?>

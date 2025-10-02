@@ -341,3 +341,16 @@ input.ym-category-parameter__control.is--invalid {
 .select2-dropdown {
 	z-index: 3000 !important;
 }
+
+.ym-category-notification {
+	display: none;
+	background-color: #fff8e1;
+	border-left: 5px solid #ffc107;
+	color: #5f4b00;
+	padding: 14px 20px;
+	margin: 20px 0;
+	border-radius: 4px;
+	font-family: Arial, sans-serif;
+	font-size: 15px;
+	line-height: 1.5;
+}

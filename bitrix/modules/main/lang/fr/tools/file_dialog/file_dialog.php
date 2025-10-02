@@ -1,9 +1,9 @@
-<?
+<?php
 $MESS["MAIN_BFSD_ALL_FILES"] = "Tous les fichiers";
 $MESS["MAIN_BFSD_APPLY"] = "Appliquer";
 $MESS["MAIN_BFSD_BITRIX_PERMS_D"] = "Fermé";
 $MESS["MAIN_BFSD_BITRIX_PERMS_R"] = "Lecture";
-$MESS["MAIN_BFSD_BITRIX_PERMS_U"] = "Flux de documents";
+$MESS["MAIN_BFSD_BITRIX_PERMS_U"] = "Processus d'entreprise";
 $MESS["MAIN_BFSD_BITRIX_PERMS_W"] = "Écrire";
 $MESS["MAIN_BFSD_BITRIX_PERMS_X"] = "Accès administratif complet";
 $MESS["MAIN_BFSD_CLOSE"] = "Annuler";
@@ -47,4 +47,3 @@ $MESS["MAIN_BFSD_VIEW_DET"] = "Détails";
 $MESS["MAIN_BFSD_VIEW_LIST"] = "Liste";
 $MESS["MAIN_BFSD_VIEW_PREW"] = "Aperçu";
 $MESS["file_dialog_warn"] = "S'il vous plaît spécifier le nom de fichier.";
-?>

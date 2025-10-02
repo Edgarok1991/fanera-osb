@@ -1,5 +1,4 @@
 <?
-$MESS["SC_ADD_ERROR"] = "Votre profil est déjà associé avec le profil du réseau social spécifié.";
 $MESS["SC_MESSAGE_FROM_TWITTER"] = "Message de Twitter";
 $MESS["SC_USER_WROTE_YOU"] = "Vous a écrit un message";
 $MESS["socserv_controller_error"] = "Malheureusement, une erreur s'est produite lors d'autorisation de service #NOM_SERVICE#.";

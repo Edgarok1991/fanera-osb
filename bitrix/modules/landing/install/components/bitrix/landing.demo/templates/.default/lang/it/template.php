@@ -14,6 +14,8 @@ $MESS["LANDING_TPL_LABEL_NEW"] = "nuovo";
 $MESS["LANDING_TPL_LABEL_SUBSCRIPTION"] = "Pagato";
 $MESS["LANDING_TPL_LIMIT_REACHED_TITLE"] = "Limite superato";
 $MESS["LANDING_TPL_LOAD_APP_TEMPLATE_2"] = "<span>Scarica</span> modello da Bitrix24.Market";
+$MESS["LANDING_TPL_LOAD_APP_TEMPLATE_2_MSGVER_1"] = "<span>Scarica</span> modello da Market";
+$MESS["LANDING_TPL_MARKET_DISABLE_MSGVER_1"] = "Temporaneamente i modelli non sono disponibili.";
 $MESS["LANDING_TPL_NOT_FOUND_BUTTON"] = "Invia messaggio";
 $MESS["LANDING_TPL_NOT_FOUND_TITLE"] = "Non riesci a trovare il modello di cui hai bisogno?";
 $MESS["LANDING_TPL_PAGE_LIMIT_REACHED_TEXT"] = "<p>Il tuo piano corrente limita il numero di pagine che puoi creare. Devi effettuare l'upgrade per creare altre pagine.</p><p>Con i <a href=\"/settings/license_all.php\" target=\"_blank\">piani commerciali selezionati</a>, puoi creare tutte le pagine che desideri.</p>";

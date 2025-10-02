@@ -9,3 +9,4 @@ $MESS["SONET_NS_MODERATORS_GROUP"] = "Lo asignaron o le quitaron la asignación 
 $MESS["SONET_NS_OWNER_GROUP"] = "Cambio de propietario de grupo de trabajo";
 $MESS["SONET_NS_OWNER_GROUP_MSGVER_1"] = "El propietario del grupo de trabajo cambió";
 $MESS["SONET_NS_SONET_GROUP_EVENT"] = "Actualizaciones del grupo de trabajo";
+$MESS["SONET_NS_SONET_GROUP_TITLE"] = "Grupos de trabajo y proyectos";

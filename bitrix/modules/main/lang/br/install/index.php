@@ -212,7 +212,7 @@ $MESS["MAIN_USER_INVITE_TYPE_DESC"] = "#ID# - ID de usuário
 #NAME# - Nome
 #LAST_NAME# - Sobrenome
 #PASSWORD# - Senha do usuário
-#CHECKWORD# - String de verificação de senha
+#CHECKWORD# - Palavra de verificação de senha
 #XML_ID# - ID do usuário para conectar a fontes de dados externos
 
 ";

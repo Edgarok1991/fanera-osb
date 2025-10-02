@@ -232,8 +232,6 @@ O teste tenta aumentar o valor de <b>memory_limit</b> usando o código:
 <code> ini_set (\"memory_limit\", \"512M\") </code>
 
 Se o valor atual é menor do que isso, adicione essa linha de código para <i>/Bitrix/php_interface/dbconn.php</i>.";
-$MESS["SC_HELP_CHECK_METHOD_EXISTS"] = "O script falha quando é chamado o <i>method_exists</i> em algumas versões PHP. Por favor, vá até esta discussão para mais informações: <a href='http://bugs.php.net/bug.php?id=51425' target=_blank>http://bugs.php.net/bug.php?id=51425</a>
-Instale uma versão PHP diferente para resolver o problema.";
 $MESS["SC_HELP_CHECK_MYSQL_BUG_VERSION"] = "Existem versões MySQL contendo erros que podem causar mau funcionamento do website.
 <b>4.1.21</b> - funções de classificação trabalham incorretamente em certas condições;
 <b>5.0.41</b> - a função EXISTS não funciona corretamente, as funções de busca retornam resultados incorretos;
@@ -324,7 +322,7 @@ O envio de notificação para dispositivos Apple e Android é realizado usando o
 Sua Intranet precisa ter acesso a este servidor para que as notificações push trabalhem como planejado.";
 $MESS["SC_HELP_CHECK_SEARCH"] = "O sistema pode pesquisar texto em documentos no formato Open XML (introduzido no Microsoft Office 2007) para fora da caixa. Para dar suporte a outros formatos de arquivo, especifique caminhos para aplicações de análise <a href=\"/bitrix/admin/settings.php?mid=intranet\">nas configurações do módulo Intranet</a>. Caso contrário, o sistema será capaz de pesquisar nomes de arquivos somente.
 
-<a href=\"http://www.1c-bitrix.ru/products/vmbitrix/index.php\">Bitrix Virtual Appliance</a> suportado por padrão.";
+<a href=\"https://www.bitrix24.com.br/self-hosted/installation.php\">Ambiente Bitrix</a> suportado por padrão.";
 $MESS["SC_HELP_CHECK_SECURITY"] = "O módulo mod_security do Apache, como suhosin o PHP, se destina a proteger o site contra hackers, mas eventualmente ele apenas evita as ações do usuário normal. É recomendado que você use o padrão \"Proactive Protection\" em vez de módulo mod_security.";
 $MESS["SC_HELP_CHECK_SERVER_VARS"] = "Isso irá verificar as variáveis do servidor.
 
@@ -400,7 +398,6 @@ $MESS["SC_STOP_B"] = "Parar";
 $MESS["SC_STOP_TEST_B"] = "Parar";
 $MESS["SC_SUBTITLE_DISK"] = "Verificar o acesso ao disco";
 $MESS["SC_SUBTITLE_DISK_DESC"] = "Os scripts do site deve ter acesso de gravação aos arquivos do site. Isso é necessário para o bom funcionamento do gerenciador de arquivos, upload de arquivo e do sistema de atualização que é usado para manter o kernel do site atualizado.";
-$MESS["SC_SUPPORT_COMMENT"] = "Se você tiver problemas para enviar a mensagem, por favor use o formulário de contato em nosso site:";
 $MESS["SC_SWF_WARN"] = "Objetos SWF não podem ser executados.";
 $MESS["SC_SYSTEM_TEST"] = "verificação do sistema";
 $MESS["SC_TABLES_NEED_REPAIR"] = "Integridade da tabela danificada, precisam ser corrigidos.";
@@ -410,7 +407,6 @@ $MESS["SC_TABLE_COLLATION_NA"] = "Não foi checado devido a erros na tabela de c
 $MESS["SC_TABLE_ERR"] = "Erro na tabela #VAL#:";
 $MESS["SC_TABLE_SIZE_WARN"] = "O tamanho da tabela \"#TABLE#\" é provavelmente muito grandes (#SIZE# M).";
 $MESS["SC_TAB_2"] = "Verificação de acesso";
-$MESS["SC_TAB_5"] = "Suporte técnico";
 $MESS["SC_TESTING"] = "Verificando...";
 $MESS["SC_TESTING1"] = "Testando....";
 $MESS["SC_TEST_CONFIG"] = "Verificação de configuração";
@@ -419,14 +415,6 @@ $MESS["SC_TEST_FAIL"] = "Resposta do servidor inválida. Teste não pode ser co
 $MESS["SC_TEST_START"] = "Começar o teste";
 $MESS["SC_TEST_SUCCESS"] = "Sucesso";
 $MESS["SC_TEST_WARN"] = "O relatório de configuração do servidor está prestes a ser coletado. \\r\\ nSe ocorrer um erro, por favor, desmarque a opção \"Enviar Log de teste\" e tente novamente.";
-$MESS["SC_TIK_ADD_TEST"] = "Enviar Log de Teste";
-$MESS["SC_TIK_DESCR"] = "Descrição do problema";
-$MESS["SC_TIK_DESCR_DESCR"] = "seqüência de operações que causaram o erro, descrição do erro, ...";
-$MESS["SC_TIK_LAST_ERROR"] = "Último texto de erro";
-$MESS["SC_TIK_LAST_ERROR_ADD"] = "anexada";
-$MESS["SC_TIK_SEND_MESS"] = "Enviar mensagem";
-$MESS["SC_TIK_SEND_SUCCESS"] = "A mensagem foi enviada com sucesso. Por favor, verifique sua caixa de entrada #EMAIL# após alguns instantes para confirmação do recebimento da mensagem do sistema de suporte técnico.";
-$MESS["SC_TIK_TITLE"] = "Enviar mensagem para o sistema de suporte técnico";
 $MESS["SC_TIME_DIFF"] = "O tempo acaba por #VAL# segundos.";
 $MESS["SC_TMP_FOLDER_PERMS"] = "Permissão insuficiente para gravar na pasta temporária.";
 $MESS["SC_T_APACHE"] = "Módulos de servidores Web";

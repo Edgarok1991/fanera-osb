@@ -268,11 +268,19 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 								flag = true;
 							}								
 						}
+						/* old
 						else{								
 							if(!flag){
 								extraDeliveryButtons[i] = currentServiceV;
 							}	
-						}						
+						}
+						end of old*/		
+						// fedot 2025-08-20 модифицировано так как flag всегда !. Видимо имелось ввиду полвеока флага после if
+							if(!flag){
+								extraDeliveryButtons[i] = currentServiceV;
+								getDataObj.order.DELIVERY_EXTRA_SERVICES[7][i] = currentServiceV;// добавлено Fedott
+							}					
+							// end of mod
 					}
 					}
 				}

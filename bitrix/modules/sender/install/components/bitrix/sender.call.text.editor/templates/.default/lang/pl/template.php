@@ -1,3 +1,2 @@
-<?
-$MESS["SENDER_CALL_TEXT_EDITOR_DURATION"] = "orientacyjna długość rozmowy";
-?>
+<?php
+$MESS["SENDER_CALL_TEXT_EDITOR_DURATION"] = "orientacyjny czas trwania połączenia";

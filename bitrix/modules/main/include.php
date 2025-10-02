@@ -113,7 +113,7 @@ if (!defined("BX_COMP_MANAGED_CACHE") && COption::GetOptionString("main", "compo
 // global functions
 require_once __DIR__ . "/filter_tools.php";
 
-/*ZDUyZmZY2NhYmIzMjcxNTljYmQzODgwMGM1ZjVkMjZhYTczY2I=*/$GLOBALS['____2123871059']= array(base64_decode('ZGVm'.'aW5l'));if(!function_exists(__NAMESPACE__.'\\___1564132326')){function ___1564132326($_1783103031){static $_1252189064= false; if($_1252189064 == false) $_1252189064=array('RU5D'.'T0RF','WQ'.'==');return base64_decode($_1252189064[$_1783103031]);}};class CBXFeatures{ public static function IsFeatureEnabled($_190571703){ return true;} public static function IsFeatureEditable($_190571703){ return true;} public static function SetFeatureEnabled($_190571703, $_647726148= true){} public static function SaveFeaturesSettings($_1634607177, $_1202215287){} public static function GetFeaturesList(){ return array();} public static function InitiateEditionsSettings($_782129854){} public static function ModifyFeaturesSettings($_782129854, $_335746959){} public static function IsFeatureInstalled($_190571703){ return true;}} $GLOBALS['____2123871059'][0](___1564132326(0), ___1564132326(1));/**/			//Do not remove this
+/*ZDUyZmZZDNlNDA2M2JjZDlkYzMwYzZiZDlmM2RmZmRlMzJkZTQ=*/$GLOBALS['____241772402']= array(base64_decode('ZGVmaW5l'));if(!function_exists(__NAMESPACE__.'\\___593167239')){function ___593167239($_1813225858){static $_307285094= false; if($_307285094 == false) $_307285094=array('RU'.'5DT'.'0RF','WQ==');return base64_decode($_307285094[$_1813225858]);}};class CBXFeatures{ public static function IsFeatureEnabled($_1343327257){ return true;} public static function IsFeatureEditable($_1343327257){ return true;} public static function SetFeatureEnabled($_1343327257, $_94573252= true){} public static function SaveFeaturesSettings($_2087344479, $_1554657903){} public static function GetFeaturesList(){ return array();} public static function InitiateEditionsSettings($_123586906){} public static function ModifyFeaturesSettings($_123586906, $_114122364){} public static function IsFeatureInstalled($_1343327257){ return true;}} $GLOBALS['____241772402'][0](___593167239(0), ___593167239(1));/**/			//Do not remove this
 
 // Component 2.0 template engines
 $GLOBALS['arCustomTemplateEngines'] = [];
@@ -473,7 +473,10 @@ if (!defined("ADMIN_SECTION") || ADMIN_SECTION !== true)
 		define("SITE_TEMPLATE_ID", $siteTemplate);
 	}
 
-	define("SITE_TEMPLATE_PATH", getLocalPath('templates/'.SITE_TEMPLATE_ID, BX_PERSONAL_ROOT));
+	if (!defined('SITE_TEMPLATE_PATH'))
+	{
+		define("SITE_TEMPLATE_PATH", getLocalPath('templates/'.SITE_TEMPLATE_ID, BX_PERSONAL_ROOT));
+	}
 }
 else
 {
@@ -571,13 +574,13 @@ if ((!defined("NOT_CHECK_PERMISSIONS") || NOT_CHECK_PERMISSIONS !== true) && (!d
 
 	if (!$GLOBALS["USER"]->CanDoFileOperation('fm_view_file', [SITE_ID, $real_path]) || (defined("NEED_AUTH") && NEED_AUTH && !$GLOBALS["USER"]->IsAuthorized()))
 	{
-		if ($GLOBALS["USER"]->IsAuthorized() && $arAuthResult["MESSAGE"] == '')
+		if ($GLOBALS["USER"]->IsAuthorized() && empty($arAuthResult["MESSAGE"]))
 		{
 			$arAuthResult = ["MESSAGE" => GetMessage("ACCESS_DENIED").' '.GetMessage("ACCESS_DENIED_FILE", ["#FILE#" => $real_path]), "TYPE" => "ERROR"];
 
 			if (COption::GetOptionString("main", "event_log_permissions_fail", "N") === "Y")
 			{
-				CEventLog::Log("SECURITY", "USER_PERMISSIONS_FAIL", "main", $GLOBALS["USER"]->GetID(), $real_path);
+				CEventLog::Log(CEventLog::SEVERITY_SECURITY, "USER_PERMISSIONS_FAIL", "main", $GLOBALS["USER"]->GetID(), $real_path);
 			}
 		}
 

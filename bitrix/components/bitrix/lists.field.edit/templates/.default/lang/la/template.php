@@ -53,3 +53,4 @@ $MESS["CT_BLFE_TOOLBAR_DELETE_WARNING"] = "¿Usted esta seguro de querer elimina
 $MESS["CT_BLFE_TOOLBAR_FIELDS"] = "Lista de campos";
 $MESS["CT_BLFE_TOOLBAR_FIELDS_TITLE"] = "Configurar lista de campos";
 $MESS["CT_BLFE_TOOLBAR_RETURN_LIST_ELEMENT"] = "VOLVER A LA LISTA DE CAMPOS";
+$MESS["CT_BLFE_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Volver a los campos";

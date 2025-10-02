@@ -1,2 +1,2 @@
 <?php
-$MESS["BIZPROC_NOTIFY_SCHEMA_ACTIVITY"] = "Notificaciones de procesos de negocio";
+$MESS["BIZPROC_NOTIFY_SCHEMA_ACTIVITY"] = "Notificaciones del flujo de trabajo";

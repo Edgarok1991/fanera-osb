@@ -32,5 +32,6 @@ $MESS["CATALOG_INVENTORY_MANAGEMENT_POPUP_BUTTON_TURN_OFF"] = "Desativar";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_POPUP_BUTTON_TURN_OFF_ANYWAY"] = "Desativar de qualquer maneira";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_SELECT_TEXT_B24_SOLO"] = "Você não precisa configurar nada. Basta selecionar o método de cálculo de custos e começar a usar o Gerenciamento de inventário.";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_SLIDER_SUBTITLE_ENABLE_B24"] = "Ative e comece a usar o Gerenciamento de inventário";
+$MESS["CATALOG_INVENTORY_MANAGEMENT_SLIDER_TITLE"] = "Gerenciamento do inventário";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_SLIDER_TITLE_ENABLE_B24"] = "Gerenciamento de inventário Bitrix24";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_TITLE_B24_SOLO"] = "Gerenciamento do inventário";

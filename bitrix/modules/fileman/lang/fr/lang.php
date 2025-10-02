@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["FILEMAN_ACTION"] = "Actions";
 $MESS["FILEMAN_ALERT_COPYMOVE1"] = "Fichiers et / ou dossiers sélectionnés seront";
 $MESS["FILEMAN_ALERT_COPYMOVE2"] = "copié";
@@ -31,7 +31,7 @@ $MESS["FILEMAN_FILE_READ"] = "lu";
 $MESS["FILEMAN_FILE_SAVE_ERROR"] = "Erreur lors de l'enregistrement du fichier !";
 $MESS["FILEMAN_FILE_SIZE"] = "Taille";
 $MESS["FILEMAN_FILE_TIMESTAMP"] = "Chargé";
-$MESS["FILEMAN_FILE_WORKFLOW"] = "Flux de documents";
+$MESS["FILEMAN_FILE_WORKFLOW"] = "Processus d'entreprise";
 $MESS["FILEMAN_FILE_WRITE"] = "Écrire";
 $MESS["FILEMAN_FILTER"] = "Filtre";
 $MESS["FILEMAN_FOLDER_NOT_FOUND"] = "Dossier n'est pas retrouvé";
@@ -50,4 +50,3 @@ $MESS["FILEMAN_UPLOADED_FILES"] = "Images chargées au document : ";
 $MESS["FILEMAN_UPLOAD_BAD_TYPE"] = "Vous ne disposez pas de suffisamment de droits pour charger des fichiers de ce type.";
 $MESS["FILEMAN_UPLOAD_IMAGE"] = "Télécharge un nouveau fichier image local au dossier distant en cours sur le serveur";
 $MESS["FILEMAN_WIDTH"] = "Largeur : ";
-?>

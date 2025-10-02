@@ -6,3 +6,4 @@ $MESS["CT_BL_SEQ_BIZPROC_TITLE"] = "El Proceso de Negocio Secuencial es un proce
 $MESS["CT_BL_STATE_BIZPROC"] = "Proceso de negocio dirigido";
 $MESS["CT_BL_STATE_BIZPROC_TITLE"] = "El Proceso de Negocio Dirigido es un proceso de negocio contínuo con distribución de permisos de acceso para manejar documentos en diferentes estados.";
 $MESS["CT_BL_TOOLBAR_RETURN_LIST_ELEMENT"] = "Volver a la lista";
+$MESS["CT_BL_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Volver a la lista";

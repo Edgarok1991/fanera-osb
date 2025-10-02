@@ -10,4 +10,5 @@ $MESS["DOCUMENT_CONTROLLER_DELETE_ERROR"] = "Erro ao excluir o objeto de invent�
 $MESS["DOCUMENT_CONTROLLER_MANAGEMENT_NOT_ENABLED"] = "Você tem que ativar o gerenciamento do inventário para processar o objeto de inventário";
 $MESS["DOCUMENT_CONTROLLER_NO_INVENTORY_MANAGEMENT_ENABLED_ERROR"] = "O gerenciamento do inventário não está disponível no seu plano.";
 $MESS["DOCUMENT_CONTROLLER_NO_RIGHTS_ERROR"] = "Permissões insuficientes para salvar o objeto de inventário";
+$MESS["DOCUMENT_CONTROLLER_NO_RIGHTS_TO_DELETE_ERROR"] = "Permissões insuficientes para excluir o objeto de inventário \"#DOC_TITLE#\".";
 $MESS["DOCUMENT_CONTROLLER_NO_STORE_RIGHTS_ERROR"] = "Não é possível concluir a ação porque você não tem permissões suficientes para visualizar e selecionar depósitos.";

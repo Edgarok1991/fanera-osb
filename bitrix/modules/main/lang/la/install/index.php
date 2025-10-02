@@ -85,12 +85,12 @@ $MESS["MAIN_INSTALL_EVENT_TYPE_NEW_DEVICE_LOGIN_DESC"] = "#USER_ID# - ID del usu
 ";
 $MESS["MAIN_INSTALL_EVENT_TYPE_USER_CODE_REQUEST"] = "Solicitud de código de verificación";
 $MESS["MAIN_INSTALL_EVENT_TYPE_USER_CODE_REQUEST_DESC"] = "#USER_ID# - ID de usuario
-#STATUS# - Estado de login
-#LOGIN# - Login
+#STATUS# - Estado del inicio de sesión
+#LOGIN# - Inicio de sesión
 #CHECKWORD# - Código de verificación
 #NAME# - Nombre
 #LAST_NAME# - Apellido
-#EMAIL# - Correo electrónico del usuario
+#EMAIL# - Email del usuario
 ";
 $MESS["MAIN_MAIL_CONFIRM_EVENT_TYPE_DESC"] = "#EMAIL_TO# - Dirección de correo electrónico por confirmar
 #CONFIRM_CODE# - Código de confirmación";
@@ -208,14 +208,16 @@ Para cambiar la contraseña siga por favor el siguiente link:
 http://#SERVER_NAME#/auth.php?change_password=yes&USER_LOGIN=#URL_LOGIN#&USER_CHECKWORD=#CHECKWORD#";
 $MESS["MAIN_USER_INVITE_EVENT_NAME"] = "#SITE_NAME#: Invitación al sitio web";
 $MESS["MAIN_USER_INVITE_TYPE_DESC"] = "#ID# - ID del usuario
-#LOGIN# - Login
-#URL_LOGIN# - Inicio de sesión codificado para su uso en la URL
-#EMAIL# - EMail
+#LOGIN# - Inicio de sesión
+#URL_LOGIN# - Inicio de sesión codificado para usarse en la URL
+#EMAIL# - Email
 #NAME# - Nombre
 #LAST_NAME# - Apellido
 #PASSWORD# - Contraseña del usuario
-#CHECKWORD# - Cadena de verificación de contraseña
-#XML_ID# - ID del usuario para enlazar con fuentes de datos externas";
+#CHECKWORD# - Palabra clave de la contraseña
+#XML_ID# - ID del usuario para enlazar con fuentes de datos externas
+
+";
 $MESS["MAIN_USER_INVITE_TYPE_NAME"] = "Invitación a un nuevo usuario del sitio web";
 $MESS["MAIN_USER_PASS_CHANGED_EVENT_DESC"] = "Mensaje informativo de #SITE_NAME#
 ---------------------------------------

@@ -32,5 +32,6 @@ $MESS["CATALOG_INVENTORY_MANAGEMENT_POPUP_BUTTON_TURN_OFF"] = "Wyłącz";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_POPUP_BUTTON_TURN_OFF_ANYWAY"] = "Wyłącz mimo to";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_SELECT_TEXT_B24_SOLO"] = "Nie trzeba niczego konfigurować. Wystarczy wybrać metodę kalkulacji kosztów i rozpocząć korzystanie z zarządzania asortymentem.";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_SLIDER_SUBTITLE_ENABLE_B24"] = "Włącz i zacznij korzystać z zarządzania asortymentem";
+$MESS["CATALOG_INVENTORY_MANAGEMENT_SLIDER_TITLE"] = "Zarządzanie asortymentem";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_SLIDER_TITLE_ENABLE_B24"] = "Zarządzanie asortymentem Bitrix24";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_TITLE_B24_SOLO"] = "Zarządzanie asortymentem";

@@ -2,7 +2,6 @@
 $MESS["FILL_TO_MAIL_M"] = "Adres e-mail ukryty";
 $MESS["MAIN_ADMIN_DEFAULT_LANG"] = "Podstawowy język panelu administracyjnego";
 $MESS["MAIN_AUDIT_OPTIONS"] = "Dziennik wydarzeń";
-$MESS["MAIN_CATALOG_STAT_SETTINGS"] = "Recommendation Service";
 $MESS["MAIN_COMPRES_CSS_JS"] = "Kompresuj scalone pliki CSS i JS:";
 $MESS["MAIN_CONVERT_UNIX_NEWLINE_2_WINDOWS"] = "Konwertuj Unix nowej linii do formatu Windows przy wysyłaniu wiadomości:";
 $MESS["MAIN_DISK_SPACE"] = "Dostępne miejsce na dysku (MB):";
@@ -24,7 +23,6 @@ $MESS["MAIN_EVENT_LOG_TASK"] = "Log zmiany praw dostępu";
 $MESS["MAIN_EVENT_LOG_USER_DELETE"] = "Użytkownik usunięty";
 $MESS["MAIN_EVENT_LOG_USER_EDIT"] = "Aktualizacje profilu użytkownika";
 $MESS["MAIN_EVENT_LOG_USER_GROUPS"] = "Logi zmiany grupy użytkownika";
-$MESS["MAIN_GATHER_CATALOG_STAT"] = "Użyj recommendation service produktu";
 $MESS["MAIN_GATHER_USER_STAT"] = "Zbierz statystyki ruchu na stronie";
 $MESS["MAIN_LEFT_MENU_TYPE"] = "Inny typ menu do mapy strony:";
 $MESS["MAIN_OPTIMIZE_CSS"] = "Scalanie plików CSS szablonu w jednym pliku:";

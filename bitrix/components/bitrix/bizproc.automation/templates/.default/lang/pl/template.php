@@ -17,8 +17,8 @@ $MESS["BIZPROC_AUTOMATION_CMP_DEACTIVATE_TRIGGER_ALERT_BUTTON_TEXT"] = "OK";
 $MESS["BIZPROC_AUTOMATION_CMP_DEACTIVATE_TRIGGER_ALERT_MESSAGE"] = "Wybrane działanie zostało zastosowane wyłącznie do reguł automatyzacji. Wyzwalaczy nie można włączać ani wyłączać.";
 $MESS["BIZPROC_AUTOMATION_CMP_DEBUGGER"] = "Tryb testowy";
 $MESS["BIZPROC_AUTOMATION_CMP_DEBUGGER_SESSION_LIST_MENU"] = "Dzienniki testowe";
-$MESS["BIZPROC_AUTOMATION_CMP_DELAY_AFTER_HELP"] = "Okres opóźnienia zastosowania reguły po zmianie statusu jednostki CRM";
-$MESS["BIZPROC_AUTOMATION_CMP_DELAY_BEFORE_HELP"] = "Reguła będzie stosowana w określonym momencie przed datą wskazaną w jednostce CRM. Na przykład przypomnienie o płatności może zostać wysłane jeden dzień przed wyznaczonym terminem";
+$MESS["BIZPROC_AUTOMATION_CMP_DELAY_AFTER_HELP"] = "Okres opóźnienia zastosowania reguły po zmianie statusu obiektu CRM.";
+$MESS["BIZPROC_AUTOMATION_CMP_DELAY_BEFORE_HELP"] = "Reguła będzie stosowana w określonym momencie przed datą wskazaną w obiekcie CRM. Na przykład przypomnienie o płatności może zostać wysłane jeden dzień przed terminem.";
 $MESS["BIZPROC_AUTOMATION_CMP_DELAY_IN_HELP"] = "Reguła automatyzacji zostanie uruchomiona o określonej godzinie";
 $MESS["BIZPROC_AUTOMATION_CMP_DELAY_NOW_HELP"] = "Reguła automatyzacji zostanie uruchomiona natychmiast po przejściu obiektu do wybranego stanu";
 $MESS["BIZPROC_AUTOMATION_CMP_DISK_ATTACHED_FILES"] = "Załączniki";
@@ -44,7 +44,9 @@ $MESS["BIZPROC_AUTOMATION_CMP_ROBOTS_AND_TRIGGERS_MOVED"] = "Przeniesione reguł
 $MESS["BIZPROC_AUTOMATION_CMP_ROBOTS_COPIED"] = "Skopiowane reguły automatyzacji: #ACCEPTED_COUNT# z #TOTAL_COUNT#";
 $MESS["BIZPROC_AUTOMATION_CMP_ROBOTS_DELETED"] = "Usunięte reguły automatyzacji: #ACCEPTED_COUNT# z #TOTAL_COUNT#";
 $MESS["BIZPROC_AUTOMATION_CMP_ROBOTS_MOVED"] = "Przeniesione reguły automatyzacji: #ACCEPTED_COUNT# z #TOTAL_COUNT#";
-$MESS["BIZPROC_AUTOMATION_CMP_ROBOT_HELP"] = "Reguły automatyzacji służą usprawnieniu procesu zarządzania klientami i pomagają pracownikom postępować zgodnie z algorytmem przetwarzania leadów. Reguły automatyzacji podejmą działania w sposób bezobsługowy: wyślą e-maile, wykonają połączenia itp.";
+$MESS["BIZPROC_AUTOMATION_CMP_ROBOT_HELP"] = "Korzystaj z reguł automatyzacji, aby usprawnić proces zarządzania klientami i pomóc pracownikom podążać zatwierdzoną ścieżką przetwarzania leadów. Reguły automatyzacji będą wykonywać działania w sposób nienadzorowany: wysyłać wiadomości e-mail, wykonywać połączenia itp.
+
+Reguła automatyzacji jest powiązana z określonym statusem. Gdy tylko obiekt CRM przejdzie do nowego statusu, aktywowana zostaje reguła automatyzacji zdefiniowana dla danego statusu. Reguły automatyzacji mogą określać czas aktywacji i działanie: zadanie, powiadomienie, wiadomość e-mail, połączenie lub inne wybrane działanie.";
 $MESS["BIZPROC_AUTOMATION_CMP_ROBOT_LIST"] = "Reguły automatyzacji";
 $MESS["BIZPROC_AUTOMATION_CMP_SAVE"] = "Zapisz";
 $MESS["BIZPROC_AUTOMATION_CMP_SEARCH_PLACEHOLDER"] = "szukaj";

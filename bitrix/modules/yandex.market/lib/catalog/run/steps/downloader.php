@@ -46,7 +46,7 @@ class Downloader extends Data\Run\StepSkeleton
 
 	public function iterateSteps(Data\Run\Waterfall $waterfall, $action, Data\Run\Offset $offset)
 	{
-		foreach ($this->steps($action) as $step)
+		foreach ($this->steps() as $step)
 		{
 			if (!$offset->tick('step')) { continue; }
 
@@ -58,18 +58,11 @@ class Downloader extends Data\Run\StepSkeleton
 		$waterfall->next();
 	}
 
-    private function steps($action)
+    private function steps()
     {
-        if ($action === Catalog\Run\Processor::ACTION_FULL)
-        {
-            return [
-                new Downloader\PublishedReloader($this->processor),
-                new Downloader\UnknownActualizer($this->processor),
-            ];
-        }
-
         return [
-            new Downloader\UnknownActualizer($this->processor),
+            new Downloader\PublishedReloader($this->processor),
+            new Downloader\UnknownActualizer($this->processor)
         ];
     }
 

@@ -18,6 +18,7 @@ $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_EXIT_DIALOG_DESCRIPTION"] = "Les informa
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_EXIT_DIALOG_TITLE"] = "Annuler le lancement du processus d'entreprise";
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_EXPAND_DESCRIPTION"] = "Plus";
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_MAIN_SECTION_TITLE"] = "Paramètres du processus d'entreprise";
+$MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_NETWORK_ERROR"] = "Quelque chose s'est mal passé. Veuillez réessayer.";
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_NOT_TUNING_CONSTANTS"] = "Le processus d'entreprise peut être démarré une fois que l'administrateur a spécifié les constantes.";
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_NOT_TUNING_CONSTANTS_HINT"] = "Constantes non spécifiées";
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_NOT_TUNING_CONSTANTS_NOTIFY"] = "Administrateurs";

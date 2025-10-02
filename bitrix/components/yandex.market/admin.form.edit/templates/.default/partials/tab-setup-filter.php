@@ -57,10 +57,10 @@ if (!empty($arResult['ITEM']['IBLOCK_LINK']))
 
 					?>
 					<input type="hidden" name="IBLOCK_LINK[<?= $iblockLinkIndex ?>][ID]" value="<?= isset($iblockLink['ID']) ? $iblockLink['ID'] : '' ?>" />
-					<input type="hidden" name="IBLOCK_LINK[<?= $iblockLinkIndex ?>][IBLOCK_ID]" value="<?= $iblockLink['IBLOCK_ID'] ?>" />
+					<input type="hidden" name="IBLOCK_LINK[<?= $iblockLinkIndex ?>][IBLOCK_ID]" value="<?= htmlspecialcharsbx($iblockLink['IBLOCK_ID']) ?>" />
 					<span class="b-heading level--3 <?= $isFirstIblockLink ? '' : 'spacing--3x2' ?>">
 						<?= Loc::getMessage('YANDEX_MARKET_T_ADMIN_INTERFACE_FORM_IBLOCK_SECTION', [
-							'#IBLOCK_NAME#' => !empty($iblockLink['CONTEXT']['IBLOCK_NAME']) ? '&laquo;' . $iblockLink['CONTEXT']['IBLOCK_NAME'] . '&raquo;' : '#' . $iblockLink['IBLOCK_ID']
+							'#IBLOCK_NAME#' => !empty($iblockLink['CONTEXT']['IBLOCK_NAME']) ? '&laquo;' . $iblockLink['CONTEXT']['IBLOCK_NAME'] . '&raquo;' : '#' . htmlspecialcharsbx($iblockLink['IBLOCK_ID'])
 						]) ?>
 					</span>
 					<div class="b-form-panel depth--1">

@@ -86,5 +86,5 @@ $MESS["SONET_IM_NEW_POST_PUBLISHED_WO_TITLE"] = "Sua #link_post_start#postagem#l
 $MESS["SONET_IM_NEW_POST_PUBLISHED_W_TITLE"] = "Sua #link_post_start#postagem \"#title#\"#link_post_end# foi publicada pelo moderador";
 $MESS["SONET_IM_NEW_POST_TO_MODERATE_WO_TITLE"] = "Nova postagem foi enviada para #link_mod_start#moderation#link_mod_end#";
 $MESS["SONET_IM_NEW_POST_TO_MODERATE_W_TITLE"] = "Nova postagem \"#title#\" foi enviada para #link_mod_start#moderation#link_mod_end#";
-$MESS["SONET_IM_POST_GRAT_NEW"] = "elogiou você na postagem #link_post_start##title##link_post_end#";
-$MESS["SONET_PUSH_POST_GRAT_NEW"] = "#name# fez um elogio em #title#";
+$MESS["SONET_IM_POST_GRAT_NEW"] = "demonstrou apreciação por você na postagem #link_post_start##title##link_post_end#";
+$MESS["SONET_PUSH_POST_GRAT_NEW"] = "#name# demonstrou apreciação em #title#";

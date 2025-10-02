@@ -36,6 +36,12 @@ $MESS["LANDING_SITE_TILE_NOT_PUBLISHED_MSG_STORE"] = "La tienda online aún no e
 $MESS["LANDING_SITE_TILE_NOT_PUBLISHED_TITLE"] = "Ver sitio";
 $MESS["LANDING_SITE_TILE_NOT_PUBLISHED_TITLE_STORE"] = "Ver tienda en linea";
 $MESS["LANDING_SITE_TILE_OPEN"] = "Abrir";
+$MESS["LANDING_SITE_TILE_POPUP_COPILOT_BUTTON"] = "Crear un sitio";
+$MESS["LANDING_SITE_TILE_POPUP_COPILOT_DESCRIPTION"] = "Si es necesario y no está activo, el modo de prueba se activará<br> cuando haga clic en el botón \"Crear un sitio\".";
+$MESS["LANDING_SITE_TILE_POPUP_COPILOT_LIST_TEXT_1"] = "Describa sus requisitos";
+$MESS["LANDING_SITE_TILE_POPUP_COPILOT_LIST_TEXT_2"] = "La IA creará el diseño, las imágenes y los textos del sitio";
+$MESS["LANDING_SITE_TILE_POPUP_COPILOT_LIST_TEXT_3"] = "Su sitio estará listo en un par de minutos";
+$MESS["LANDING_SITE_TILE_POPUP_COPILOT_TITLE"] = "<div class=\"landing-site_title-popup-title-node\">La IA creará su sitio</div> <div class=\"landing-site_title-popup-title-node-2\">en 3 sencillos pasos</div>";
 $MESS["LANDING_SITE_TILE_POPUP_COPY_LINK"] = "Copiar enlace";
 $MESS["LANDING_SITE_TILE_POPUP_COPY_LINK_COMPLETE"] = "Enlace copiado.";
 $MESS["LANDING_SITE_TILE_POPUP_CREATE_TEST_ORDER"] = "Hacer un pedido de prueba";

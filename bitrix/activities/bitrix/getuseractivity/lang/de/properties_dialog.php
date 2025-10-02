@@ -7,6 +7,7 @@ $MESS["BPCRU_PD_USER_BOSS"] = "Für Nutzer";
 $MESS["BPCRU_PD_MAX_LEVEL"] = "Das Vorgesetztenniveau (je mehr umso höher)";
 $MESS["BPCRU_PD_TYPE_RANDOM"] = "Zufällig";
 $MESS["BPCRU_PD_TYPE_BOSS"] = "Vorgesetzter";
+$MESS["BPCRU_PD_TYPE_LEAD"] = "Teamleiter";
 $MESS["BPCRU_PD_MAX_LEVEL_1"] = "1 (direkter Vorgesetzter)";
 $MESS["BPCRU_PD_SKIP_ABSENT"] = "Abwesende überspringen";
 $MESS["BPCRU_PD_YES"] = "Ja";

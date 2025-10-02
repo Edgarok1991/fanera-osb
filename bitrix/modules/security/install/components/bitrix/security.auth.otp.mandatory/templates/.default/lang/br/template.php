@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["SECURITY_OTP_MANDATORY_AUTH_APP_EXECUTE"] = "Execute o aplicativo";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_APP_EXECUTE2"] = "e clique no botão <strong>Configurar</strong>";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_APP_EXECUTE_TMP"] = "e clique no botão da nova conta";
@@ -27,9 +27,9 @@ $MESS["SECURITY_OTP_MANDATORY_AUTH_INPUT_METHODS_SEPARATOR"] = "ou";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE"] = "Baixar o aplicativo Bitrix24 OTP";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE2"] = "para seu telefone da AppStore ou GooglePlay";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE2_TMP"] = "para seu telefone da AppStore, GooglePlay";
+$MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE_MSGVER_1"] = "Baixar o aplicativo para celular Bitrix OTP";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE_TMP"] = "Baixar FreeOTP ou Google Authenticator";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_SCAN_CODE"] = "Ler o código QR";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_SCAN_DESCR"] = "Para ler o código, leve a câmera de seu celular para a tela e aguarde até que o aplicativo tenha lido o código.";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_UNKNOWN_ERROR"] = "Erro inesperado. Tente novamente mais tarde.";
 $MESS["SECURITY_OTP_MANDATORY_REQUIRED"] = "Você não pode fazer login sem uma senha avulsa.";
-?>

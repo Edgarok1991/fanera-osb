@@ -2,6 +2,7 @@
 $MESS["SONET_EXT_COMMON_AJAX_ERROR"] = "Błąd przetwarzania żądania.";
 $MESS["SONET_EXT_COMMON_B24_SONET_GROUP_FEATURES_TEXT"] = "<p>Prawa dostępu umożliwiają łatwe i wygodne usprawnianie workflowów w grupie roboczej. Pozwalają na wybór narzędzi dostępnych dla pracowników.<p>Prawa dostępu dostępne są wyłącznie w planach głównych.";
 $MESS["SONET_EXT_COMMON_B24_SONET_GROUP_FEATURES_TITLE"] = "Uzyskaj więcej opcji dla swojego Bitrix24";
+$MESS["SONET_EXT_COMMON_GROUP_MENU_CONVERT_TO_COLLAB"] = "Skonwertuj do collaba";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY"] = "Kopiuj grupę roboczą";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY_PROJECT"] = "Kopiuj projekt";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY_SCRUM"] = "Kopiuj Scrum";

@@ -2,7 +2,6 @@
 $MESS["FILL_TO_MAIL_M"] = "Dirección de e-mail en el título";
 $MESS["MAIN_ADMIN_DEFAULT_LANG"] = "Idioma por defecto para el Panel de Control:";
 $MESS["MAIN_AUDIT_OPTIONS"] = "Registro de eventos";
-$MESS["MAIN_CATALOG_STAT_SETTINGS"] = "Recomendación sobre el servicio";
 $MESS["MAIN_COMPRES_CSS_JS"] = "Comprimir archivos CSS y JS fusionados:";
 $MESS["MAIN_CONVERT_UNIX_NEWLINE_2_WINDOWS"] = "Convertir Unix CR a Windows CR+LF al enviar e-mails";
 $MESS["MAIN_DISK_SPACE"] = "Espacio disponible en el disco (MB):";
@@ -26,7 +25,6 @@ $MESS["MAIN_EVENT_LOG_TASK"] = "Cambios en el nivel de permisos de accesos";
 $MESS["MAIN_EVENT_LOG_USER_DELETE"] = "Eliminación de usuario";
 $MESS["MAIN_EVENT_LOG_USER_EDIT"] = "Actualizaciones en perfil del usuario";
 $MESS["MAIN_EVENT_LOG_USER_GROUPS"] = "Actualizaciones en Grupos de usuarios";
-$MESS["MAIN_GATHER_CATALOG_STAT"] = "Servicio de recomendación de productos";
 $MESS["MAIN_GATHER_USER_STAT"] = "Recopilar las estadísticas de tráfico del sitio web";
 $MESS["MAIN_LEFT_MENU_TYPE"] = "Tipo de menú para los otros niveles:";
 $MESS["MAIN_MOVE_JS_TO_BODY"] = "Mueva JavaScript para la parte inferior página:";

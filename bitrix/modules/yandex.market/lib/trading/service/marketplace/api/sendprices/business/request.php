@@ -11,7 +11,7 @@ class Request extends Market\Api\Partner\Reference\BusinessRequest
 
 	public function getPath()
 	{
-		return '/businesses/' . $this->getBusinessId() . '/offer-prices/updates.json';
+		return '/businesses/' . $this->getBusinessId() . '/offer-prices/updates';
 	}
 
 	public function getMethod()

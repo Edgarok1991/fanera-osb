@@ -3,7 +3,6 @@ $MESS["EPILOG_ADMIN_SM_1c_bitrix"] = "Bitrix Site Manager";
 $MESS["EPILOG_ADMIN_SM_1c_bitrix_portal"] = "Bitrix24";
 $MESS["EPILOG_ADMIN_SM_bitrix"] = "Bitrix Site Manager";
 $MESS["EPILOG_ADMIN_SM_bitrix_portal"] = "Bitrix24";
-$MESS["EPILOG_ADMIN_SM_ua_bitrix_portal"] = "Bitrix24";
 $MESS["EPILOG_ADMIN_URL_MAIN_TEXT_bitrix"] = "www.bitrix24.es";
 $MESS["EPILOG_ADMIN_URL_MAIN_TEXT_bitrix_portal"] = "www.bitrix24.es";
 $MESS["EPILOG_ADMIN_URL_MAIN_bitrix"] = "https://www.bitrix24.es/";

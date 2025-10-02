@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["SECURITY_OTP_APP_EXECUTE"] = "Exécutez l'application";
 $MESS["SECURITY_OTP_APP_EXECUTE2"] = "et cliquez sur <strong>Configurer</strong>";
 $MESS["SECURITY_OTP_APP_EXECUTE_TMP"] = "et cliquez sur l'icône pour ajouter un nouveau compte";
@@ -28,8 +28,8 @@ $MESS["SECURITY_OTP_HAND_TYPE"] = "Entrez le code manuellement";
 $MESS["SECURITY_OTP_MOBILE"] = "Téléchargez l'application mobile Bitrix24 OTP";
 $MESS["SECURITY_OTP_MOBILE2"] = "pour votre téléphone sur l'AppStore ou GooglePlay";
 $MESS["SECURITY_OTP_MOBILE2_TMP"] = "pour votre téléphone à partir de l'AppStore ou GooglePlay";
+$MESS["SECURITY_OTP_MOBILE_MSGVER_1"] = "Téléchargez l'application mobile Bitrix OTP";
 $MESS["SECURITY_OTP_MOBILE_TMP"] = "Téléchargez l'application mobile FreeOTP ou Google Authenticator";
 $MESS["SECURITY_OTP_SCAN_CODE"] = "Scannez le code QR";
 $MESS["SECURITY_OTP_SCAN_DESCR"] = "Scannez le code, apportez l'appareil photo de votre téléphone à l'écran et attendre jusqu'à ce que l'application a scanné le code.";
 $MESS["SECURITY_OTP_UNKNOWN_ERROR"] = "Erreur inattendue. Veuillez réessayer plus tard.";
-?>

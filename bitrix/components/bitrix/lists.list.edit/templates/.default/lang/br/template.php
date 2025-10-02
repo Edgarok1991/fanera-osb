@@ -67,3 +67,4 @@ $MESS["CT_BLLE_TOOLBAR_LIST_TITLE"] = "Visualizar e editar os elementos da lista
 $MESS["CT_BLLE_TOOLBAR_MIGRATE_PROCESSES"] = "Mover fluxos de trabalho";
 $MESS["CT_BLLE_TOOLBAR_MIGRATE_WARNING_PROCESS"] = "Você tem certeza de que deseja mover essa lista?";
 $MESS["CT_BLLE_TOOLBAR_RETURN_LIST_ELEMENT"] = "VOLTAR À LISTA";
+$MESS["CT_BLLE_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Voltar à lista";

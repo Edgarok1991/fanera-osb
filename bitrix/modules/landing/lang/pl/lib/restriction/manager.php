@@ -1,4 +1,6 @@
 <?php
+$MESS["LANDING_LANDING_ERROR_PAYMENT_FAILED"] = "Ta strona została utworzona przez aplikację zainstalowaną w Twoim Bitrix24. Aby opublikować tę stronę, należy odnowić subskrypcję Marketu.";
+$MESS["LANDING_LANDING_ERROR_PAYMENT_FAILED_BLOCK"] = "Ten blok został utworzony przez aplikację zainstalowaną w Twoim Bitrix24. Aby opublikować tę stronę, należy odnowić subskrypcję Marketu.";
 $MESS["LANDING_LANDING_PAYMENT_FAILED_BLOCK"] = "Ten blok został dodany przez aplikację zainstalowaną w Twoim Bitrix24. Aby opublikować tę stronę, musisz subskrybować Bitrix24.Market.";
 $MESS["LANDING_LIMIT_FREE_DOMEN"] = "Darmowa domena jest niedostępna w Twoim planie. Przejdź na jeden z głównych planów lub nie używaj darmowej domeny dla tej strony.";
 $MESS["LANDING_LIMIT_KNOWLEDGE_BASE_NUMBER_PAGE"] = "Nie możesz utworzyć więcej baz wiedzy w ramach bieżącego planu. Aby utworzyć nową bazę wiedzy, przejdź na wyższy plan.";

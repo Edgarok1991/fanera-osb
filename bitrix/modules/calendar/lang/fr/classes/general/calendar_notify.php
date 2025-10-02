@@ -35,7 +35,7 @@ $MESS["EC_MESS_REC_INVITE"] = "#OWNER_NAME# vous invite à participer à l'évè
 $MESS["EC_MESS_REC_INVITE_SITE"] = "Je souhaiterais vous inviter à participer à l'évènement récurrent \"[B]#TITLE#[/B]\" [B]#ACTIVE_FROM#, #RRULE#[/B]";
 $MESS["EC_MESS_REC_THIS_CANCEL"] = "Une occurrence de l'évènement \"[B]#TITLE#[/B]\" ([B]#ACTIVE_FROM#[/B]), à laquelle vous deviez participer, a été annulée par #OWNER_NAME#";
 $MESS["EC_MESS_REC_THIS_CANCEL_SITE"] = "Une occurrence de l'évènement \"[B]#TITLE#[/B]\" ([B]#ACTIVE_FROM#[/B]), à laquelle vous deviez participer, a été annulée";
-$MESS["EC_MESS_VIEW_OWN_CALENDAR"] = "Vous pouvez consulter d'autres évènements et rencontres dans votre [url=#LINK#]calendrier personnel[/url]";
+$MESS["EC_MESS_VIEW_OWN_CALENDAR"] = "Vous pouvez consulter d'autres événements dans votre [url=#LINK#]calendrier personnel[/url]";
 $MESS["EC_MESS_VIEW_OWN_CALENDAR_OUT"] = "Vous pouvez chercher d'autres évènements et réunions dans votre calendrier personnel : #LINK#";
 $MESS["EC_NOTIFY_ATTENDEES_CHANGED"] = "L'évènement \"#TITLE#\", auquel vous devez participer, a changé ses invités. Date de l'évènement : #ACTIVE_FROM#";
 $MESS["EC_NOTIFY_CANCEL_BOOKING_ALL"] = "La réservation de la salle de réunion a été annulée pour tous vos évènements \"[url=#LINK#]#EVENT#[/url]\" qui doivent avoir lieu [B]#FREQUENCY#, #FROM_TIME#[/B].";

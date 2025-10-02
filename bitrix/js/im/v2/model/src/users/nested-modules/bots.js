@@ -1,6 +1,9 @@
-import { BotCode, BotType, RawBotType } from 'im.v2.const';
 import { BuilderModel, type GetterTree, type ActionTree, type MutationTree } from 'ui.vue3.vuex';
 
+import { BotCode, BotType, RawBotType } from 'im.v2.const';
+import { formatFieldsWithConfig } from 'im.v2.model';
+
+import { botFieldsConfig } from '../format/field-config';
 import { convertObjectKeysToCamelCase } from '../../utils/format';
 
 import type { JsonObject } from 'main.core';
@@ -33,6 +36,7 @@ export class BotsModel extends BuilderModel
 			isHidden: false,
 			isSupportOpenline: false,
 			isHuman: false,
+			backgroundId: '',
 		};
 	}
 
@@ -51,6 +55,10 @@ export class BotsModel extends BuilderModel
 			isSupport: (state: BotsState) => (userId: string | number): boolean => {
 				return state.collection[userId]?.type === BotType.support24;
 			},
+			/** @function users/bots/isAiAssistant */
+			isAiAssistant: (state: BotsState) => (userId: string | number): boolean => {
+				return state.collection[userId]?.code === BotCode.aiAssistant;
+			},
 			/** @function users/bots/getCopilotUserId */
 			getCopilotUserId: (state: BotsState): ?number => {
 				for (const [userId, bot] of Object.entries(state.collection))
@@ -68,6 +76,15 @@ export class BotsModel extends BuilderModel
 				const copilotUserId = getters.getCopilotUserId;
 
 				return copilotUserId === Number.parseInt(userId, 10);
+			},
+			/** @function users/bots/getBackgroundId */
+			getBackgroundId: (state: BotsState) => (dialogId: number | string): string => {
+				if (!state.collection[dialogId])
+				{
+					return '';
+				}
+
+				return state.collection[dialogId].backgroundId;
 			},
 		};
 	}
@@ -116,6 +133,6 @@ export class BotsModel extends BuilderModel
 			result.type = BotType.bot;
 		}
 
-		return result;
+		return formatFieldsWithConfig(result, botFieldsConfig);
 	}
 }

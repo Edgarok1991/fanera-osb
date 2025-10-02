@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["BC_DO_NOT_SHOW_MENU"] = "Ukryj Górne Menu Bloga";
 $MESS["BC_DO_NOT_SHOW_SIDEBAR"] = "Ukryj Prawną Kolumnę Bloga";
 $MESS["BC_NAME_TEMPLATE"] = "Nazwa Formatu";
@@ -6,7 +6,7 @@ $MESS["BC_NAME_TEMPLATE_DEFAULT"] = "#NOBR##NAME# #LAST_NAME##/NOBR#";
 $MESS["BC_PATH_TO_CONPANY_DEPARTMENT"] = "Szablon Ścieżki do Strony Działu";
 $MESS["BC_PATH_TO_MESSAGES_CHAT"] = "Szablon Ścieżki do Komunikatora Użytkownika";
 $MESS["BC_PATH_TO_SONET_USER_PROFILE"] = "Szablon ścieżki do profilu użytkownika Sieci Społecznościowej";
-$MESS["BC_PATH_TO_VIDEO_CALL"] = "Strona rozmowy wideo";
+$MESS["BC_PATH_TO_VIDEO_CALL"] = "Strona połączenia wideo";
 $MESS["BC_SHARE_HIDE"] = "Ukryj domyślnie belkę zakładek sieci społecznościowej";
 $MESS["BC_SHARE_SHORTEN_URL_KEY"] = "bit.ly Klucz";
 $MESS["BC_SHARE_SHORTEN_URL_LOGIN"] = "bit.ly Login";
@@ -24,4 +24,3 @@ $MESS["B_SEO_USER"] = "Zapobiega wyszukiwaniu pająków i botów z poniższego l
 $MESS["B_SHOW_NAVIGATION"] = "Wyświetl ścieżki nawigacji dla blogów";
 $MESS["ONE_BLOG_BLOG_URL"] = "Symboliczna nazwa bloga";
 $MESS["USER_PROPERTY_NAME"] = "Nazwa zakładki właściwości dodatkowych";
-?>

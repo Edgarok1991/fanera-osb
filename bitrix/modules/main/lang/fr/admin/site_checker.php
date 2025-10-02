@@ -142,9 +142,9 @@ $MESS["SC_ERROR0"] = "Erreur !";
 $MESS["SC_ERROR1"] = "Ne fonctionne pas.";
 $MESS["SC_ERRORS_FOUND"] = "Erreurs&nbsp;sont détectées";
 $MESS["SC_ERRORS_NOT_FOUND"] = "Erreurs&nbsp;non&nbsp;détectées";
-$MESS["SC_ERR_CONNECT_MAIL001"] = "Connexion du serveur e-mail mail-001.bitrix24.com impossible";
+$MESS["SC_ERR_CONNECT_MAIL001"] = "Connexion du serveur e-mail mail-us.bitrix24.com impossible";
 $MESS["SC_ERR_DNS"] = "Impossible de récupérer l'enregistrement MX pour le domaine #DOMAIN#";
-$MESS["SC_ERR_DNS_WRONG"] = "La configuration du DNS est incorrecte. Seul un enregistrement MX doit être là : mail-001.bitrix24.com (actuel : #DOMAIN#).";
+$MESS["SC_ERR_DNS_WRONG"] = "La configuration du DNS est incorrecte. Seul un enregistrement MX doit être là : mail-us.bitrix24.com (actuel : #DOMAIN#).";
 $MESS["SC_ERR_FIELD_DIFFERS"] = "Dans la table #TABLE# le champ #FIELD# '#CUR#' ne correspond pas à la description sur le disque '#NEW#'";
 $MESS["SC_ERR_NO_FIELD"] = "La table #TABLE# manque le champ #FIELD#";
 $MESS["SC_ERR_NO_INDEX"] = "Le tableau #TABLE# contient aucun index #INDEX#";
@@ -263,8 +263,6 @@ Faites attention que le test essaie d'augmenter la valeur <b>memory_limit</b> en
 <code>ini_set(&quot;memory_limit&quot;, &quot;512M&quot;)</code>
 
 Si la valeur actuelle est plus petit, copiez la ligne donnée à <i>/bitrix/php_interface/dbconn.php</i>.";
-$MESS["SC_HELP_CHECK_METHOD_EXISTS"] = "Sur certaines versions de PHP, un script tombe à l'appel de la fonction <i>method_exists</i>. La discussion sur ce problème est sur le site de php href='http://bugs.php.net/bug.php?id=51425'>http://bugs.php.net/bug.php?id=51425</a>
-Comme solution, il est recommandé d'installer une autre version de php.";
 $MESS["SC_HELP_CHECK_MYSQL_BUG_VERSION"] = "Il n'y a pas de modèles de processus d'affaires.";
 $MESS["SC_HELP_CHECK_MYSQL_CONNECTION_CHARSET"] = "Ce test va vérifier le jeu de caractères et la collation le système utilise lors de l'envoi des données au serveur MySQL.
 
@@ -354,7 +352,7 @@ Pour le fonctionnement des notifications push les appareils mobiles doivent avoi
 $MESS["SC_HELP_CHECK_REST"] = "Le module \"rest\" est nécessaire pour l'intégration d'applications externes et de certaines applications du Marché. Vous pouvez ajouter vos applications à Bitrix24 ; suivez ces <a href=\"https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=43&LESSON_ID=3568\" target=\"_blank\">consignes</a>.";
 $MESS["SC_HELP_CHECK_SEARCH"] = "Le système peut rechercher du texte dans les documents au format Open XML (introduite dans Microsoft Office 2007) hors de la boîte. Pour les autres formats de fichiers, indiquez les chemins vers les applications parsing <a href='/bitrix/admin/settings.php?mid=intranet'>dans l'Intranet paramètres du module</a>. Sinon, le système sera en mesure de rechercher les noms de fichiers uniquement.
 
-<a href='http://www.bitrixsoft.com/products/vmbitrix/index.php'>Bitrix Virtuel Appliance</a> supporte par défaut.";
+<a href=\"https://www.bitrix24.fr/self-hosted/installation.php\">Environnement Bitrix</a> supporte par défaut.";
 $MESS["SC_HELP_CHECK_SECURITY"] = "Le module Apache mod_security tout comme le module php suhosin est conçu pour protéger le site contre des attaques pirates, mais en pratique, il entrave souvent le fonctionnement normal du site. Il est recommandé de le désactiver, et d'utiliser le module de protection proactive Bitrix.";
 $MESS["SC_HELP_CHECK_SERVER_VARS"] = "Les valeurs des variables définies par le serveur Web sont en train d'être vérifiées.
 
@@ -433,7 +431,6 @@ $MESS["SC_STOP_TEST_B"] = "Arrêter";
 $MESS["SC_STRLEN_FAIL_PHP56"] = "Fonctions de chaîne fonctionnent correctement. Problème peut se produire en raison de PHP 5.6 bug (<a href='https://bugs.php.net/bug.php?id=68644' target=_blank>https://bugs.php.net/bug.php?id=68644</a>). Il est recommandé d'utiliser des versions antérieures ou plus récentes de PHP.";
 $MESS["SC_SUBTITLE_DISK"] = "Vérification de l'accès au disque";
 $MESS["SC_SUBTITLE_DISK_DESC"] = "Les scripts de sites doivent avoir accès en écriture aux fichiers du site. Cela est nécessaire pour le bon fonctionnement du gestionnaire de fichiers, le téléchargement de fichiers et le système de mise à jour qui est utilisé pour maintenir le noyau du site mis à jour.";
-$MESS["SC_SUPPORT_COMMENT"] = "En cas de problèmes avec l'envoi de la requête, utilisez s'il vous plaît le formulaire sur notre site Web : ";
 $MESS["SC_SWF_WARN"] = "L'insertion des animations swf peut ne pas fonctionner";
 $MESS["SC_SYSTEM_TEST"] = "La vérification du système";
 $MESS["SC_TABLES_NEED_REPAIR"] = "Intégrité des tableaux violée. Veuillez corrigez.";
@@ -444,7 +441,6 @@ $MESS["SC_TABLE_COLLATION_NA"] = "Non vérifié à cause d'erreurs du codage de 
 $MESS["SC_TABLE_ERR"] = "Erreur dans la table #VAL# : ";
 $MESS["SC_TABLE_SIZE_WARN"] = "Une grande taille du tableau &quot;#TABLE#&quot; (#SIZE# M).";
 $MESS["SC_TAB_2"] = "Contrôle d'accès";
-$MESS["SC_TAB_5"] = "Support technique";
 $MESS["SC_TESTING"] = "Maintenant vérifier...";
 $MESS["SC_TESTING1"] = "Testons...";
 $MESS["SC_TEST_CONFIG"] = "Test de la configuration";
@@ -453,14 +449,6 @@ $MESS["SC_TEST_FAIL"] = "Réponse erronée du serveur. Le test n'a pas pu être 
 $MESS["SC_TEST_START"] = "Exécuter le contrôle";
 $MESS["SC_TEST_SUCCESS"] = "Avec succès";
 $MESS["SC_TEST_WARN"] = "L'information sur la configuration va être recueillie. En cas de défaillance, veuillez annuler l'option 'Envoyer le journal de testage de la configuration' et répétez la tentative";
-$MESS["SC_TIK_ADD_TEST"] = "Envoyer le journal des tests de la configuration";
-$MESS["SC_TIK_DESCR"] = "Description des défauts";
-$MESS["SC_TIK_DESCR_DESCR"] = "séquence d'opérations qui a causé l'erreur, la description d'erreur,...";
-$MESS["SC_TIK_LAST_ERROR"] = "Dernier texte d'erreur";
-$MESS["SC_TIK_LAST_ERROR_ADD"] = "Attaché";
-$MESS["SC_TIK_SEND_MESS"] = "Écrire un message";
-$MESS["SC_TIK_SEND_SUCCESS"] = "Le message a été envoyé avec succès. S'il vous plaît vérifier votre boîte de réception #EMAIL# après un certain temps pour la confirmation de la réception du message par le système de support technique.";
-$MESS["SC_TIK_TITLE"] = "Envoyer un message au système de support technique";
 $MESS["SC_TIME_DIFF"] = "Le temps diffère de #VAL# secondes.";
 $MESS["SC_TMP_FOLDER_PERMS"] = "Absence de droits d'écriture dans le dossier temporaire.";
 $MESS["SC_T_APACHE"] = "Modules du serveur web";

@@ -21,7 +21,8 @@ export const ChatType = Object.freeze({
 	generalChannel: 'generalChannel',
 	comment: 'comment',
 	collab: 'collab',
-	openlinesV2: 'openlinesV2',
+	aiAssistant: 'aiAssistant',
+	aiAssistantEntity: 'aiAssistantEntity',
 });
 
 export const DialogScrollThreshold = Object.freeze({

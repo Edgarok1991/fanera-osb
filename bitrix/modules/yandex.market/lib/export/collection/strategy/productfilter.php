@@ -29,6 +29,21 @@ class ProductFilter implements Strategy, StrategyFilterable
 			'PICTURE' => [
 				'TYPE' => 'file',
 				'NAME' => self::getMessage('PICTURE'),
+                'SETTINGS' => [
+                    'SIZE' => 20,
+                    'LIST_WIDTH' => 200,
+                    'LIST_HEIGHT' => 200,
+                    'MAX_SHOW_SIZE' => 0,
+                    'MAX_ALLOWED_SIZE' => 10485760,
+                    'EXTENSIONS' =>
+                        array (
+                            'jpg' => true,
+                            'gif' => true,
+                            'png' => true,
+                            'jpeg' => true,
+                        ),
+                    'TARGET_BLANK' => 'N',
+                ]
 			],
 			'DESCRIPTION' => [
 				'TYPE' => 'html',

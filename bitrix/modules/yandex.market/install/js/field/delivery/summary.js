@@ -217,7 +217,7 @@
 
 			if (displayValue['ORDER_BEFORE'].length > 0) {
 				result += ' ' + this.getLang('ORDER_BEFORE_LANG', {
-					'ORDER_BEFORE': displayValue['ORDER_BEFORE'],
+					'ORDER_BEFORE': Utils.escape(displayValue['ORDER_BEFORE']),
 					'HOUR_LABEL': Utils.sklon(displayValue['ORDER_BEFORE'], [
 						this.getLang('HOUR_1'),
 						this.getLang('HOUR_2'),
@@ -231,14 +231,14 @@
 				periodForSklon = null;
 
 				if (hasPeriodFrom && hasPeriodTo) {
-					period = displayValue['PERIOD_FROM'] + '-' + displayValue['PERIOD_TO'];
-					periodForSklon = displayValue['PERIOD_TO'];
+					period = Utils.escape(displayValue['PERIOD_FROM']) + '-' + Utils.escape(displayValue['PERIOD_TO']);
+					periodForSklon = Utils.escape(displayValue['PERIOD_TO']);
 				} else if (hasPeriodFrom) {
-					period = displayValue['PERIOD_FROM'];
-					periodForSklon = displayValue['PERIOD_FROM'];
+					period = Utils.escape(displayValue['PERIOD_FROM']);
+					periodForSklon = Utils.escape(displayValue['PERIOD_FROM']);
 				} else {
-					period = displayValue['PERIOD_TO'];
-					periodForSklon = displayValue['PERIOD_TO'];
+					period = Utils.escape(displayValue['PERIOD_TO']);
+					periodForSklon = Utils.escape(displayValue['PERIOD_TO']);
 				}
 
 				result += ' ' + this.getLang('PERIOD_LANG', {
@@ -253,7 +253,7 @@
 
 			if (hasPrice) {
 				result += ' ' + this.getLang('PRICE_LANG', {
-					'PRICE': displayValue['PRICE'],
+					'PRICE': Utils.escape(displayValue['PRICE']),
 					'PRICE_CURRENCY': Utils.sklon(displayValue['PRICE'], [
 						this.getLang('PRICE_CURRENCY_1'),
 						this.getLang('PRICE_CURRENCY_2'),

@@ -2,6 +2,7 @@
 $MESS["SONET_EXT_COMMON_AJAX_ERROR"] = "Erreur épinglant le sujet.";
 $MESS["SONET_EXT_COMMON_B24_SONET_GROUP_FEATURES_TEXT"] = "<p>Les droits d'accès fournissent un moyen facile et pratique de fluidifier le flux de travail d'un groupe. Vous pouvez sélectionner les outils auxquels vos employés ont accès.<p>Les permissions d'accès ne sont disponibles qu'avec les offres majeurs.";
 $MESS["SONET_EXT_COMMON_B24_SONET_GROUP_FEATURES_TITLE"] = "Profitez de plus d'options pour votre Bitrix24";
+$MESS["SONET_EXT_COMMON_GROUP_MENU_CONVERT_TO_COLLAB"] = "Convertir en collab";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY"] = "Copier le groupe de travail";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY_PROJECT"] = "Copier le projet";
 $MESS["SONET_EXT_COMMON_GROUP_MENU_COPY_SCRUM"] = "Copier le Scrum";

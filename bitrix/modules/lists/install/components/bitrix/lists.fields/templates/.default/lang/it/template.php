@@ -18,3 +18,4 @@ $MESS["CT_BLF_TOOLBAR_LIST_EDIT_PROCESS"] = "Configura flusso di lavoro";
 $MESS["CT_BLF_TOOLBAR_LIST_TITLE"] = "Torna alle impostazioni dell'elenco";
 $MESS["CT_BLF_TOOLBAR_LIST_TITLE_PROCESS"] = "Torna alla configurazione del flusso di lavoro";
 $MESS["CT_BLF_TOOLBAR_RETURN_LIST_ELEMENT"] = "Torna all'elenco";
+$MESS["CT_BLF_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Torna all'elenco";

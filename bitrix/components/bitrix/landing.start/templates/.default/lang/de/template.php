@@ -12,7 +12,6 @@ $MESS["LANDING_TPL_IMPORT_SITE_STORE"] = "Onlineshop importieren";
 $MESS["LANDING_TPL_JS_PAY_TARIFF"] = "Auf einen kostenpflichtigen Tarif upgraden";
 $MESS["LANDING_TPL_JS_PAY_TARIFF_TITLE"] = "Tarifeinschränkungen";
 $MESS["LANDING_TPL_MENU_AGREEMENT"] = "Nutzungsbedingungen";
-$MESS["LANDING_TPL_MENU_AI"] = "AI-Einstellungen";
 $MESS["LANDING_TPL_MENU_FORMS"] = "Online-Formulare";
 $MESS["LANDING_TPL_MENU_MARKETING"] = "Marketing";
 $MESS["LANDING_TPL_MENU_RIGHTS"] = "Zugriffsrechte";

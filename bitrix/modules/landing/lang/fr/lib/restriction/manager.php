@@ -1,4 +1,6 @@
 <?php
+$MESS["LANDING_LANDING_ERROR_PAYMENT_FAILED"] = "Cette page a été créée par une application installée sur votre Bitrix24. Vous devez renouveler votre abonnement Market pour publier cette page.";
+$MESS["LANDING_LANDING_ERROR_PAYMENT_FAILED_BLOCK"] = "Ce bloc a été ajouté par une application installée sur votre Bitrix24. Vous devez vous abonner à Market pour publier cette page.";
 $MESS["LANDING_LANDING_PAYMENT_FAILED_BLOCK"] = "Ce bloc a été ajouté par une application installée sur votre Bitrix24. Vous devez vous abonner à Bitrix24.Market pour publier cette page.";
 $MESS["LANDING_LIMIT_FREE_DOMEN"] = "Le domaine gratuit n'est pas disponible avec votre offre. Veuillez passer sur une offre majeure ou ne pas utiliser le domaine gratuit pour ce site.";
 $MESS["LANDING_LIMIT_KNOWLEDGE_BASE_NUMBER_PAGE"] = "Votre offre actuelle ne vous permet pas de créer plus de bases de connaissances. Veuillez en changer pour créer plus de bases.";

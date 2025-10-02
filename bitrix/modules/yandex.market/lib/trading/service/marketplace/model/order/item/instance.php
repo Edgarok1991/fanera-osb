@@ -35,4 +35,10 @@ class Instance extends Market\Api\Reference\Model
 	{
 		return $this->getField('gtd');
 	}
+
+    /** @return string|null */
+    public function getCountryCode()
+    {
+        return $this->getField('countryCode');
+    }
 }

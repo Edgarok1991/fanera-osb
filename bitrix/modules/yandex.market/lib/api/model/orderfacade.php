@@ -55,4 +55,17 @@ class OrderFacade
 	{
 		return new Api\Partner\SendStatus\Request($options->getCampaignId(), $options);
 	}
+
+    public static function updateOrderNumber(
+        Options $options,
+        $orderId,
+        $externalOrderId
+    )
+    {
+        $request = new Api\Partner\UpdateOrderNumber\Request($options->getCampaignId(), $options);
+
+        $request->setOrderId($orderId);
+        $request->setExternalOrderId($externalOrderId);
+        $request->execute();
+    }
 }

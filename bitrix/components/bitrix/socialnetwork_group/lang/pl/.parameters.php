@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["BPC_ALLOW_IMAGE_UPLOAD"] = "Włącz obrazy w komentarzach dla";
 $MESS["BPC_ALLOW_IMAGE_UPLOAD_A"] = "Wszystkie";
 $MESS["BPC_ALLOW_IMAGE_UPLOAD_N"] = "Nikt";
@@ -199,7 +199,7 @@ $MESS["SONET_PATH_TO_USER"] = "Szablon ścieżki użytkownika";
 $MESS["SONET_PATH_TO_USER_CALENDAR"] = "Szablon ścieżki do kalendarza użytkownika";
 $MESS["SONET_PATH_TO_USER_LOG"] = "Strona aktualizacji logów użytkownika";
 $MESS["SONET_PATH_TO_USER_LOG_ENTRY"] = "Ścieżka dziennika wydarzenia użytkownika";
-$MESS["SONET_PATH_TO_VIDEO_CALL"] = "Strona rozmowy wideo";
+$MESS["SONET_PATH_TO_VIDEO_CALL"] = "Strona połączenia wideo";
 $MESS["SONET_PHOTO_BLOG_URL"] = "Blog dla komentarzy";
 $MESS["SONET_PHOTO_COMMENTS_COUNT"] = "Komentarzy na stronę";
 $MESS["SONET_PHOTO_COMMENTS_TYPE"] = "komponent komentarzy";
@@ -335,4 +335,3 @@ $MESS["SONET_WEBDAV_SETTINGS"] = "Ustawienia pliku (WebDAV)";
 $MESS["TP_CBIV_AVERAGE"] = "średnia wartość";
 $MESS["TP_CBIV_DISPLAY_AS_RATING"] = "Pokaż w ocenie";
 $MESS["TP_CBIV_RATING"] = "wartość oceny";
-?>

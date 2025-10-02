@@ -82,6 +82,7 @@ uasort($requiredTypes, static function($a, $b) {
 		MarkingRegistry::UIN => 2,
 		MarkingRegistry::RNPT => 3,
 		MarkingRegistry::GTD => 4,
+        MarkingRegistry::COUNTRY_CODE => 5,
 	];
 	$aSort = isset($typesSort[$a]) ? $typesSort[$a] : 10;
 	$bSort = isset($typesSort[$b]) ? $typesSort[$b] : 10;
@@ -230,7 +231,8 @@ else
 
 					$placeholders = [
 						MarkingRegistry::RNPT => Loc::getMessage('YANDEX_MARKET_T_TRADING_ORDER_VIEW_BASKET_ITEM_CIS_PLACEHOLDER_RNPT'),
-						MarkingRegistry::GTD => Loc::getMessage('YANDEX_MARKET_T_TRADING_ORDER_VIEW_BASKET_ITEM_CIS_PLACEHOLDER_GTD')
+						MarkingRegistry::GTD => Loc::getMessage('YANDEX_MARKET_T_TRADING_ORDER_VIEW_BASKET_ITEM_CIS_PLACEHOLDER_GTD'),
+						MarkingRegistry::COUNTRY_CODE => Loc::getMessage('YANDEX_MARKET_T_TRADING_ORDER_VIEW_BASKET_ITEM_CIS_PLACEHOLDER_COUNTRY_CODE')
 					];
 
 					for ($markingIndex = 0; $markingIndex < $basketItem['COUNT']; ++$markingIndex)

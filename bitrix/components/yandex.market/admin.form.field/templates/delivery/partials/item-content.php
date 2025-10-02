@@ -16,7 +16,7 @@ use Yandex\Market;
 		if (!$isItemPlaceholder)
 		{
 			echo ' name="' . $itemInputName . '[ID]"';
-			echo ' value="' . $itemValue['ID'] . '"';
+			echo ' value="' . htmlspecialcharsbx($itemValue['ID']) . '"';
 		}
 
 	?> />
@@ -25,7 +25,7 @@ use Yandex\Market;
 		if (!$isItemPlaceholder)
 		{
 			echo ' name="' . $itemInputName . '[NAME]"';
-			echo ' value="' . $itemValue['NAME'] . '"';
+			echo ' value="' . htmlspecialcharsbx($itemValue['NAME']) . '"';
 		}
 
 	?> />
@@ -36,7 +36,7 @@ use Yandex\Market;
 		if (!$isItemPlaceholder)
 		{
 			echo ' name="' . $itemInputName . '[ORDER_BEFORE]"';
-			echo ' value="' . $itemValue['ORDER_BEFORE'] . '"';
+			echo ' value="' . htmlspecialcharsbx($itemValue['ORDER_BEFORE']) . '"';
 		}
 
 	?> />
@@ -47,7 +47,7 @@ use Yandex\Market;
 		if (!$isItemPlaceholder)
 		{
 			echo ' name="' . $itemInputName . '[PERIOD_FROM]"';
-			echo ' value="' . $itemValue['PERIOD_FROM'] . '"';
+			echo ' value="' . htmlspecialcharsbx($itemValue['PERIOD_FROM']) . '"';
 		}
 
 	?> /><?
@@ -57,7 +57,7 @@ use Yandex\Market;
 		if (!$isItemPlaceholder)
 		{
 			echo ' name="' . $itemInputName . '[PERIOD_TO]"';
-			echo ' value="' . $itemValue['PERIOD_TO'] . '"';
+			echo ' value="' . htmlspecialcharsbx($itemValue['PERIOD_TO']) . '"';
 		}
 
 	?> /><?
@@ -69,7 +69,7 @@ use Yandex\Market;
 		if (!$isItemPlaceholder)
 		{
 			echo ' name="' . $itemInputName . '[PRICE]"';
-			echo ' value="' . $itemValue['PRICE'] . '"';
+			echo ' value="' . htmlspecialcharsbx($itemValue['PRICE']) . '"';
 		}
 
 	?> />

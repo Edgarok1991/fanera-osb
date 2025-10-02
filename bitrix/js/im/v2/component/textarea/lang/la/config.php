@@ -1,5 +1,6 @@
 <?php
 $MESS["IM_TEXTAREA_AUDIO_INPUT_ERROR"] = "El reconocimiento de voz falló. Intente de nuevo más tarde.";
+$MESS["IM_TEXTAREA_AUTO_DELETE_TITLE"] = "Los mensajes antiguos se eliminan automáticamente en este chat";
 $MESS["IM_TEXTAREA_CHANNEL_PLACEHOLDER"] = "Agregar publicación";
 $MESS["IM_TEXTAREA_CREATE_AI_IMAGE_SUBTITLE"] = "La IA creará la imagen según su descripción.";
 $MESS["IM_TEXTAREA_CREATE_AI_IMAGE_TITLE"] = "Crear imagen";
@@ -76,12 +77,14 @@ $MESS["IM_TEXTAREA_SELECT_FROM_COMPUTER"] = "Seleccione en la computadora";
 $MESS["IM_TEXTAREA_SELECT_LOCAL_FILE"] = "Archivo en esta computadora";
 $MESS["IM_TEXTAREA_SELECT_MEETING"] = "Evento o reunión";
 $MESS["IM_TEXTAREA_SELECT_TASK"] = "Tarea";
+$MESS["IM_TEXTAREA_SELECT_VOTE"] = "Encuesta";
 $MESS["IM_TEXTAREA_SMILE_SELECTOR_SMILES_TAB"] = "Emoticones";
 $MESS["IM_TEXTAREA_UNKNOWN_ERROR"] = "No puede salir del collab. Intente de nuevo más tarde.";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_BUTTON_CANCEL"] = "Cancelar";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_BUTTON_SEND"] = "Enviar";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_COMPUTED_TITLE"] = "Seleccionados: #COUNT#";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_FILES_LIMIT_MESSAGE_10"] = "Puede subir hasta 10 archivos a la vez.";
+$MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_FILES_LIMIT_MESSAGE_100"] = "No puede enviar más de 100 archivos a la vez.";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_FILE_UPLOAD_ERROR"] = "No es posible subir el archivo.";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_INPUT_PLACEHOLDER"] = "Agregar comentario";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_INPUT_PLACEHOLDER_2"] = "Agregar texto";

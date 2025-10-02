@@ -50,3 +50,4 @@ $MESS["CT_BLEE_TOOLBAR_DELETE_TITLE"] = "Supprimer un élément et revenir dans 
 $MESS["CT_BLEE_TOOLBAR_DELETE_WARNING"] = "Êtes-vous sûr de vouloir installer cet élément ?";
 $MESS["CT_BLEE_TOOLBAR_LIST_TITLE"] = "Accéder à la liste des éléments";
 $MESS["CT_BLEE_TOOLBAR_RETURN_LIST_ELEMENT"] = "Revenir à la liste";
+$MESS["CT_BLEE_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Retour à la liste";

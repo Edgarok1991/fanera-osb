@@ -2,6 +2,8 @@
 $MESS["IM_ELEMENTS_ATTACH_RICH_FILE_NO_NAME"] = "Senza titolo";
 $MESS["IM_ELEMENTS_ATTACH_RICH_LINK_DELETE"] = "Rimuovi l'anteprima dei link elaborati";
 $MESS["IM_ELEMENTS_AUTO_DELETE_NO_PERMISSION"] = "Autorizzazioni insufficienti per modificare le preferenze di eliminazione automatica. [helpdesklink]Scopri di più[/helpdesklink]";
+$MESS["IM_ELEMENTS_AUTO_DELETE_POPUP_INFO"] = "Seleziona il periodo entro cui i messaggi della chat verranno eliminati. Se disabiliti l'opzione di eliminazione automatica, i messaggi esistenti contrassegnati per l'eliminazione verranno comunque eliminati automaticamente.";
+$MESS["IM_ELEMENTS_AUTO_DELETE_POPUP_TITLE"] = "Elimina automaticamente i messaggi";
 $MESS["IM_ELEMENTS_CHAT_INFO_POPUP_GROUP_CHAT"] = "Chat privata";
 $MESS["IM_ELEMENTS_CHAT_INFO_POPUP_HISTORY"] = "Cronologia";
 $MESS["IM_ELEMENTS_CHAT_INFO_POPUP_NO_ACCESS"] = "Accesso negato.";

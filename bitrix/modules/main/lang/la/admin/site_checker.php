@@ -145,9 +145,9 @@ $MESS["SC_ERROR0"] = "Error!";
 $MESS["SC_ERROR1"] = "La prueba no se ha podido completar.";
 $MESS["SC_ERRORS_FOUND"] = "There&nbsp;were&nbsp;errors";
 $MESS["SC_ERRORS_NOT_FOUND"] = "No&nbsp;errors&nbsp;detected";
-$MESS["SC_ERR_CONNECT_MAIL001"] = "No se puede conectar el servidor de correo mail-001.bitrix24.com";
+$MESS["SC_ERR_CONNECT_MAIL001"] = "No se puede conectar el servidor de correo mail-us.bitrix24.com";
 $MESS["SC_ERR_DNS"] = "No se puede obtener el registro MX para el dominio #DOMAIN#";
-$MESS["SC_ERR_DNS_WRONG"] = "Configuración de DNS es incorrecta. Sólo un registro MX tiene que existir: mail-001.bitrix24.com (current: #DOMAIN#).";
+$MESS["SC_ERR_DNS_WRONG"] = "Configuración de DNS es incorrecta. Sólo un registro MX tiene que existir: mail-us.bitrix24.com (current: #DOMAIN#).";
 $MESS["SC_ERR_FIELD_DIFFERS"] = "Tabla #TABLE#: el campo #FIELD# \"#CUR#\"no coincide con la descripción \"#NEW#\"";
 $MESS["SC_ERR_NO_FIELD"] = "El campo #FIELD# no aparece en la tabla #TABLE#";
 $MESS["SC_ERR_NO_INDEX"] = "Índice #INDEX# no se encuentra en la tabla #TABLE#";
@@ -263,8 +263,6 @@ La prueba intenta aumentar el valor de <b>memory_limit</b> usando el código:
 <code> ini_set (&quot;memory_limit&quot;, &quot;512M&quot;)</code>
 
 Si el valor actual es menor que esto, añada esta línea de código a <i>/ Bitrix/php_interface/dbconn.php</i>.";
-$MESS["SC_HELP_CHECK_METHOD_EXISTS"] = "The script falla cuando <i>existe el método</i> sobre alguna versión de PHP. Por favor diríjase a la siguiente discusión para mayor información: <a href='http://bugs.php.net/bug.php?id=51425' target=_blank>http://bugs.php.net/bug.php?id=51425</a>
-Instale una versión diferente de PHP para resolver este problema.";
 $MESS["SC_HELP_CHECK_MYSQL_BUG_VERSION"] = "No se sabe la versión de MySQL con errores que pueden causar un mal funcionamiento sitio web.
 <b>4.1.21</b> - funciones de clasificación no funcionen correctamente en determinadas condiciones;
 <b>5.0.41</b> -
@@ -408,7 +406,6 @@ $MESS["SC_STOP_TEST_B"] = "Detener";
 $MESS["SC_STRLEN_FAIL_PHP56"] = "Funciones de cadena no funcionan correctamente. El problema puede producirse debido a PHP 5.6 bug (<a href=\"https://bugs.php.net/bug.php?id=68644\" target=_blank> https://bugs.php.net/bug.php? id = 68644</a>). Se recomienda el uso de versiones anteriores o posteriores de PHP.";
 $MESS["SC_SUBTITLE_DISK"] = "Comprobando el acceso al disco";
 $MESS["SC_SUBTITLE_DISK_DESC"] = "Los scripts del sitio web deben tener acceso de escritura a los archivos del sitio web. Esto se requiere para el funcionamiento apropiado del administrador de archivos, carga de archivos y sistema de actualización que se utiliza para mantener el núcleo del sitio web actualizado.";
-$MESS["SC_SUPPORT_COMMENT"] = "Si tiene problemas para enviar el mensaje, por favor use el formulario de contacto en nuestro sitio web:";
 $MESS["SC_SWF_WARN"] = "Los Objetos SWF no se pueden ejecutar.";
 $MESS["SC_SYSTEM_TEST"] = "Comprobación del sistema";
 $MESS["SC_TABLES_NEED_REPAIR"] = "La integridad de la tabla está dañada, es necesario que se arregle.";
@@ -419,7 +416,6 @@ $MESS["SC_TABLE_COLLATION_NA"] = "No se ha comprobado debido a errores en la tab
 $MESS["SC_TABLE_ERR"] = "Error en la tabla #VAL#: ";
 $MESS["SC_TABLE_SIZE_WARN"] = "El tamaño de la tabla &quot;#TABLE#&quot; es posiblemente demasiado grande (#SIZE# M).";
 $MESS["SC_TAB_2"] = "Revisión de accesos";
-$MESS["SC_TAB_5"] = "Soporte Técnico";
 $MESS["SC_TESTING"] = "Revisando ahora...";
 $MESS["SC_TESTING1"] = "Probando...";
 $MESS["SC_TEST_CONFIG"] = "Revisión de configuración";
@@ -429,14 +425,6 @@ $MESS["SC_TEST_START"] = "Iniciar prueba";
 $MESS["SC_TEST_SUCCESS"] = "Exitoso";
 $MESS["SC_TEST_WARN"] = "El informe de configuración del servidor está apunto de ser recolectado.
 Si un error ocurre, por favor quite el check a la opción \"Enviar prueba de registro\" y trate nuevamente.";
-$MESS["SC_TIK_ADD_TEST"] = "Enviar registro de prueba";
-$MESS["SC_TIK_DESCR"] = "Descripción del problema ";
-$MESS["SC_TIK_DESCR_DESCR"] = "secuencia de las operaciones que causaron el error, descripción de error,...";
-$MESS["SC_TIK_LAST_ERROR"] = "Último texto de error";
-$MESS["SC_TIK_LAST_ERROR_ADD"] = "adjunto";
-$MESS["SC_TIK_SEND_MESS"] = "Enviar mensaje";
-$MESS["SC_TIK_SEND_SUCCESS"] = "El mensaje fue enviado satisfactoriamente. Revise su casilla #EMAIL# para confirmar la recepción del mensaje del sistema de soporte técnico.";
-$MESS["SC_TIK_TITLE"] = "Enviar mensaje al sistema de soporte técnico";
 $MESS["SC_TIME_DIFF"] = "Está fuera de tiempo por #VAL# segundos.";
 $MESS["SC_TMP_FOLDER_PERMS"] = "Permisos insuficientes para escribir en la carpeta temporal.";
 $MESS["SC_T_APACHE"] = "Módulos de servidor Web";

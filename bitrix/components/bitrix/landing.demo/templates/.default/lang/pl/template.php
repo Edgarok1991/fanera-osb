@@ -14,6 +14,8 @@ $MESS["LANDING_TPL_LABEL_NEW"] = "nowy";
 $MESS["LANDING_TPL_LABEL_SUBSCRIPTION"] = "Opłacono";
 $MESS["LANDING_TPL_LIMIT_REACHED_TITLE"] = "Przekroczono limit";
 $MESS["LANDING_TPL_LOAD_APP_TEMPLATE_2"] = "<span>Pobierz</span> szablon z Bitrix24.Market";
+$MESS["LANDING_TPL_LOAD_APP_TEMPLATE_2_MSGVER_1"] = "<span>Pobierz</span> szablon z Marketu";
+$MESS["LANDING_TPL_MARKET_DISABLE_MSGVER_1"] = "Szablony są chwilowo niedostępne.";
 $MESS["LANDING_TPL_NOT_FOUND_BUTTON"] = "Wyślij wiadomość";
 $MESS["LANDING_TPL_NOT_FOUND_TITLE"] = "Nie możesz znaleźć potrzebnego szablonu?";
 $MESS["LANDING_TPL_PAGE_LIMIT_REACHED_TEXT"] = "<p>Twój obecny plan ogranicza liczbę stron, które możesz utworzyć. Aby utworzyć więcej stron, wykup wyższy plan.</p><p>W <a href=\"/settings/license_all.php\" target=\"_blank\">wybranych planach płatnych</a> można utworzyć dowolną liczbę stron.</p>";

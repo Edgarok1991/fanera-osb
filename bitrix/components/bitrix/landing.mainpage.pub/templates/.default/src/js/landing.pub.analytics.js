@@ -1,67 +1,146 @@
-
+import { Event } from 'main.core';
+import { Metrika } from 'landing.metrika';
 
 export class Analytics
 {
 	/**
 	 * Constructor.
 	 */
-	constructor()
+	constructor(options)
 	{
-		document.addEventListener('click', this.onClick.bind(this));
+		this.isPublished = options.isPublished;
+		this.templateCode = options.templateCode;
+		this.metrika = new Metrika(true);
+		this.initEventListeners();
+	}
+
+	initEventListeners(): void
+	{
+		const blocks = [...document.getElementsByClassName('block-wrapper')];
+		blocks.forEach((block) => {
+			Event.bind(block, 'click', this.onClick.bind(this));
+		});
 	}
 
 	/**
 	 * Click callback.
 	 *
+	 * @param {MouseEvent} event
 	 * @return {void}
 	 */
-	onClick(event)
+	onClick(event: MouseEvent)
 	{
-		let parent = null;
-		let currentElement = event.target;
+		const target = event.target;
 
-		if (currentElement.tagName.toLowerCase() !== 'a')
+		if (!this.isClickableElement(target))
 		{
 			return;
 		}
 
-		while (currentElement)
-		{
-			if (currentElement.classList)
-			{
-				if (currentElement.classList.contains('workarea-content-paddings'))
-				{
-					break;
-				}
+		const analyticsData = this.getAnalyticsData(event);
+		this.metrika.sendData(analyticsData);
+	}
 
-				if (currentElement.classList.contains('block-wrapper'))
-				{
-					parent = currentElement;
-					break;
-				}
-			}
-			currentElement = currentElement.parentElement;
+	isClickableElement(element: HTMLElement): boolean
+	{
+		const tag = element.tagName.toLowerCase();
+
+		return (
+			tag === 'a'
+			|| tag === 'button'
+			|| element.hasAttribute('data-pseudo-url')
+			|| (element.parentElement && element.parentElement.tagName.toLowerCase() === 'a')
+			|| (element.firstElementChild && element.firstElementChild.tagName.toLowerCase() === 'a')
+		);
+	}
+
+	getTrackingParameter(target: HTMLElement): string
+	{
+		const href = this.extractHrefFromPseudoUrl(target) || this.extractHrefFromElement(target);
+
+		if (!href)
+		{
+			return '';
 		}
 
-		if (parent && parent.classList)
+		const sliderMatch = href.match(/BX\.Helper\.show\(["'].*?code=(\d+)["']\)/);
+		if (sliderMatch)
 		{
-			let code = '';
-			for (const className of parent.classList)
-			{
-				if (className !== 'block-wrapper')
-				{
-					code = className;
-					break;
-				}
-			}
-			code = code.replace('block-', 'widget-id_');
-
-			BX.UI.Analytics.sendData({
-				tool: 'landing',
-				category: 'vibe',
-				event: 'click_on_button',
-				p2: code,
-			});
+			return ['slider', sliderMatch[1]];
 		}
+
+		if (href.startsWith('/') || href.includes(window.location.origin))
+		{
+			return ['b24url', href];
+		}
+
+		return ['otherurl', href];
+	}
+
+	extractHrefFromPseudoUrl(target: HTMLElement): string | null
+	{
+		if (!target.hasAttribute('data-pseudo-url'))
+		{
+			return null;
+		}
+
+		const raw = target.getAttribute('data-pseudo-url');
+		if (!raw)
+		{
+			return null;
+		}
+
+		try
+		{
+			const data = JSON.parse(raw.replaceAll('&quot;', '"'));
+			if (data && data.href && data.enabled)
+			{
+				if (!/^\/|^https?:\/\/|^#/.test(data.href))
+				{
+					return '';
+				}
+
+				return data.href;
+			}
+		}
+		catch
+		{
+			console.warn('Invalid pseudo-url JSON:', raw);
+		}
+
+		return null;
+	}
+
+	extractHrefFromElement(target: HTMLElement): string | null
+	{
+		const linkElement = target.closest('a');
+
+		return linkElement ? linkElement.getAttribute('href') || null : null;
+	}
+
+	getAnalyticsData(event: MouseEvent): Object
+	{
+		let code = '';
+		const blockWrapper = event.currentTarget;
+		blockWrapper.classList.forEach((className) => {
+			if (className !== 'block-wrapper')
+			{
+				code += className;
+			}
+		});
+		code = code.replace('block-', '');
+		code = code.replaceAll('-', '.');
+
+		const isTrialButton = event.target.id === 'trialButton';
+		const eventName = isTrialButton ? 'demo_activated' : 'click_on_button';
+
+		return {
+			category: 'vibe',
+			event: eventName,
+			c_section: this.isPublished ? 'active_page' : 'preview_page',
+			p1: ['templateCode', this.templateCode],
+			p2: ['widgetId', code],
+			p4: this.getTrackingParameter(event.target),
+		};
 	}
 }

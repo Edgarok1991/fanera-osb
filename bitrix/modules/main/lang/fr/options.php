@@ -2,7 +2,6 @@
 $MESS["FILL_TO_MAIL_M"] = "Adresse email de la légende";
 $MESS["MAIN_ADMIN_DEFAULT_LANG"] = "Contrôle langue par défaut du panneau : ";
 $MESS["MAIN_AUDIT_OPTIONS"] = "Evènements à porter sur le journal";
-$MESS["MAIN_CATALOG_STAT_SETTINGS"] = "Recommandation sur le service";
 $MESS["MAIN_COMPRES_CSS_JS"] = "Créer une copie compressée des fichiers CSS et JS combinés : ";
 $MESS["MAIN_CONVERT_UNIX_NEWLINE_2_WINDOWS"] = "Autre Unix vers Windows CR CR + LF lors de l'envoi des e-mails";
 $MESS["MAIN_DISK_SPACE"] = "D'espace disque disponible (MB) : ";
@@ -26,7 +25,6 @@ $MESS["MAIN_EVENT_LOG_TASK"] = "Enregistrer le changement du niveau d'accès";
 $MESS["MAIN_EVENT_LOG_USER_DELETE"] = "Enregistrer la suppression d'utilisateur";
 $MESS["MAIN_EVENT_LOG_USER_EDIT"] = "Enregistrer l'édition d'utilisateur";
 $MESS["MAIN_EVENT_LOG_USER_GROUPS"] = "Enregistrer le changement dans les groupes d'utilisateurs";
-$MESS["MAIN_GATHER_CATALOG_STAT"] = "Utiliser le service de recommandation de produit";
 $MESS["MAIN_GATHER_USER_STAT"] = "Recueillir des statistiques de trafic du site";
 $MESS["MAIN_LEFT_MENU_TYPE"] = "Type de menu pour d'autres niveaux : ";
 $MESS["MAIN_MOVE_JS_TO_BODY"] = "Déplacer JavaScript au fond de la page : ";
@@ -146,7 +144,7 @@ $MESS["MAIN_OPTION_USE_SECURE_PASSWORD_COOKIE1"] = "Définissez l'attribut \"sec
 $MESS["MAIN_OPT_APPLY"] = "Appliquer";
 $MESS["MAIN_OPT_APPLY_TITLE"] = "Enregistrer les modifications et rester dans la forme";
 $MESS["MAIN_OPT_BX_FAST_DOWNLOAD"] = "Renvoi rapide des fichiers via Nginx : ";
-$MESS["MAIN_OPT_BX_FAST_DOWNLOAD_HINT"] = "<a href='http://bitrixsoft.com/learning/course/index.php?COURSE_ID=32&CHAPTER_ID=04900'>La configuration à deux niveaux</a> du serveur Web permet d'accélérer la restitution des fichiers personnalisés à l'aide de <a href='http://wiki.nginx.org/X-accel'>nginx</a>. <a href='/bitrix/admin/site_checker.php'>La vérification du système</a> aidera à déterminer si cette fonctionnalité est supportée par votre serveur. Sur <a href='http://www.bitrixsoft.com/products/vmbitrix/index.php'>la machine virtuelle &quot;bitrix&quot;</a> cela fonctionne par défaut.";
+$MESS["MAIN_OPT_BX_FAST_DOWNLOAD_HINT"] = "<a href='http://bitrixsoft.com/learning/course/index.php?COURSE_ID=32&CHAPTER_ID=04900'>La configuration à deux niveaux</a> du serveur Web permet d'accélérer la restitution des fichiers personnalisés à l'aide de <a href='http://wiki.nginx.org/X-accel'>nginx</a>. <a href='/bitrix/admin/site_checker.php'>La vérification du système</a> aidera à déterminer si cette fonctionnalité est supportée par votre serveur. Sur <a href=\"https://www.bitrix24.fr/self-hosted/installation.php\">la machine virtuelle &quot;bitrix&quot;</a> cela fonctionne par défaut.";
 $MESS["MAIN_OPT_CANCEL"] = "Annuler";
 $MESS["MAIN_OPT_CANCEL_TITLE"] = "Ne pas enregistrer les modifications et retourner";
 $MESS["MAIN_OPT_DIGEST_NOTE"] = "Attention ! L'autorisation HTTP Digest ne peut être appliquée que pour une autorisation incorporée.";

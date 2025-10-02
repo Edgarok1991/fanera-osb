@@ -1,4 +1,5 @@
 <?php
+$MESS["DISAPPEAR_MESSAGES_CHANGE"] = "Użytkownik [USER=#USER_ID#][/USER] zmienił okres automatycznego usuwania. Od teraz każda nowa wiadomość zostanie automatycznie usunięta #NEW_TIME_UNIT# po wysłaniu. Wcześniejsze wiadomości będą przechowywane przez #OLD_TIME_UNIT#.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_DAY"] = "Właściciel czatu zmienił zegar automatycznego usuwania. Wszystkie wiadomości stracą ważność dzień po ich opublikowaniu.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_FROM_DAY_ON_HOUR"] = "Użytkownik [USER=#USER_ID#][/USER] zmienił okres automatycznego usuwania. Od teraz każda nowa wiadomość zostanie automatycznie usunięta 1 godzinę po wysłaniu. Wcześniejsze wiadomości będą przechowywane przez 1 dzień.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_FROM_DAY_ON_MONTH"] = "Użytkownik [USER=#USER_ID#][/USER] zmienił okres automatycznego usuwania. Od teraz każda nowa wiadomość zostanie automatycznie usunięta 1 miesiąc po wysłaniu. Wcześniejsze wiadomości będą przechowywane przez 1 dzień.";
@@ -20,6 +21,7 @@ $MESS["DISAPPEAR_MESSAGES_OFF_FROM_DAY"] = "Użytkownik [USER=#USER_ID#][/USER] 
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_HOUR"] = "Użytkownik [USER=#USER_ID#][/USER] wyłączył funkcję automatycznego usuwania wiadomości. Nowe wiadomości nie będą usuwane. Wcześniejsze wiadomości będą automatycznie usuwane 1 godzinę po wysłaniu.";
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_MONTH"] = "Użytkownik [USER=#USER_ID#][/USER] wyłączył funkcję automatycznego usuwania wiadomości. Nowe wiadomości nie będą usuwane. Wcześniejsze wiadomości będą automatycznie usuwane 1 miesiąc po wysłaniu.";
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_WEEK"] = "Użytkownik [USER=#USER_ID#][/USER] wyłączył funkcję automatycznego usuwania wiadomości. Nowe wiadomości nie będą usuwane. Wcześniejsze wiadomości będą automatycznie usuwane 1 tydzień po wysłaniu.";
+$MESS["DISAPPEAR_MESSAGES_ON"] = "Użytkownik [USER=#USER_ID#][/USER] włączył funkcję automatycznego usuwania wiadomości. Każda wiadomość jest automatycznie usuwana #NEW_TIME_UNIT# po wysłaniu.";
 $MESS["DISAPPEAR_MESSAGES_ON_DAY"] = "Właściciel czatu włączył funkcję automatycznego usuwania. Wszystkie wiadomości stracą ważność dzień po ich opublikowaniu.";
 $MESS["DISAPPEAR_MESSAGES_ON_DAY_MSGVER_1"] = "Użytkownik [USER=#USER_ID#][/USER] włączył funkcję automatycznego usuwania wiadomości. Każda wiadomość jest automatycznie usuwana 1 dzień po wysłaniu.";
 $MESS["DISAPPEAR_MESSAGES_ON_HOUR"] = "Właściciel czatu włączył funkcję automatycznego usuwania. Wszystkie wiadomości stracą ważność godzinę po ich opublikowaniu.";
@@ -28,3 +30,7 @@ $MESS["DISAPPEAR_MESSAGES_ON_MONTH"] = "Właściciel czatu włączył funkcję a
 $MESS["DISAPPEAR_MESSAGES_ON_MONTH_MSGVER_1"] = "Użytkownik [USER=#USER_ID#][/USER] włączył funkcję automatycznego usuwania wiadomości. Każda wiadomość jest automatycznie usuwana 1 miesiąc po wysłaniu.";
 $MESS["DISAPPEAR_MESSAGES_ON_WEEK"] = "Właściciel czatu włączył funkcję automatycznego usuwania. Wszystkie wiadomości stracą ważność tydzień po ich opublikowaniu.";
 $MESS["DISAPPEAR_MESSAGES_ON_WEEK_MSGVER_1"] = "Użytkownik [USER=#USER_ID#][/USER] włączył funkcję automatycznego usuwania wiadomości. Każda wiadomość jest automatycznie usuwana 1 tydzień po wysłaniu.";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_DAY"] = "1 dzień";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_HOUR"] = "1 godz.";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_MONTH"] = "1 mies.";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_WEEK"] = "1 tydzień";

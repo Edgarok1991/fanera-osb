@@ -84,13 +84,13 @@ $MESS["MAIN_INSTALL_EVENT_TYPE_NEW_DEVICE_LOGIN_DESC"] = "#USER_ID# – Identyfi
 #LOCATION# – Pełna lokalizacja (miasto, region, kraj)
 ";
 $MESS["MAIN_INSTALL_EVENT_TYPE_USER_CODE_REQUEST"] = "Poproś o kod weryfikacyjny";
-$MESS["MAIN_INSTALL_EVENT_TYPE_USER_CODE_REQUEST_DESC"] = "#USER_ID# - identyfikator użytkownika
-#STATUS# - Status logowania
-#LOGIN# - Zaloguj się
-#CHECKWORD# - Kod weryfikacyjny
-#NAME# - Imię 
-#LAST_NAME# - nazwisko
-#EMAIL# - E-mail użytkownika
+$MESS["MAIN_INSTALL_EVENT_TYPE_USER_CODE_REQUEST_DESC"] = "#USER_ID# – Identyfikator użytkownika
+#STATUS# – Status logowania
+#LOGIN# - Login
+#CHECKWORD# – Słowo sprawdzające
+#NAME# – Imię
+#LAST_NAME# – Nazwisko
+#EMAIL# – Adres e-mail użytkownika
 ";
 $MESS["MAIN_MODULE_DESC"] = "The product kernel";
 $MESS["MAIN_MODULE_NAME"] = "Moduł główny";
@@ -112,6 +112,17 @@ $MESS["MAIN_SMILE_DEF_SET_NAME"] = "Zestaw domyślny";
 $MESS["MAIN_USER_INFO_EVENT_NAME"] = "#SITE_NAME#: Info rejestracji";
 $MESS["MAIN_USER_INFO_TYPE_NAME"] = "Informacje o koncie";
 $MESS["MAIN_USER_INVITE_EVENT_NAME"] = "#SITE_NAME#: Zaproszenie do strony";
+$MESS["MAIN_USER_INVITE_TYPE_DESC"] = "#ID# – Identyfikator użytkownika
+#LOGIN# – Login
+#URL_LOGIN# – Zakodowany login do stosowania w adresach URL
+#EMAIL# – Adres e-mail
+#NAME# – Imię
+#LAST_NAME# – Nazwisko
+#PASSWORD# – Hasło użytkownika 
+#CHECKWORD# – Słowo sprawdzające hasła
+#XML_ID# – Identyfikator użytkownika do łączenia z zewnętrznymi źródłami danych
+
+";
 $MESS["MAIN_USER_INVITE_TYPE_NAME"] = "Zaproszenie nowego użytkownika strony";
 $MESS["MAIN_USER_PASS_CHANGED_EVENT_NAME"] = "#SITE_NAME#: Potwierdzenie zmiany hasła";
 $MESS["MAIN_USER_PASS_CHANGED_TYPE_NAME"] = "Potwierdzenie zmiany hasła";

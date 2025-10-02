@@ -61,4 +61,4 @@ $MESS["IM_PULLDOWN_RL_3"] = "Ładowanie…";
 $MESS["IM_SEARCH_PLACEHOLDER_CP"] = "Wprowadź nazwę lub dział";
 $MESS["IM_VIDEO_CALL"] = "Filmy";
 $MESS["IM_VIDEO_CALL_LIST"] = "Połączenie wideo";
-$MESS["IM_VI_CALL"] = "Rozmowa telefoniczna";
+$MESS["IM_VI_CALL"] = "Połączenie telefoniczne";

@@ -131,6 +131,8 @@ class CategoryProperty
 			$html = CategoryProvider::editComponent([
                 'PROPERTY_TYPE' => 'element',
                 'PROPERTY_ID' => $property['ID'],
+                'ELEMENT_ID' => $elementId,
+                'IBLOCK_ID' => $property['IBLOCK_ID'],
                 'MULTIPLE' => 'N',
                 'DELAYED' => 'Y',
                 'VALUE' => $value,

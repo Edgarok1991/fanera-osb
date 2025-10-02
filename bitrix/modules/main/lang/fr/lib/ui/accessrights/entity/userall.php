@@ -1,2 +1,2 @@
 <?php
-$MESS["MAIN_UI_SELECTOR_ACCESSRIGHT_TOALL_INTRANET"] = "À tous les employés";
+$MESS["MAIN_UI_SELECTOR_ACCESSRIGHT_TOALL_INTRANET"] = "Tous les employés";

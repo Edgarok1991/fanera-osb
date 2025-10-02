@@ -48,6 +48,7 @@ $MESS["LANDING_BLOCK_STYLE_BORDER_SIDES_COLOR"] = "Colore bordo sinistro e destr
 $MESS["LANDING_BLOCK_STYLE_BORDER_TOP_COLOR"] = "Colore bordo superiore";
 $MESS["LANDING_BLOCK_STYLE_BORDER_WIDTH"] = "Spessore bordo";
 $MESS["LANDING_BLOCK_STYLE_BUTTON_COLOR"] = "Colore pulsante";
+$MESS["LANDING_BLOCK_STYLE_BUTTON_COLOR_HOVER"] = "Colore al passaggio sul pulsante";
 $MESS["LANDING_BLOCK_STYLE_COLOR_HOVER"] = "Colore al passaggio del mouse";
 $MESS["LANDING_BLOCK_STYLE_COLUMNS_ON_ROW"] = "Colonne per riga";
 $MESS["LANDING_BLOCK_STYLE_DEVICE_DISPLAY"] = "Visualizzazione dispositivo";

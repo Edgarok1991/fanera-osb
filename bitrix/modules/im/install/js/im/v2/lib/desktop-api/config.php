@@ -1,4 +1,7 @@
-<?
+<?php
+
+use Bitrix\Im\V2\Service\Locator;
+
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true)
 {
 	die();
@@ -24,5 +27,6 @@ return [
 	'settings' => [
 		'isChatWindow' => defined('BX_DESKTOP') && BX_DESKTOP,
 		'v2' => !\Bitrix\Im\Settings::isLegacyChatActivated(),
+		'isAirDesignEnabled' => Locator::getMessenger()->getApplication()->isAirDesignEnabled(),
 	]
 ];

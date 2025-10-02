@@ -1,5 +1,6 @@
 <?php
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_AUTOMATE_CONTROL"] = "Crie tarefas automaticamente e atribua-as aos colaboradores; apresente relatórios à administração; publique relatórios no Feed de Atividades.";
+$MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_AUTOMATE_CONTROL_MSGVER_1"] = "Criar tarefas automaticamente e atribuí-las aos colaboradores; enviar relatórios à gestão; publicar relatórios no Feed.";
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_AUTOMATE_SALES"] = "Automatize o progresso de leads e negócios ao longo do funil de vendas e valide os dados de CRM.";
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_CHAT_BOT"] = "Crie chatbots para enviar notificações e relatórios diretamente aos aplicativos de mensagem dos colaboradores.";
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_CUSTOM"] = "Implemente seus próprios cenários de aquisição e processamento de dados no Bitrix24";

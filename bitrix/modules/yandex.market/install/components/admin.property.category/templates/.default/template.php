@@ -15,7 +15,7 @@ if ($arParams['DELAYED'] === 'Y')
 {
     $loaderScripts = Extension::assets('@Ui.AssetsLoader');
     $loaderScripts = Extension::injectFileUrl($loaderScripts);
-	$this->addExternalCss($templateFolder . '/bundle.css');
+    $this->addExternalCss($templateFolder . '/bundle.css');
 
     list($loaderStart, $loaderFinish) = explode('#FN#', sprintf(
         '(window.BX || top.BX).loadScript(%s, () => {
@@ -26,15 +26,15 @@ if ($arParams['DELAYED'] === 'Y')
             'js' => $templateFolder . '/bundle.js',
             'css' => $templateFolder . '/bundle.css',
             'rel' => [ Extension::assets('@lib.select2') ],
-	        'variable' => 'BX.YandexMarket.Admin.Property.CategoryFactory',
+            'variable' => 'BX.YandexMarket.Admin.Property.CategoryFactory',
         ]))
     ));
 }
 else
 {
-	Extension::load('@lib.select2');
-	$this->addExternalCss($templateFolder . '/bundle.css');
-	$this->addExternalJs($templateFolder . '/bundle.js');
+    Extension::load('@lib.select2');
+    $this->addExternalCss($templateFolder . '/bundle.css');
+    $this->addExternalJs($templateFolder . '/bundle.js');
 
     list($loaderStart, $loaderFinish) = explode('#FN#', 'setTimeout(#FN#);');
 }
@@ -43,7 +43,7 @@ $bootClass = 'ym-category-property-' . $arParams['PROPERTY_ID'];
 $themeClass = 'theme--' . $arParams['THEME'];
 $skipInit = ($arParams['SKIP_INIT'] === 'Y');
 $panelAttributes = Attributes::stringify(array_filter([
-	'data-form-payload' => !empty($arParams['FORM_PAYLOAD']) ? $arParams['FORM_PAYLOAD'] : null,
+    'data-form-payload' => !empty($arParams['FORM_PAYLOAD']) ? $arParams['FORM_PAYLOAD'] : null,
 ]));
 
 $categoryHtml = include __DIR__ . '/partials/category.php';
@@ -59,48 +59,70 @@ PANEL;
 if (!$skipInit)
 {
     $sharedOptions = [
-		'transport' => [
-			'url' => $component->getPath() . '/ajax.php',
-			'componentParameters' => array_intersect_key($arParams, [
-				'PROPERTY_TYPE' => true,
-				'PROPERTY_ID' => true,
-				'PROPERTY_IBLOCK' => true,
-			]),
-		],
+        'transport' => [
+            'url' => $component->getPath() . '/ajax.php',
+            'componentParameters' => array_intersect_key($arParams, [
+                'PROPERTY_TYPE' => true,
+                'PROPERTY_ID' => true,
+                'PROPERTY_IBLOCK' => true,
+            ]),
+        ],
         'locale' => [
             'CATEGORY_PLACEHOLDER' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_CATEGORY_PLACEHOLDER'),
             'CATEGORY_LOAD_ERROR' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_CATEGORY_LOAD_ERROR'),
             'CATEGORY_EMPTY' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_CATEGORY_EMPTY'),
-	        'LOADING' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_LOADING'),
-	        'PARAMETER_DEPRECATED' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_PARAMETER_DEPRECATED'),
-	        'PARAMETER_DELETE' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_PARAMETER_DELETE'),
-	        'EMPTY_PROPERTIES' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_EMPTY_PROPERTIES'),
-	        'BOOLEAN_Y' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_BOOLEAN_Y'),
-	        'BOOLEAN_N' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_BOOLEAN_N'),
-	        'PARAMETERS_ADD_HINT' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_PARAMETERS_ADD_HINT'),
+            'LOADING' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_LOADING'),
+            'PARAMETER_DEPRECATED' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_PARAMETER_DEPRECATED'),
+            'PARAMETER_DELETE' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_PARAMETER_DELETE'),
+            'EMPTY_PROPERTIES' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_EMPTY_PROPERTIES'),
+            'BOOLEAN_Y' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_BOOLEAN_Y'),
+            'BOOLEAN_N' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_BOOLEAN_N'),
+            'PARAMETERS_ADD_HINT' => Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_PARAMETERS_ADD_HINT'),
         ],
     ];
 
-	if (!empty($arParams['FORM_TYPE']))
-	{
-		$sharedOptions['form'] = [
-			'type' => $arParams['FORM_TYPE'],
-			'fields' => $arParams['FORM_FIELDS'],
-		];
-	}
-	else if (!empty($arParams['API_KEY_FIELD']))
-	{
-		$sharedOptions['form'] = [
-			'apiKeyField' => $arParams['API_KEY_FIELD'],
-		];
-	}
+    if (!empty($arParams['FORM_TYPE']))
+    {
+        $sharedOptions['form'] = [
+            'type' => $arParams['FORM_TYPE'],
+            'fields' => $arParams['FORM_FIELDS'],
+        ];
+    }
+    else if (!empty($arParams['API_KEY_FIELD']))
+    {
+        $sharedOptions['form'] = [
+            'apiKeyField' => $arParams['API_KEY_FIELD'],
+        ];
+    }
 
-	$optionsEncoded = Main\Web\Json::encode($sharedOptions);
+    $categoryCheckerOptions = [
+        'url' => $component->getPath() . '/ajax.php',
+        'data' => array_merge(
+            ['action' => 'checkCategory'],
+            ['payload' => array_intersect_key($arParams, [
+                'ELEMENT_ID' => true,
+                'PARENT_VALUE' => true,
+                'IBLOCK_ID' => true,
+            ])]
+        ),
+        'method' => 'POST',
+        'dataType' => 'json',
+        'timeout' => 30,
+        'async' => true,
+        'processData' => false,
+        'scriptsRunFirst' => true,
+        'emulateOnload' => true,
+        'start' => true,
+        'cache' => false
+    ];
 
-	/** @noinspection BadExpressionStatementJS */
-	/** @noinspection JSUnresolvedReference */
-	/** @noinspection JSVoidFunctionReturnValueUsed */
-	$html .= <<<SCRIPT
+    $optionsEncoded = Main\Web\Json::encode($sharedOptions);
+    $categoryCheckerOptionsEncoded = Main\Web\Json::encode($categoryCheckerOptions);
+
+    /** @noinspection BadExpressionStatementJS */
+    /** @noinspection JSUnresolvedReference */
+    /** @noinspection JSVoidFunctionReturnValueUsed */
+    $html .= <<<SCRIPT
         <script>
             (window.BX || top.BX).ready(function() {
                 {$loaderStart}function() {
@@ -109,6 +131,61 @@ if (!$skipInit)
             });
         </script>
 SCRIPT;
+    $categoryNotifyTitle = Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_DIFFERENCE_CATEGORY_NOTIFY_TITLE');
+    $categoryNotifyError = Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_DIFFERENCE_CATEGORY_ERROR');
+    $categoryNotifyBodyText = Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_DIFFERENCE_CATEGORY_NOTIFY_BODY_TEXT');
+    $categoryNotifyBusinessInfo = Loc::getMessage('YANDEX_MARKET_CATEGORY_COMPONENT_DIFFERENCE_CATEGORY_NOTIFY_BUSINESS_INFO');
+    $html .= <<<SCRIPT
+        <div class="ym-category-notification" id="ym-category-notification">
+         {$categoryNotifyTitle}
+        </div>
+        <script>
+            var options = $categoryCheckerOptionsEncoded;
+            options.onsuccess = function(responseText) {
+              try {
+                let response = typeof responseText === 'string'
+                  ? JSON.parse(responseText)
+                  : responseText;
+            
+                if (response.status === 'ok') {
+                  let output = '';
+                  for (let businessId in response.data) {
+                    if (!response.data.hasOwnProperty(businessId)) continue;
+            
+                    let categories = response.data[businessId];
+                    let hasDifference = false;
+                    let categoryOutput = '';
+                    
+                    for (let key in categories) {
+                      if (!categories.hasOwnProperty(key)) continue;
+            
+                      const item = categories[key];
+            
+                      if (item.similar === false) {
+                        hasDifference = true;
+                        categoryOutput += '— <strong>' + item.categoryName + '</strong> (ID: ' + item.categoryId + ')<br>';
+                      }
+                    }
+            
+                    if (hasDifference) {
+                      output += '{$categoryNotifyBusinessInfo} <strong>' + businessId + '</strong>:<br>' + categoryOutput + '<br>';
+                    }
+                  }
+            
+                  if (output) {
+                    const block = document.getElementById('ym-category-notification');
+                    block.innerHTML = '{$categoryNotifyBodyText}<br><br>' + output;
+                    block.style.display = 'block';
+                  }
+                }
+              } catch (e) {
+                console.error('{$categoryNotifyError}', e);
+              }
+            };
+            BX.ajax(options);
+        </script>
+SCRIPT;
+
 }
 
 $component->arResult['HTML'] = $html;

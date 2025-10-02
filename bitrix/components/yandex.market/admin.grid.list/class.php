@@ -353,10 +353,12 @@ class AdminGridList extends \CBitrixComponent
 
     public function showErrors()
     {
+        $encodedErrors = array_map(fn($error) => htmlspecialchars($error, ENT_QUOTES, 'UTF-8'), $this->arResult['ERRORS']);
+
         \CAdminMessage::ShowMessage([
             'TYPE' => 'ERROR',
-            'MESSAGE' => implode('<br />', $this->arResult['ERRORS']),
-            'HTML' => true
+            'MESSAGE' => implode('<br />', $encodedErrors),
+            'HTML' => true,
         ]);
     }
 

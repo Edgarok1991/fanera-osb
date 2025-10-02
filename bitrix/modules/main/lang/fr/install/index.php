@@ -84,7 +84,7 @@ $MESS["MAIN_INSTALL_EVENT_TYPE_NEW_DEVICE_LOGIN_DESC"] = "#USER_ID# - ID de l'ut
 #LOCATION# - Localisation complète (ville, région, pays)
 ";
 $MESS["MAIN_INSTALL_EVENT_TYPE_USER_CODE_REQUEST"] = "Demande de code de vérification";
-$MESS["MAIN_INSTALL_EVENT_TYPE_USER_CODE_REQUEST_DESC"] = "#USER_ID# - ID utilisateur
+$MESS["MAIN_INSTALL_EVENT_TYPE_USER_CODE_REQUEST_DESC"] = "#USER_ID# - ID de l'utilisateur
 #STATUS# - Statut de connexion
 #LOGIN# - Identifiant
 #CHECKWORD# - Code de vérification
@@ -207,15 +207,17 @@ Nous vous recommandons de changer le mot de passe sélectionné automatiquement.
 Pour changer le mot de passe cliquez:
 http://#SERVER_NAME#/auth.php?change_password=yes&USER_LOGIN=#URL_LOGIN#&USER_CHECKWORD=#CHECKWORD#";
 $MESS["MAIN_USER_INVITE_EVENT_NAME"] = "#SITE_NAME# : Invitation sur le site";
-$MESS["MAIN_USER_INVITE_TYPE_DESC"] = "#ID# - ID dutilisateur
+$MESS["MAIN_USER_INVITE_TYPE_DESC"] = "#ID# - ID de l'utilisateur
 #LOGIN# - Nom de l'utilisateur
-#URL_LOGIN# - Identifiant codé pour son utilisation dans URL
-#EMAIL# - Adresse email
+#URL_LOGIN# - Identifiant codé pour son utilisation dans une URL
+#EMAIL# - Adresse e-mail
 #NAME# - Prénom
-#LAST_NAME# - Nom
-#PASSWORD# - Mot de passe d'utilisateur
-#CHECKWORD# - Lien pour changer le mot de passe
-#XML_ID# - ID utilisateur pour la connexion aux sources extérieures";
+#LAST_NAME# - Nom de famille
+#PASSWORD# - Mot de passe de l'utilisateur
+#CHECKWORD# - Mot de vérification du mot de passe
+#XML_ID# - ID de l'utilisateur pour la connexion aux sources extérieures
+
+";
 $MESS["MAIN_USER_INVITE_TYPE_NAME"] = "Invitation du nouveau utilisateur au site";
 $MESS["MAIN_USER_PASS_CHANGED_EVENT_DESC"] = "Message d'information du site #SITE_NAME#
 ------------------------------------------

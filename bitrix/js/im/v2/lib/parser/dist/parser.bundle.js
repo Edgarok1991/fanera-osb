@@ -270,8 +270,7 @@ this.BX.Messenger.v2 = this.BX.Messenger.v2 || {};
 	  getTextForFile(rawText, files) {
 	    let preparedText = rawText;
 	    if (main_core.Type.isArray(files) && files.length > 0) {
-	      const [firstFile] = files;
-	      preparedText = this.getIconTextForFile(rawText, firstFile);
+	      preparedText = this.getIconTextForFile(rawText, files);
 	    } else if (files === true) {
 	      preparedText = this.getIconTextForFileType(rawText, FileIconType.file);
 	    }
@@ -316,15 +315,19 @@ this.BX.Messenger.v2 = this.BX.Messenger.v2 || {};
 	    }
 	    return result.trim();
 	  },
-	  getIconTextForFile(text, file) {
+	  getIconTextForFile(text, files) {
 	    const withText = text.replace(/(\s|\n)/gi, '').length > 0;
+	    const [file] = files;
 
 	    // todo: remove this hack after fix receiving messages with files on P&P
 	    if (!file || !file.type) {
 	      return text;
 	    }
-	    if (file.type === FileType.image) {
+	    const isGallery = files.every(file => [FileIconType.image, FileIconType.video].includes(file.type));
+	    if (file.type === FileType.image && files.length === 1) {
 	      return this.getIconTextForFileType(text, FileIconType.image);
+	    } else if (isGallery && files.length > 1) {
+	      return this.getIconTextForFileType(text, FileIconType.gallery);
 	    } else if (file.type === FileType.audio) {
 	      return this.getIconTextForFileType(text, FileIconType.audio);
 	    } else if (file.type === FileType.video) {
@@ -891,7 +894,6 @@ this.BX.Messenger.v2 = this.BX.Messenger.v2 || {};
 	const {
 	  EventType: EventType$1
 	} = getConst();
-	const atomRegExpPart = '\\d{4}-\\d{2}-\\d{2}T[0-2]\\d:[0-5]\\d:[0-5]\\d[+-][0-2]\\d:[0-5]\\d';
 	const ActionType = {
 	  put: 'put',
 	  send: 'send'
@@ -945,21 +947,6 @@ this.BX.Messenger.v2 = this.BX.Messenger.v2 || {};
 	      return match.replace(/\[SEND(?:=(.+))?](.+?)?\[\/SEND]/gi, (whole, command, text) => {
 	        return text ? text : command;
 	      });
-	    });
-	    return text;
-	  },
-	  decodeDate(text) {
-	    text = text.replace(RegExp('\\[DATE=(' + atomRegExpPart + ')](.+?)\\[\\/DATE]', 'ig'), (whole, date, text) => {
-	      text = text.replace(/<(\w+)[^>]*>(.*?)<\\1>/i, "$2", text);
-	      text = text.replace(/\[(\w+)[^\]]*](.*?)\[\/\1]/i, "$2", text);
-	      return this._getHtmlForAction('date', text, date);
-	    });
-	    return text;
-	  },
-	  purifyDate(text) {
-	    const atomRegexp = getUtils().date.atomRegexpString;
-	    text = text.replace(RegExp('\[DATE=(' + atomRegexp + ')](.+?)\[\/DATE]', 'ig'), (whole, date, text) => {
-	      return text;
 	    });
 	    return text;
 	  },
@@ -1079,6 +1066,7 @@ this.BX.Messenger.v2 = this.BX.Messenger.v2 || {};
 	};
 
 	const {
+	  UserType,
 	  EventType: EventType$2,
 	  MessageMentionType: MessageMentionType$1
 	} = getConst();
@@ -1089,8 +1077,8 @@ this.BX.Messenger.v2 = this.BX.Messenger.v2 || {};
 	      if (!main_core.Type.isNumber(userId) || userId === 0) {
 	        return userName;
 	      }
+	      const user = getCore().getStore().getters['users/get'](userId);
 	      if (replace || !userName) {
-	        const user = getCore().getStore().getters['users/get'](userId);
 	        if (user) {
 	          userName = user.name;
 	        }
@@ -1103,6 +1091,9 @@ this.BX.Messenger.v2 = this.BX.Messenger.v2 || {};
 	      let className = 'bx-im-mention';
 	      if (getCore().getUserId() === userId) {
 	        className += ' --highlight';
+	      }
+	      if (user && user.type === UserType.extranet) {
+	        className += ' --extranet';
 	      }
 	      return main_core.Dom.create({
 	        tag: 'span',
@@ -1302,6 +1293,39 @@ this.BX.Messenger.v2 = this.BX.Messenger.v2 || {};
 	  }
 	};
 
+	const ParserDate = {
+	  decode(text) {
+	    return handleTimestampCode(text);
+	  },
+	  purify(text) {
+	    return handleTimestampCode(text);
+	  }
+	};
+	const handleTimestampCode = text => {
+	  // [timestamp=1645844720 format=SHORT_TIME_FORMAT]
+	  const regex = /\[timestamp=(?<timestamp>\d+)\s+format=(?<format>[_a-z]+)]/gi;
+	  return text.replaceAll(regex, (initialText, ...args) => {
+	    const {
+	      timestamp,
+	      format
+	    } = args.at(-1);
+	    const DateFormatter = main_core.Reflection.getClass('BX.Messenger.v2.Lib.DateFormatter');
+	    const DateFormat = main_core.Reflection.getClass('BX.Messenger.v2.Lib.DateFormat');
+	    const DateCode = main_core.Reflection.getClass('BX.Messenger.v2.Lib.DateCode');
+	    if (!DateFormatter) {
+	      return initialText;
+	    }
+	    const timestampInMilliseconds = Number(timestamp) * 1000;
+	    const date = new Date(timestampInMilliseconds);
+	    const preparedFormat = main_core.Text.toCamelCase(format);
+	    const availableFormats = Object.keys(DateFormat);
+	    if (!availableFormats.includes(preparedFormat)) {
+	      return initialText;
+	    }
+	    return DateFormatter.formatByCode(date, DateCode[preparedFormat]);
+	  });
+	};
+
 	const Parser = {
 	  decodeMessage(message) {
 	    const messageFiles = getCore().store.getters['messages/getMessageFiles'](message.id);
@@ -1401,7 +1425,7 @@ this.BX.Messenger.v2 = this.BX.Messenger.v2 || {};
 	      text = ParserImage.decodeLink(text);
 	    }
 	    text = ParserDisk.decode(text);
-	    text = ParserAction.decodeDate(text);
+	    text = ParserDate.decode(text);
 	    text = ParserQuote.decodeArrowQuote(text);
 	    text = ParserQuote.decodeQuote(text, {
 	      contextDialogId
@@ -1507,6 +1531,7 @@ this.BX.Messenger.v2 = this.BX.Messenger.v2 || {};
 	    text = ParserImage.purifyLink(text);
 	    text = ParserImage.purifyIcon(text);
 	    text = ParserDisk.purify(text);
+	    text = ParserDate.purify(text);
 	    text = ParserCommon.purifyNewLine(text);
 	    text = ParserIcon.addIconToShortText({
 	      text,

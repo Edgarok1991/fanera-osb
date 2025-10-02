@@ -175,13 +175,35 @@
 	white-space: nowrap;
 	font-size: var(--ui-font-size-sm);
 	color: var(--ui-color-palette-black-base);
-	line-height: var(--ui-font-line-height-3xs);
+	line-height: var(--ui-font-line-height-2xs);
 	cursor: default;
 }
 
 .ui-access-rights-v2-column .ui-access-rights-v2-column-item-title {
 	display: flex;
 	flex: 1;
+	align-items: center;
+}
+
+.ui-access-rights-v2-column-item-title-block {
+	display: flex;
+	flex-direction: column;
+}
+
+.ui-access-rights-v2-column-item-title-icon {
+	width: 32px;
+	height: 32px;
+	margin-right: 12px;
+}
+
+.ui-access-rights-v2-column-item-title-link {
+	color: var(--ui-color-link-primary-base);
+	cursor: pointer;
+}
+
+.ui-access-rights-v2-column-item-subtitle {
+	font-size: var(--ui-font-size-xs);
+	color: var(--ui-color-palette-gray-90);
 }
 
 .ui-access-rights-v2-column-item-title .--plus-in-circle, .ui-access-rights-v2-column-item-title .--minus-in-circle {
@@ -194,9 +216,15 @@
 	max-width: 100%;
 }
 
+.ui-access-rights-v2-column-item-title .ui-access-rights-v2-hint-container {
+	position: relative;
+	top: 2px;
+}
+
 .ui-access-rights-v2-column-item-title .ui-hint {
-	height: 18px;
-	line-height: 18px;
+	line-height: normal;
+	width: 13px;
+	height: 13px;
 }
 
 .ui-access-rights-v2-column-item-title .ui-hint-icon {
@@ -405,6 +433,13 @@ div.ui-access-rights-v2-members-item-new:last-of-type {
 	max-width: 100px;
 }
 
+.ui-access-rights-v2-text-wrap {
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	word-break: break-word;
+}
+
 .ui-access-rights-v2-text-center {
 	text-align: center;
 }
@@ -582,6 +617,11 @@ div.ui-access-rights-v2-members-item-new:last-of-type {
 	max-width: 200px;
 }
 
+.ui-access-rights-v2-section-action {
+	margin-left: 12px;
+	cursor: pointer;
+}
+
 .ui-access-rights-v2-menu-cell {
 	height: 18px;
 }
@@ -590,14 +630,14 @@ div.ui-access-rights-v2-members-item-new:last-of-type {
 	margin-right: 12px;
 	cursor: pointer;
 
-	visibility: hidden;
-	width: 0;
-	transition: width 0.2s ease, visibility 0.2s ease;
+	opacity: 0;
+	width: 22px;
+
+	transition: opacity 0.2s ease;
 }
 
 .ui-access-rights-v2-column-item:hover .ui-access-rights-v2-title-column-menu {
-	visibility: visible;
-	width: 22px;
+	opacity: 1;
 }
 
 .ui-access-rights-v2-dv-popup--line-container {
@@ -629,11 +669,25 @@ div.ui-access-rights-v2-members-item-new:last-of-type {
 
 .ui-access-rights-v2-dv-popup--line .ui-access-rights-v2-text-ellipsis {
 	max-width: 300px;
-	height: 20px; /* we need it for vertical alignment of text */
 }
 
 .ui-access-rights-v2-dv-popup--line.--secondary .ui-access-rights-v2-text-ellipsis {
 	max-width: 200px;
+}
+
+.ui-access-rights-v2-dv-popup--line-title {
+	display: flex;
+	align-items: center;
+	height: 20px; /* we need it for vertical alignment of text */
+	gap: 2px;
+}
+
+.ui-access-rights-v2-dv-popup--hint {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 20px;
+	color: var(--ui-color-palette-gray-50);
 }
 
 .ui-access-rights-v2-cell-popup-header-all-role-container {
@@ -715,19 +769,4 @@ div.ui-access-rights-v2-members-item-new:last-of-type {
 
 .ui-access-rights-v2-cell-popup-header-toggle-container {
 	display: flex;
-	height: 17px; /* same as switcher size. we need it for vertical alignment */
-}
-
-.ui-access-rights-v2-cell-popup-header-toggle-caption {
-	margin-left: auto;
-	margin-right: 5px;
-	font-size: var(--ui-font-size-xs);
-	font-weight: var(--ui-font-weight-medium);
-	opacity: var(--ui-opacity-40);
-	transition: opacity 0.5s;
-}
-
-.ui-access-rights-v2-cell-popup-header-master-switcher.--checked .ui-access-rights-v2-cell-popup-header-toggle-caption {
-	opacity: var(--ui-opacity-full);
-	transition: opacity 0.5s;
 }

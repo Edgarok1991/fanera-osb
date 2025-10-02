@@ -139,7 +139,7 @@ function OnYandexAfterCalculatePriceHandler(&$a, $b, $c){
     $weight = 1;
   }
   if($b["order"]["manipulator"] == "true"){
-    $a += 15000;
+    $a += 20000;
   }  
   if($b["order"]["orderDeliveryFast"] == "true"){
     $a *= 2;
@@ -159,7 +159,7 @@ function OnYandexAfterCalculatePriceHandler(&$a, $b, $c){
 	}
   }
   if($b["order"]["orderLoaderElevator"] == "true"){
-    $a += 4000 + 2000 * ceil($weight / 1000);
+    $a += 4000 * ceil($weight / 1000);
   }
   if($b["order"]["orderLoaderFloor"] == "true" && $b["order"]["orderLoaderFloorNumber"] > 0){
 	if (ceil($weight) < 5000) {

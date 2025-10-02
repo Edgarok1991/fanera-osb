@@ -14,6 +14,8 @@ $MESS["LANDING_TPL_LABEL_NEW"] = "nuevo";
 $MESS["LANDING_TPL_LABEL_SUBSCRIPTION"] = "De pago";
 $MESS["LANDING_TPL_LIMIT_REACHED_TITLE"] = "Límite excedido";
 $MESS["LANDING_TPL_LOAD_APP_TEMPLATE_2"] = "<span>Descargue</span> la plantilla de Bitrix24.Market";
+$MESS["LANDING_TPL_LOAD_APP_TEMPLATE_2_MSGVER_1"] = "<span>Descargar</span> plantilla del Market";
+$MESS["LANDING_TPL_MARKET_DISABLE_MSGVER_1"] = "Las plantillas no están disponibles temporalmente.";
 $MESS["LANDING_TPL_NOT_FOUND_BUTTON"] = "Enviar mensaje";
 $MESS["LANDING_TPL_NOT_FOUND_TITLE"] = "¿No encuentra la plantilla que necesita?";
 $MESS["LANDING_TPL_PAGE_LIMIT_REACHED_TEXT"] = "<p>Su plan actual restringe la cantidad de páginas que puede crear. Tiene que actualizar para crear más páginas.</p><p> Con los <a href=\"/settings/license_all.php\" target=\"_blank\">planes comerciales seleccionados</a>, puede crear tantas páginas como quiera.</p>";

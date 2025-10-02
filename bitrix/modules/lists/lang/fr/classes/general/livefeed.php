@@ -7,4 +7,4 @@ $MESS["LISTS_LF_COMMENT_MENTION_TITLE"] = "\"#PROCESS#\"";
 $MESS["LISTS_LF_COMMENT_MESSAGE_ADD"] = "A ajouté un commentaire à votre processus d'entreprise \"#PROCESS#\"";
 $MESS["LISTS_LF_COMMENT_MESSAGE_ADD_F"] = "A ajouté un commentaire à votre processus d'entreprise \"#PROCESS#\"";
 $MESS["LISTS_LF_COMMENT_MESSAGE_ADD_M"] = "A ajouté un commentaire à votre processus d'entreprise \"#PROCESS#\"";
-$MESS["LISTS_LF_MOBILE_DESTINATION"] = "Dans";
+$MESS["LISTS_LF_MOBILE_DESTINATION"] = "À";

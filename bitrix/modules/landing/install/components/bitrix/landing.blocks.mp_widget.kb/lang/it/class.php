@@ -1,5 +1,5 @@
 <?php
-$MESS["LANDING_WIDGET_KB_DEFAULT_TITLE"] = "Base di conoscenza";
+$MESS["LANDING_WIDGET_KB_DEFAULT_TITLE"] = "Knowledge base";
 $MESS["LANDING_WIDGET_KB_DEMO_DATA_TITLE_1"] = "Codice aziendale";
 $MESS["LANDING_WIDGET_KB_DEMO_DATA_TITLE_2"] = "Per nuovi dipendenti";
 $MESS["LANDING_WIDGET_KB_DEMO_DATA_TITLE_3"] = "Per dipendenti da remoto";

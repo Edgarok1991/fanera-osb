@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["INTR_ISBN_PARAM_SHOW_YEAR"] = "Pokaż rok urodzenia";
 $MESS["INTR_ISBN_PARAM_SHOW_YEAR_VALUE_M"] = "tylko mężczyźni";
 $MESS["INTR_ISBN_PARAM_SHOW_YEAR_VALUE_N"] = "Nikt";
@@ -28,7 +28,7 @@ $MESS["SONET_PATH_TO_USER_FRIENDS_DELETE"] = "Usuń z szablonu ścieżki do stro
 $MESS["SONET_PATH_TO_USER_GROUPS"] = "Szablon ścieżki do strony grupy użytkownika";
 $MESS["SONET_PATH_TO_USER_SETTINGS_EDIT"] = "Szablon ścieżki do strony ustawień użykownika";
 $MESS["SONET_PATH_TO_USER_SUBSCRIBE"] = "Szablon ścieżki strony zarządzania subskrypcjami";
-$MESS["SONET_PATH_TO_VIDEO_CALL"] = "Szablon ścieżki dla wideo rozmowy";
+$MESS["SONET_PATH_TO_VIDEO_CALL"] = "Szablon ścieżki połączenia wideo";
 $MESS["SONET_SET_NAVCHAIN"] = "Ustaw Ścieżkę Nawigacji";
 $MESS["SONET_SHORT_FORM"] = "Krótki format";
 $MESS["SONET_SONET_USER_FIELDS_SEARCHABLE"] = "Przeszukiwanie pól użytkownika";
@@ -43,4 +43,3 @@ $MESS["SONET_USER_PROPERTY_MAIN"] = "Dodatkowe właściwości główne użytkown
 $MESS["SONET_USER_PROPERTY_PERSONAL"] = "Właściwości niestandardowe użytkownika";
 $MESS["SONET_USER_VAR"] = "Zmienna Użytkownika";
 $MESS["SONET_VARIABLE_ALIASES"] = "Zmienne aliasów";
-?>

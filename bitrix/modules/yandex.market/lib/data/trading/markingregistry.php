@@ -9,4 +9,5 @@ class MarkingRegistry
 	const UIN = 'UIN';
 	const GTD = 'GTD';
 	const RNPT = 'RNPT';
+    const COUNTRY_CODE = 'COUNTRY_CODE';
 }

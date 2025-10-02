@@ -1,4 +1,7 @@
 <?php
+$MESS["IM_CONTENT_COPILOT_PROMO_HINT_ACTION"] = "Chatear con CoPilot";
+$MESS["IM_CONTENT_COPILOT_PROMO_HINT_DESCRIPTION"] = "Ahora acceder a esta función es aún más conveniente.";
+$MESS["IM_CONTENT_COPILOT_PROMO_HINT_TITLE"] = "Ahora CoPilot está aquí, en los chats";
 $MESS["IM_NAVIGATION_ACTIVE_CALL_CONFIRM"] = "¿Seguro que desea cerrar la página? Si cierra la página, su llamada se desconectará.";
 $MESS["IM_NAVIGATION_CALLS"] = "Llamadas";
 $MESS["IM_NAVIGATION_CALLS_V2"] = "Telefonía";
@@ -22,7 +25,7 @@ $MESS["IM_USER_SETTINGS_DESKTOP_CONTEXT_MENU_DELETE"] = "Eliminar";
 $MESS["IM_USER_SETTINGS_DESKTOP_CONTEXT_MENU_DELETE_V2"] = "Quitar de la lista";
 $MESS["IM_USER_SETTINGS_DESKTOP_CONTEXT_MENU_DISCONNECT"] = "Desconectar";
 $MESS["IM_USER_SETTINGS_DESKTOP_CONTEXT_MENU_DISCONNECT_V2"] = "Cerrar sesión";
-$MESS["IM_USER_SETTINGS_FEEDBACK"] = "Feedback";
+$MESS["IM_USER_SETTINGS_FEEDBACK"] = "Comentarios";
 $MESS["IM_USER_SETTINGS_HELP"] = "Ayuda";
 $MESS["IM_USER_SETTINGS_LOGOUT"] = "Finalizar la sesión";
 $MESS["IM_USER_SETTINGS_OLD_CHAT"] = "Chat heredado";

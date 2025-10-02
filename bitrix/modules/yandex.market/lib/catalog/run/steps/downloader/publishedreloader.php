@@ -5,9 +5,11 @@ use Yandex\Market\Api\Business\OfferMappings;
 use Yandex\Market\Catalog\Run\Storage;
 use Yandex\Market\Data;
 use Yandex\Market\Catalog;
+use Bitrix\Main;
 
 class PublishedReloader
 {
+    use \Yandex\Market\Reference\Concerns\HasLang;
     protected $processor;
 
     public function __construct(Catalog\Run\Processor $processor)
@@ -23,7 +25,8 @@ class PublishedReloader
             $offers = $this->offers($offerMappings->getOfferIds());
             $skuMap = array_column($offers, 'ELEMENT_ID', 'SKU');
             $offerCampaigns = $this->offerCampaigns($offers);
-            list($assortment, $placement, $endpoints) = $this->compile($offerMappings, $skuMap, $offerCampaigns);
+            $conflictCategoryProducts = $this->resolveCategoryConflict($offers, $offerMappings);
+            list($assortment, $placement, $endpoints) = $this->compile($offerMappings, $skuMap, $offerCampaigns, $conflictCategoryProducts);
 
             $this->writeAssortment($assortment);
             $this->writePlacement($placement);
@@ -76,7 +79,39 @@ class PublishedReloader
                 '=CATALOG_ID' => $this->processor->getSetup()->getId(),
                 '=SKU' => $skus,
             ],
-            'select' => [ 'SKU', 'ELEMENT_ID', 'STATUS' ],
+            'select' => [
+                'SKU',
+                'CATALOG_ID',
+                'ELEMENT_ID',
+                'STATUS',
+                'IBLOCK_NAME' => 'IBLOCK.NAME',
+                'IBLOCK_TYPE' => 'IBLOCK.IBLOCK_TYPE_ID',
+                'XML_ID' => 'PRODUCT.XML_ID',
+                'IBLOCK_ID' => 'PRODUCT.IBLOCK_ID',
+                'ASSORTMENT_CATEGORY_ID' => 'ASSORTMENT.CATEGORY_ID'
+            ],
+            'runtime' => [
+                new \Bitrix\Main\Entity\ReferenceField(
+                    'PRODUCT',
+                    '\Bitrix\Iblock\ElementTable',
+                    [
+                        "=this.ELEMENT_ID" => "ref.ID",
+                    ],
+                    [
+                        "join_type" => "inner"
+                    ]
+                ),
+                new \Bitrix\Main\Entity\ReferenceField(
+                    'IBLOCK',
+                    '\Bitrix\Iblock\IblockTable',
+                    [
+                        "=this.IBLOCK_ID" => "ref.ID",
+                    ],
+                    [
+                        "join_type" => "inner"
+                    ]
+                ),
+            ]
         ]);
 
         while ($row = $query->fetch())
@@ -120,7 +155,7 @@ class PublishedReloader
         return $result;
     }
 
-    private function compile(OfferMappings\OfferMappingCollection $offerMappings, array $skuMap, array $offerCampaigns)
+    private function compile(OfferMappings\OfferMappingCollection $offerMappings, array $skuMap, array $offerCampaigns, array $conflictCategoryProducts)
     {
         $assortment = [];
         $placement = [];
@@ -176,6 +211,10 @@ class PublishedReloader
                 ];
             }
 
+            if (isset($conflictCategoryProducts[$catalogId][$sku])) {
+                continue;
+            }
+
             $assortment[] = [
                 'CATALOG_ID' => $catalogId,
                 'SKU' => $sku,
@@ -210,7 +249,6 @@ class PublishedReloader
     private function writeAssortment(array $assortment)
     {
         if (empty($assortment)) { return; }
-
         Storage\AssortmentTable::addBatch($assortment, [
             'CATEGORY_ID',
             'STATUS',
@@ -225,11 +263,63 @@ class PublishedReloader
         Storage\PlacementTable::addBatch($placement, true);
     }
 
+    protected static function includeMessages()
+    {
+        Main\Localization\Loc::loadMessages(__FILE__);
+    }
+
+
     private function writeEndpoints(array $endpoints)
     {
         if (empty($endpoints)) { return; }
 
         Storage\QueueTable::addBatch($endpoints, true);
+    }
+
+    private function resolveCategoryConflict(array $offers, OfferMappings\OfferMappingCollection $offerMappings): array
+    {
+        $result = [];
+        if (!empty($offers)) {
+            $business = $this->processor->getSetup()->getBusiness();
+            foreach ($offers as $skuId => $skuInfo) {
+                $offerMapping = $offerMappings->getItemByOfferId($skuId);
+                $marketCategoryId = $offerMapping->getMapping()->getMarketCategoryId();
+                if ($skuInfo['ASSORTMENT_CATEGORY_ID'] != $marketCategoryId) {
+                    $categoryConflict[$skuInfo['IBLOCK_ID']][] = $skuInfo;
+                    $result[$skuInfo['CATALOG_ID']][$skuId] = $skuInfo;
+                }
+            }
+            if (!empty($categoryConflict)) {
+                foreach ($categoryConflict as $iblockId => $skuInfo) {
+                    $uri = new Main\Web\Uri('/bitrix/admin/iblock_element_admin.php');
+                    $uri->addParams([
+                        'IBLOCK_ID' => $iblockId,
+                        'type' => end($skuInfo)['IBLOCK_TYPE'],
+                        'apply_filter' => 'Y',
+                        'EXTERNAL_ID' => array_column($skuInfo, 'XML_ID')
+
+                    ]);
+                    \CAdminNotify::Add(
+                        [
+                            'MESSAGE' => static::getLang(
+                                'RUN_STEPS_DOWNLOADER_TEXT_NOTIFY_TEXT',
+                                [
+                                    '#BUSSINES_NAME#' => $business->getName(),
+                                    '#BUSSINES_ID#' => $business->getId(),
+                                    '#COUNT#' => count($categoryConflict),
+                                    '#LINK#' => $uri->getUri()
+                                ]
+                            ),
+                            'TAG' => \Yandex\Market\Config::getModuleName() . '_product_category_conflict_iblock_' . $iblockId,
+                            'MODULE_ID' => \Yandex\Market\Config::getModuleName(),
+                            'ENABLE_CLOSE' => 'Y',
+                        ]
+                    );
+                }
+            }
+        }
+
+        return $result;
     }
 }
 

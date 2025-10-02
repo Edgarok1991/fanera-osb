@@ -14,6 +14,8 @@ $MESS["LANDING_TPL_LABEL_NEW"] = "nouveau";
 $MESS["LANDING_TPL_LABEL_SUBSCRIPTION"] = "Payé";
 $MESS["LANDING_TPL_LIMIT_REACHED_TITLE"] = "Limite dépassée";
 $MESS["LANDING_TPL_LOAD_APP_TEMPLATE_2"] = "<span>Télécharger</span> le modèle depuis Bitrix24.Market";
+$MESS["LANDING_TPL_LOAD_APP_TEMPLATE_2_MSGVER_1"] = "<span>Télécharger</span> le modèle à partir du Market";
+$MESS["LANDING_TPL_MARKET_DISABLE_MSGVER_1"] = "Les modèles sont temporairement indisponibles.";
 $MESS["LANDING_TPL_NOT_FOUND_BUTTON"] = "Envoyer un message";
 $MESS["LANDING_TPL_NOT_FOUND_TITLE"] = "Vous ne trouvez pas le modèle qu'il vous faut ?";
 $MESS["LANDING_TPL_PAGE_LIMIT_REACHED_TEXT"] = "<p>Votre offre actuelle limite le nombre de pages que vous pouvez créer. Vous devez changer d'offre pour créer plus de pages.</p><p>Avec les <a href=\"/settings/license_all.php\" target=\"_blank\">offres commerciales sélectionnées</a>, vous pouvez créer autant de pages que vous voulez.</p>";

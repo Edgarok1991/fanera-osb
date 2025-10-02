@@ -1,6 +1,6 @@
 <?php
 $MESS["MAIN_AUTH_CHD_FIELD_CAPTCHA"] = "Escriba los caracteres que ve en la imagen";
-$MESS["MAIN_AUTH_CHD_FIELD_CHECKWORD"] = "Palabra de verificación";
+$MESS["MAIN_AUTH_CHD_FIELD_CHECKWORD"] = "Palabra clave";
 $MESS["MAIN_AUTH_CHD_FIELD_LOGIN"] = "Iniciar sesión";
 $MESS["MAIN_AUTH_CHD_FIELD_PASS"] = "Contraseña";
 $MESS["MAIN_AUTH_CHD_FIELD_PASS2"] = "Confirmar contraseña";

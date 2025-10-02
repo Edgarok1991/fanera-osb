@@ -4,6 +4,7 @@ namespace Yandex\Market\Ui\UserField;
 
 use Yandex\Market;
 use Bitrix\Main;
+use \Bitrix\Main\Text\HtmlFilter;
 
 class StringType
 {
@@ -81,7 +82,9 @@ class StringType
 	{
 		$value = (string)Helper\Value::asSingle($userField, $htmlControl);
 
-		return $value !== '' ? $value : '&nbsp;';
+        return $value !== ''
+            ? HtmlFilter::encode($value) // <--- экранирование
+            : '&nbsp;';
 	}
 
 	protected static function sanitizeMultipleValues(array $values)

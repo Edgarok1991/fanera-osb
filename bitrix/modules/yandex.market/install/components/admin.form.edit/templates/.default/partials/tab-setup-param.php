@@ -61,7 +61,7 @@ foreach ($productFields as $iblockId => $productIblock)
 	<tr class="heading">
 		<td colspan="2">
 			<?= Loc::getMessage('YANDEX_MARKET_T_ADMIN_INTERFACE_FORM_IBLOCK_SECTION', [
-				'#IBLOCK_NAME#' => !empty($iblockValue['CONTEXT']['IBLOCK_NAME']) ? '&laquo;' . $iblockValue['CONTEXT']['IBLOCK_NAME'] . '&raquo;' : '#' . $iblockValue['IBLOCK_ID']
+				'#IBLOCK_NAME#' => !empty($iblockValue['CONTEXT']['IBLOCK_NAME']) ? '&laquo;' . $iblockValue['CONTEXT']['IBLOCK_NAME'] . '&raquo;' : '#' . htmlspecialcharsbx($iblockValue['IBLOCK_ID'])
 			]) ?>
 		</td>
 	</tr>

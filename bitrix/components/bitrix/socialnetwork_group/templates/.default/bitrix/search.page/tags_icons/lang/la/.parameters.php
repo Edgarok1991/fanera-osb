@@ -1,3 +1,2 @@
-<?
-$MESS["TP_BSP_STRUCTURE_FILTER"] = "Nombre de la página del filtro de la estructura de la compañía";
-?>
+<?php
+$MESS["TP_BSP_STRUCTURE_FILTER"] = "Nombre del filtro de la Página de estructura de la empresa";

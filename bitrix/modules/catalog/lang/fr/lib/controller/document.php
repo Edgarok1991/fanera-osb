@@ -10,4 +10,5 @@ $MESS["DOCUMENT_CONTROLLER_DELETE_ERROR"] = "Erreur lors de la suppression de l'
 $MESS["DOCUMENT_CONTROLLER_MANAGEMENT_NOT_ENABLED"] = "Vous devez activer la gestion des stocks pour pouvoir traiter l'objet d'inventaire";
 $MESS["DOCUMENT_CONTROLLER_NO_INVENTORY_MANAGEMENT_ENABLED_ERROR"] = "La gestion des stocks n'est pas disponible avec votre abonnement.";
 $MESS["DOCUMENT_CONTROLLER_NO_RIGHTS_ERROR"] = "Droits insuffisants pour enregistrer l'objet d'inventaire";
+$MESS["DOCUMENT_CONTROLLER_NO_RIGHTS_TO_DELETE_ERROR"] = "Droits insuffisants pour supprimer l'objet d'inventaire \"#DOC_TITLE#\".";
 $MESS["DOCUMENT_CONTROLLER_NO_STORE_RIGHTS_ERROR"] = "Impossible de terminer l'action, car vous n'avez pas les droits suffisants pour afficher et sélectionner les entrepôts.";

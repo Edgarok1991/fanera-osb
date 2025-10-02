@@ -1,4 +1,7 @@
 <?php
+$MESS["IM_CONTENT_COPILOT_PROMO_HINT_ACTION"] = "Converse com o CoPilot";
+$MESS["IM_CONTENT_COPILOT_PROMO_HINT_DESCRIPTION"] = "Acessá-lo agora está ainda mais conveniente.";
+$MESS["IM_CONTENT_COPILOT_PROMO_HINT_TITLE"] = "CoPilot agora está aqui, nos bate-papos";
 $MESS["IM_NAVIGATION_ACTIVE_CALL_CONFIRM"] = "Você tem certeza que deseja fechar a página? Sua chamada será desconectada se você fechar a página.";
 $MESS["IM_NAVIGATION_CALLS"] = "Chamadas";
 $MESS["IM_NAVIGATION_CALLS_V2"] = "Telefonia";

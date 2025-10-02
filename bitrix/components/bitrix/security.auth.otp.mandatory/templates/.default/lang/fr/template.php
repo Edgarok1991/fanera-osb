@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["SECURITY_OTP_MANDATORY_AUTH_APP_EXECUTE"] = "Exécuter l'application";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_APP_EXECUTE2"] = "et cliquez sur <strong>Configurer</strong>";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_APP_EXECUTE_TMP"] = "et cliquez sur le nouveau bouton de compte";
@@ -27,9 +27,9 @@ $MESS["SECURITY_OTP_MANDATORY_AUTH_INPUT_METHODS_SEPARATOR"] = "ou";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE"] = "Télécharger l'application Bitrix24 OTP";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE2"] = "pour votre téléphone sur l'AppStore ou GooglePlay";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE2_TMP"] = "pour votre téléphone sur l'AppStore, GooglePlay";
+$MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE_MSGVER_1"] = "Téléchargez l'application mobile Bitrix OTP";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE_TMP"] = "Télécharger FreeOTP ou Google Authenticator";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_SCAN_CODE"] = "Scannez le code QR";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_SCAN_DESCR"] = "Pour numériser le code, mettre la caméra de votre téléphone mobile à l'écran et d'attendre jusqu'à ce que la demande a scanné le code.";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_UNKNOWN_ERROR"] = "Erreur inattendue. Veuillez réessayer plus tard.";
 $MESS["SECURITY_OTP_MANDATORY_REQUIRED"] = "Vous ne pouvez pas vous connecter sans un mot de passe-temps.";
-?>

@@ -32,5 +32,6 @@ $MESS["CATALOG_INVENTORY_MANAGEMENT_POPUP_BUTTON_TURN_OFF"] = "Désactiver";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_POPUP_BUTTON_TURN_OFF_ANYWAY"] = "Désactiver quand même";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_SELECT_TEXT_B24_SOLO"] = "Vous n'avez rien à configurer. Sélectionnez simplement la méthode d'établissement des coûts et commencez à utiliser la gestion des stocks.";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_SLIDER_SUBTITLE_ENABLE_B24"] = "Activez et commencez à utiliser la gestion des stocks";
+$MESS["CATALOG_INVENTORY_MANAGEMENT_SLIDER_TITLE"] = "Gestion des stocks";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_SLIDER_TITLE_ENABLE_B24"] = "Gestion des stocks Bitrix24";
 $MESS["CATALOG_INVENTORY_MANAGEMENT_TITLE_B24_SOLO"] = "Gestion des stocks";

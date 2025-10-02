@@ -101,3 +101,4 @@ Disallow: /fanera/trudnogoryuchaya-fsf-tv/20mm-1525x1525mm-tr/
 Disallow: /info/faq/
 Disallow: /help/delivery/
 Disallow: /dsp-vlagostoykaya-quick-deck/f/tolshchina_plity_22_mm/
+Disallow: /upload/iblock/*

@@ -1,5 +1,5 @@
-<?define("BX_CRONTAB_SUPPORT", true);?><?define("BX_CRONTAB_SUPPORT", true);?><?php
-define("BX_USE_MYSQLI", true);
+<?define("BX_CRONTAB_SUPPORT", true);?><? define("BX_CRONTAB_SUPPORT", true);?>
+<?php define("BX_USE_MYSQLI", true);
 $DBDebug = false;
 $DBDebugToFile = false;
 $DBType = "mysql";

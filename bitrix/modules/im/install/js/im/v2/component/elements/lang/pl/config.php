@@ -2,6 +2,8 @@
 $MESS["IM_ELEMENTS_ATTACH_RICH_FILE_NO_NAME"] = "Bez tytułu";
 $MESS["IM_ELEMENTS_ATTACH_RICH_LINK_DELETE"] = "Wyłącz rozszerzony podgląd linku";
 $MESS["IM_ELEMENTS_AUTO_DELETE_NO_PERMISSION"] = "Niewystarczające uprawnienia do zmiany preferencji automatycznego usuwania. [helpdesklink]Dowiedz się więcej[/helpdesklink]";
+$MESS["IM_ELEMENTS_AUTO_DELETE_POPUP_INFO"] = "Wybierz, kiedy wiadomości na tym czacie mają zostać usunięte. Jeśli wyłączysz funkcję automatycznego usuwania, istniejące wiadomości oznaczone do usunięcia i tak zostaną automatycznie usunięte.";
+$MESS["IM_ELEMENTS_AUTO_DELETE_POPUP_TITLE"] = "Automatyczne usuwanie wiadomości";
 $MESS["IM_ELEMENTS_CHAT_INFO_POPUP_GROUP_CHAT"] = "Czat prywatny";
 $MESS["IM_ELEMENTS_CHAT_INFO_POPUP_HISTORY"] = "Historia";
 $MESS["IM_ELEMENTS_CHAT_INFO_POPUP_NO_ACCESS"] = "Niedozwolone.";

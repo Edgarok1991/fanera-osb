@@ -1,5 +1,4 @@
 <?
-$MESS["SC_ADD_ERROR"] = "Su cuenta ya está vinculada a la cuenta de red social especificada.";
 $MESS["SC_MESSAGE_FROM_TWITTER"] = "Mensaje de Twitter";
 $MESS["SC_USER_WROTE_YOU"] = "Le han enviado un mensaje";
 $MESS["socserv_controller_error"] = "Se ha producido un error de autorización #SERVICE_NAME#.";

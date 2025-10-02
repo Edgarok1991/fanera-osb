@@ -1,9 +1,13 @@
 <?php
 $MESS["BP_SERVICE_USER_ACTIVE"] = "Activité";
 $MESS["BP_SERVICE_USER_DEPARTMENT"] = "Service (liste d'ID)";
+$MESS["BP_SERVICE_USER_DEPARTMENT_1"] = "ID des départements de l'utilisateur (hérités)";
 $MESS["BP_SERVICE_USER_DEPARTMENT_PRINTABLE"] = "Service (noms)";
+$MESS["BP_SERVICE_USER_DEPARTMENT_PRINTABLE_1"] = "Noms des départements de l'utilisateur (hérités)";
 $MESS["BP_SERVICE_USER_EMAIL"] = "E-mail";
 $MESS["BP_SERVICE_USER_HEAD"] = "Superviseur";
+$MESS["BP_SERVICE_USER_HR_NODE"] = "Départements de l'utilisateur";
+$MESS["BP_SERVICE_USER_HR_NODE_IDS"] = "ID des départements de l'utilisateur";
 $MESS["BP_SERVICE_USER_IS_ABSENT"] = "Absent (prévu sur le calendrier des absences)";
 $MESS["BP_SERVICE_USER_LAST_NAME"] = "Nom de famille";
 $MESS["BP_SERVICE_USER_LOGIN"] = "Identifiant";
@@ -20,7 +24,7 @@ $MESS["BP_SERVICE_USER_TIMEMAN_STATUS_OPENED"] = "Travail";
 $MESS["BP_SERVICE_USER_TIMEMAN_STATUS_PAUSED"] = "Pause";
 $MESS["BP_SERVICE_USER_UF_FACEBOOK"] = "Facebook";
 $MESS["BP_SERVICE_USER_UF_LINKEDIN"] = "LinkedIn";
-$MESS["BP_SERVICE_USER_UF_PHONE_INNER"] = "Extension téléphonique";
+$MESS["BP_SERVICE_USER_UF_PHONE_INNER"] = "Poste téléphonique";
 $MESS["BP_SERVICE_USER_UF_SKYPE"] = "Skype";
 $MESS["BP_SERVICE_USER_UF_TWITTER"] = "Twitter";
 $MESS["BP_SERVICE_USER_UF_WEB_SITES"] = "Autres sites web";

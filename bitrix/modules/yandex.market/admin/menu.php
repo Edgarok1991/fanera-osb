@@ -11,7 +11,7 @@ if ($accessLevel <= 'D') { return false; }
 
 Loc::loadMessages(__FILE__);
 
-$businessesSerialized = CUserOptions::GetOption('yandex.market', 'menu_business', 'unknown');
+$businessesSerialized = CUserOptions::GetOption('yandex.market', 'menu_business', 'unknown', 0);
 $businesses = null;
 
 if ($businessesSerialized !== 'unknown')
@@ -19,7 +19,7 @@ if ($businessesSerialized !== 'unknown')
 	/** @noinspection PhpMethodParametersCountMismatchInspection */
 	$businesses = (int)PHP_VERSION >= 7
 		? unserialize($businessesSerialized, [ 'allowed_classes' => false ])
-		: unserialize($businessesSerialized, ['allowed_classes' => false]);
+		: unserialize($businessesSerialized);
 }
 else if (Loader::includeModule('yandex.market'))
 {

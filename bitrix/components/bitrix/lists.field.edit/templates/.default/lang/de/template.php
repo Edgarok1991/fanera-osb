@@ -51,4 +51,4 @@ $MESS["CT_BLFE_TOOLBAR_DELETE_TITLE"] = "Feld lösche und Felderformular öffnen
 $MESS["CT_BLFE_TOOLBAR_DELETE_WARNING"] = "Wollen Sie dieses Feld wirklich löschen?";
 $MESS["CT_BLFE_TOOLBAR_FIELDS"] = "Listenfelder";
 $MESS["CT_BLFE_TOOLBAR_FIELDS_TITLE"] = "Listenfelder konfigurieren";
-$MESS["CT_BLFE_TOOLBAR_RETURN_LIST_ELEMENT"] = "ZURÜCK ZUR LISTE DER FELDER";
+$MESS["CT_BLFE_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Zurück zur Liste der Felder";

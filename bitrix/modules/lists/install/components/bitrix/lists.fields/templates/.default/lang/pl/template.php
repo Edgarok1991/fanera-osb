@@ -18,3 +18,4 @@ $MESS["CT_BLF_TOOLBAR_LIST_EDIT_PROCESS"] = "Konfiguruj workflow";
 $MESS["CT_BLF_TOOLBAR_LIST_TITLE"] = "Powrót do ustawień listy";
 $MESS["CT_BLF_TOOLBAR_LIST_TITLE_PROCESS"] = "Powrót do konfiguracji workflow";
 $MESS["CT_BLF_TOOLBAR_RETURN_LIST_ELEMENT"] = "Powrót do listy";
+$MESS["CT_BLF_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Powrót do listy";

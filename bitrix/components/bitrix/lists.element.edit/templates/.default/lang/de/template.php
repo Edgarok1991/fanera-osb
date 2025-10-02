@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["CT_BLEE_ACCESS_RIGHTS"] = "Nutzergruppen mit Zugriffsberechtigungen für die Listen";
 $MESS["CT_BLEE_ADD_BUTTON"] = "Neu";
 $MESS["CT_BLEE_BIZPROC_CANCEL_BUTTON"] = "Abbrechen";
@@ -49,6 +49,5 @@ $MESS["CT_BLEE_TOOLBAR_COPY_ELEMENT_TITLE"] = "Element kopieren";
 $MESS["CT_BLEE_TOOLBAR_DELETE_TITLE"] = "Element löschen und zur Liste zurückkehren";
 $MESS["CT_BLEE_TOOLBAR_DELETE_WARNING"] = "Wollen Sie dieses Element wirklich löschen?";
 $MESS["CT_BLEE_TOOLBAR_LIST_TITLE"] = "Alle Elemente anzeigen";
-$MESS["CT_BLEE_TOOLBAR_RETURN_LIST_ELEMENT"] = "Zurück zur Liste";
+$MESS["CT_BLEE_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Zurück zur Liste";
 $MESS["CT_BLEE_UN_LOCK_ELEMENT"] = "Entsperren";
-?>

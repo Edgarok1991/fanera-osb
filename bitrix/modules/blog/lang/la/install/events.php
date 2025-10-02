@@ -1,6 +1,6 @@
 <?php
 $MESS["BLOG_BLOG_TO_YOU_DESC"] = "#BLOG_ID# - ID del Blog \\r\\n#BLOG_NAME# - nombre del Blog\\r\\n#BLOG_URL# - nombre del Blog, sólo letras latinas\\r\\n#BLOG_ADR# - dirección del Blog\\r\\n#USER_ID# -  ID del usuario\\r\\n#USER# - Usuario\\r\\n#USER_URL# - URL del Usuario \\r\\n#EMAIL_FROM# - E-mail del remitente\\r\\n#EMAIL_TO# - E-mail del destinatario";
-$MESS["BLOG_BLOG_TO_YOU_MESSAGE"] = "Mensaje de #SITE_NAME#\\r\\n------------------------------------------\\r\\n\\r\\nYour blog \"#BLOG_NAME#\" ha sido agregado como un amigo del #USUARIO#.\\r\\n\\r\\n Perfil del Usuario: #USUARIO_URL#\\r\\n\\r\\nSu blog URL: #BLOG_ADR#\\r\\n\\r\\nEste mensaje ha sido generado automáticamente.\\r\\n";
+$MESS["BLOG_BLOG_TO_YOU_MESSAGE"] = "Mensaje de #SITE_NAME#\\r\\n------------------------------------------\\r\\n\\r\\nYour blog \"#BLOG_NAME#\" ha sido agregado como un amigo del #USUARIO#.\\r\\n\\r\\n Perfil del Usuario: #USER_URL#\\r\\n\\r\\nSu blog URL: #BLOG_ADR#\\r\\n\\r\\nEste mensaje ha sido generado automáticamente.\\r\\n";
 $MESS["BLOG_BLOG_TO_YOU_NAME"] = "Un blog ha sido agregado para sus amigos";
 $MESS["BLOG_BLOG_TO_YOU_SUBJECT"] = "#SITE_NAME#: [B] El blog \"#BLOG_NAME#\" ha sido agregado para sus amigos.";
 $MESS["BLOG_POST_BROADCAST_DESC"] = "#MESSAGE_TITLE# - Título del mensaje
@@ -41,15 +41,15 @@ $MESS["BLOG_SONET_POST_SHARE_DESC"] = "#EMAIL_TO# - E-mail del destinatario
 #URL_ID# - URL del mensaje";
 $MESS["BLOG_SONET_POST_SHARE_NAME"] = "Agregar nuevo destinatario";
 $MESS["BLOG_USER_TO_YOUR_BLOG_DESC"] = "#BLOG_ID# - ID del Blog \\r\\n#BLOG_NAME# - nombre del Blog\\r\\n#BLOG_URL# - nombre del Blog, sólo letras latinas\\r\\n#BLOG_ADR# - dirección del Blog\\r\\n#USER_ID# -  ID del usuario\\r\\n#USER# - Usuario\\r\\n#USER_URL# - URL del Usuario \\r\\n#EMAIL_FROM# - E-mail del remitente\\r\\n#EMAIL_TO# - E-mail del destinatario";
-$MESS["BLOG_USER_TO_YOUR_BLOG_MESSAGE"] = "Mensaje de #SITE_NAME#\\r\\n------------------------------------------\\r\\n\\r\\nYour blog \"#BLOG_NAME#\" ha sido agregado como un amigo del #USUARIO#.\\r\\n\\r\\n Perfil del Usuario: #USUARIO_URL#\\r\\n\\r\\nSu blog URL: #BLOG_ADR#\\r\\n\\r\\nEste mensaje ha sido generado automáticamente.\\r\\n";
+$MESS["BLOG_USER_TO_YOUR_BLOG_MESSAGE"] = "Mensaje de #SITE_NAME#\\r\\n------------------------------------------\\r\\n\\r\\nYour blog \"#BLOG_NAME#\" ha sido agregado como un amigo del #USUARIO#.\\r\\n\\r\\n Perfil del Usuario: #USER_URL#\\r\\n\\r\\nSu blog URL: #BLOG_ADR#\\r\\n\\r\\nEste mensaje ha sido generado automáticamente.\\r\\n";
 $MESS["BLOG_USER_TO_YOUR_BLOG_NAME"] = "Un amigo ha sido agregado a su blog";
 $MESS["BLOG_USER_TO_YOUR_BLOG_SUBJECT"] = "#SITE_NAME#: [B] Un amigo #USER# ha sido agregado a su blog \"#BLOG_NAME#\".";
 $MESS["BLOG_YOUR_BLOG_TO_USER_DESC"] = "#BLOG_ID# - ID del Blog \\r\\n#BLOG_NAME# - nombre del Blog\\r\\n#BLOG_URL# - nombre del Blog, sólo letras latinas\\r\\n#BLOG_ADR# - dirección del Blog\\r\\n#USER_ID# -  ID del usuario\\r\\n#USER# - Usuario\\r\\n#USER_URL# - URL del Usuario \\r\\n#EMAIL_FROM# - E-mail del remitente\\r\\n#EMAIL_TO# - E-mail del destinatario";
-$MESS["BLOG_YOUR_BLOG_TO_USER_MESSAGE"] = "Mensaje de #SITE_NAME#\\r\\n------------------------------------------\\r\\n\\r\\nYour blog \"#BLOG_NAME#\" ha sido agregado como un amigo del #USUARIO#.\\r\\n\\r\\n Perfil del Usuario: #USUARIO_URL#\\r\\n\\r\\nSu blog URL: #BLOG_ADR#\\r\\n\\r\\nEste mensaje ha sido generado automáticamente.\\r\\n";
+$MESS["BLOG_YOUR_BLOG_TO_USER_MESSAGE"] = "Mensaje de #SITE_NAME#\\r\\n------------------------------------------\\r\\n\\r\\nYour blog \"#BLOG_NAME#\" ha sido agregado como un amigo del #USUARIO#.\\r\\n\\r\\n Perfil del Usuario: #USER_URL#\\r\\n\\r\\nSu blog URL: #BLOG_ADR#\\r\\n\\r\\nEste mensaje ha sido generado automáticamente.\\r\\n";
 $MESS["BLOG_YOUR_BLOG_TO_USER_NAME"] = "Su blog ha sido agregado a amigos";
 $MESS["BLOG_YOUR_BLOG_TO_USER_SUBJECT"] = "#SITE_NAME#: [B] Your blog \"#BLOG_NAME#\" se ha agregado como una amistad del #USUARIOR#'";
 $MESS["BLOG_YOU_TO_BLOG_DESC"] = "#BLOG_ID# - ID del Blog \\r\\n#BLOG_NAME# - nombre del Blog\\r\\n#BLOG_URL# - nombre del Blog, sólo letras latinas\\r\\n#BLOG_ADR# - dirección del Blog\\r\\n#USER_ID# -  ID del usuario\\r\\n#USER# - Usuario\\r\\n#USER_URL# - URL del Usuario \\r\\n#EMAIL_FROM# - E-mail del remitente\\r\\n#EMAIL_TO# - E-mail del destinatario";
-$MESS["BLOG_YOU_TO_BLOG_MESSAGE"] = "Mensaje de #SITE_NAME#\\r\\n------------------------------------------\\r\\n\\r\\nYour blog \"#BLOG_NAME#\" ha sido agregado como un amigo del #USUARIO#.\\r\\n\\r\\n Perfil del Usuario: #USUARIO_URL#\\r\\n\\r\\nSu blog URL: #BLOG_ADR#\\r\\n\\r\\nEste mensaje ha sido generado automáticamente.\\r\\n";
+$MESS["BLOG_YOU_TO_BLOG_MESSAGE"] = "Mensaje de #SITE_NAME#\\r\\n------------------------------------------\\r\\n\\r\\nYour blog \"#BLOG_NAME#\" ha sido agregado como un amigo del #USUARIO#.\\r\\n\\r\\n Perfil del Usuario: #USER_URL#\\r\\n\\r\\nSu blog URL: #BLOG_ADR#\\r\\n\\r\\nEste mensaje ha sido generado automáticamente.\\r\\n";
 $MESS["BLOG_YOU_TO_BLOG_NAME"] = "Usted ha sido agregado al blog de amigos";
 $MESS["BLOG_YOU_TO_BLOG_SUBJECT"] = "#SITE_NAME#: [B] Usted ha sido añadido a \"#BLOG_NAME#\" como un amigo.";
 $MESS["NEW_BLOG_COMMENT2COMMENT_DESC"] = "#BLOG_ID# - ID del Blog

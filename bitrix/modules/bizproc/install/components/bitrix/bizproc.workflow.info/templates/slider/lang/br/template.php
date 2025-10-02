@@ -1,4 +1,5 @@
 <?php
+$MESS["BPWFI_SLIDER_ARGUMENT_NULL"] = "O campo '#PARAM#' é obrigatório.";
 $MESS["BPWFI_SLIDER_BANNER_BODY"] = "Deixe seus comentários e discuta o fluxo de trabalho com os participantes.";
 $MESS["BPWFI_SLIDER_BANNER_TITLE"] = "Não há comentários para este fluxo de trabalho";
 $MESS["BPWFI_SLIDER_BUTTON_DELEGATE"] = "Delegar";
@@ -12,8 +13,12 @@ $MESS["BPWFI_SLIDER_DISCUSSION_TITLE"] = "Discussão do fluxo de trabalho";
 $MESS["BPWFI_SLIDER_DISCUSSION_ZERO_COMMENTS_COUNT"] = "Não há comentários para este fluxo de trabalho.";
 $MESS["BPWFI_SLIDER_DOCUMENT"] = "Elemento do fluxo de trabalho";
 $MESS["BPWFI_SLIDER_FIELDS_TITLE"] = "Parâmetros da atribuição (obrigatório)";
+$MESS["BPWFI_SLIDER_MODIFIED"] = "Última atualização";
 $MESS["BPWFI_SLIDER_NAME"] = "Nome";
+$MESS["BPWFI_SLIDER_NOT_MY_PROCESS"] = "Você está visualizando o fluxo de trabalho de #USER#.";
 $MESS["BPWFI_SLIDER_NOT_MY_TASK"] = "Você está visualizando a atribuição de #USER#";
+$MESS["BPWFI_SLIDER_PROCESS"] = "Fluxo de trabalho";
+$MESS["BPWFI_SLIDER_STATUS"] = "Status";
 $MESS["BPWFI_SLIDER_TASK"] = "Atribuição";
 $MESS["BPWFI_SLIDER_TIMELINE_MSGVER_1"] = "Ata";
 $MESS["BPWFI_SLIDER_TYPE"] = "Tipo de fluxo de trabalho";

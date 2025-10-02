@@ -48,6 +48,7 @@ $MESS["LANDING_BLOCK_STYLE_BORDER_SIDES_COLOR"] = "Kolor obramowania lewego i pr
 $MESS["LANDING_BLOCK_STYLE_BORDER_TOP_COLOR"] = "Kolor ramki górnej";
 $MESS["LANDING_BLOCK_STYLE_BORDER_WIDTH"] = "Szerokość ramki";
 $MESS["LANDING_BLOCK_STYLE_BUTTON_COLOR"] = "Kolor przycisku";
+$MESS["LANDING_BLOCK_STYLE_BUTTON_COLOR_HOVER"] = "Kolor po najechaniu na przycisk";
 $MESS["LANDING_BLOCK_STYLE_COLOR_HOVER"] = "Kolor po najechaniu myszą";
 $MESS["LANDING_BLOCK_STYLE_COLUMNS_ON_ROW"] = "Kolumn w rzędzie";
 $MESS["LANDING_BLOCK_STYLE_DEVICE_DISPLAY"] = "Widok urządzenia";

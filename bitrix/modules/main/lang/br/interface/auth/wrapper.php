@@ -1,14 +1,14 @@
-<?
+<?php
 $MESS["AUTH_CAPTCHA_PROMT"] = "Digite as letras que você vê na imagem";
 $MESS["AUTH_CHANGE"] = "Alterar senha";
 $MESS["AUTH_CHANGE_PASSWORD"] = "Alterar senha";
-$MESS["AUTH_CHANGE_PASSWORD_1"] = "Por favor insira a palavra-chave e sua nova senha";
+$MESS["AUTH_CHANGE_PASSWORD_1"] = "Digite a palavra de verificação e sua nova senha";
 $MESS["AUTH_CHANGE_PASSWORD_2"] = "Senha alterada com sucesso.";
-$MESS["AUTH_CHECKWORD"] = "Palavra de verificação.";
+$MESS["AUTH_CHECKWORD"] = "Palavra de verificação";
 $MESS["AUTH_FORGOT_PASSWORD"] = "Solicitação de senha";
 $MESS["AUTH_FORGOT_PASSWORD_1"] = "Se você não lembra da sua senha, digite o seu login ou e-mail que você usou em seu registro. Uma mensagem contendo a palavra de verificação que você pode usar para alterar a senha será enviada para o seu e-mail.";
 $MESS["AUTH_FORGOT_PASSWORD_2"] = "Esqueceu a senha?";
-$MESS["AUTH_GET_CHECK_STRING"] = "Enviar-me a palavra-chave";
+$MESS["AUTH_GET_CHECK_STRING"] = "Enviar-me a palavra de verificação";
 $MESS["AUTH_GET_CHECK_STRING_SENT"] = "A palavra de verificação foi enviada.";
 $MESS["AUTH_GOTO_AUTH_FORM"] = "Log in";
 $MESS["AUTH_GOTO_AUTH_FORM_1"] = "Login";
@@ -30,4 +30,3 @@ $MESS["admin_authorize_error"] = "Falha de autenticação";
 $MESS["admin_authorize_info"] = "Informação";
 $MESS["admin_change_password_error"] = "Erro ao alterar a senha!";
 $MESS["admin_forgot_password_error"] = "Erro ao recuperar senha!";
-?>

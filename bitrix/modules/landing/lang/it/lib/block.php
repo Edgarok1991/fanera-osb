@@ -12,6 +12,7 @@ $MESS["LANDING_BLOCK_MESSAGE_ERROR_EVAL"] = "Errore durante l'esecuzione del blo
 $MESS["LANDING_BLOCK_MESSAGE_ERROR_LIMIT_BUTTON"] = "Aggiorna ora";
 $MESS["LANDING_BLOCK_NOT_FOUND"] = "Blocco o contenuto del blocco non trovato";
 $MESS["LANDING_BLOCK_SEPARATOR_PARTNER_2"] = "Bitrix24 Market";
+$MESS["LANDING_BLOCK_SEPARATOR_PARTNER_2_MSGVER_1"] = "Market";
 $MESS["LANDING_BLOCK_TEXT_FULL"] = "Le dimensioni del blocco superano i limiti";
 $MESS["LANDING_BLOCK_TITLE"] = "Titolo pagina";
 $MESS["LANDING_BLOCK_WRONG_VERSION"] = "La versione del blocco non corrisponde alla versione del modulo";

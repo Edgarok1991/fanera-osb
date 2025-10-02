@@ -27,6 +27,7 @@ $MESS["BPWI_OWNED_UNTIL"] = "Zablokowane do";
 $MESS["BPWI_PAGE_TITLE"] = "Uruchomione Workflowy";
 $MESS["BPWI_TERMINATE_LABEL"] = "Zatrzymaj";
 $MESS["BPWI_WORKFLOW_ID_ANY"] = "(jakikolwiek)";
+$MESS["BPWI_WS_DOCUMENT_ID"] = "Element CRM";
 $MESS["BPWI_WS_MODULE_ID"] = "Moduł";
 $MESS["BPWI_WS_STARTED"] = "Rozpoczęto";
 $MESS["BPWI_WS_STARTED_BY"] = "Rozpoczęte przez";

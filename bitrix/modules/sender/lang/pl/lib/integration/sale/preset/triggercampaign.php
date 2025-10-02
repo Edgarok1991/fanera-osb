@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["PRESET_CANCELED_ORDER_DESC"] = "Te wiadomości e-mail są wysyłane do klienta, który prawie ukończył zamówienie, ale nigdy za nie nie zapłacił. W takiej sytuacji najprawdopodobniej klient był skłonny wykonać zamówienie, ale napotkał nieznaną przeszkodę. Te wysyłane automatycznie wiadomości e-mail mają na celu ujawnienie przyczyny jego decyzji i przyprowadzenie klienta z powrotem do sklepu.";
 $MESS["PRESET_CANCELED_ORDER_DESC_USER"] = "Automatycznie wywoływana wiadomość e-mail";
 $MESS["PRESET_CANCELED_ORDER_LETTER_1_MESSAGE"] = "Witaj!<br><br>Zauważyliśmy, że jedno kliknięcie dzieli Cię od dokończenia zamówienia, ale postanowiłeś odejść.
@@ -49,10 +49,14 @@ $MESS["PRESET_DONT_AUTH_LETTER_4_MESSAGE"] = "To koniec.
 <br><br>Zdesperowany Robot.";
 $MESS["PRESET_DONT_AUTH_LETTER_4_SUBJECT"] = "Coś Ty zrobił...";
 $MESS["PRESET_DONT_AUTH_NAME"] = "Żart";
+$MESS["PRESET_DONT_BUY_DESC_90"] = "Te e-maile są wysyłane po tym, jak klient był nieaktywny przez trzy miesiące, aby wyjaśnić przyczynę braku aktywności. Kupon rabatowy jest dostarczany klientowi.";
 $MESS["PRESET_DONT_BUY_DESC_180"] = "Wywoływane wiadomości wysyłane do klienta po okresie nieaktywności przez pół roku.";
 $MESS["PRESET_DONT_BUY_DESC_360"] = "Te e-maile są wysyłane po tym, jak klient był nieaktywny przez rok, aby wyjaśnić przyczynę braku aktywności. To ostatnia próba. Kupon rabatowy jest dostarczany klientowi.";
-$MESS["PRESET_DONT_BUY_DESC_90"] = "Te e-maile są wysyłane po tym, jak klient był nieaktywny przez trzy miesiące, aby wyjaśnić przyczynę braku aktywności. Kupon rabatowy jest dostarczany klientowi.";
 $MESS["PRESET_DONT_BUY_DESC_USER"] = "Automatycznie wywoływana wiadomość e-mail";
+$MESS["PRESET_DONT_BUY_LETTER_1_MESSAGE_90"] = "Witaj!<br><br>Zauważyliśmy, że minęły trzy miesiące od twojej ostatniej wizyty.
+<br>Strasznie za Tobą tęsknimy! Mamy nowe produkty, które mogą Cię zainteresować.
+<br>Odwiedź <a href=\"http://#SERVER_NAME#\">#SITE_NAME#</a> teraz!
+<br>Jeśli masz jakiekolwiek pytania, nie wahaj się z nami skontaktować.";
 $MESS["PRESET_DONT_BUY_LETTER_1_MESSAGE_180"] = "Pamiętamy i kochamy wszystkich naszych klientów. Nawet tych, którzy nie robili zakupów u nas przez pół roku. Nie tracimy nadziei, że znów Cię zobaczymy.
 <br>Wracaj do nas! Mamy teraz jeszcze więcej nowych i ekscytujących produktów! Nie wierz nam na słowo: sprawdź teraz: <a href=\"http://#SERVER_NAME#\">#SITE_NAME#</a>!
 <br>Jeśli masz jakiekolwiek pytania, nie wahaj się z nami skontaktować.";
@@ -60,13 +64,15 @@ $MESS["PRESET_DONT_BUY_LETTER_1_MESSAGE_360"] = "Na Ziemi zaczęły się i zako�
 <br>Szczerze, trochę boli, ale nadal cię kochamy.
 <br>Wciąż czekamy na Ciebie i wierzymy, że zobaczymy jeszcze raz! Wróć do nas!
 <br>Jeśli masz jakiekolwiek pytania, nie wahaj się z nami skontaktować.";
-$MESS["PRESET_DONT_BUY_LETTER_1_MESSAGE_90"] = "Witaj!<br><br>Zauważyliśmy, że minęły trzy miesiące od twojej ostatniej wizyty.
-<br>Strasznie za Tobą tęsknimy! Mamy nowe produkty, które mogą Cię zainteresować.
-<br>Odwiedź <a href=\"http://#SERVER_NAME#\">#SITE_NAME#</a> teraz!
-<br>Jeśli masz jakiekolwiek pytania, nie wahaj się z nami skontaktować.";
+$MESS["PRESET_DONT_BUY_LETTER_1_SUBJECT_90"] = "Tęsknimy za Tobą! Minęły trzy miesiące!";
 $MESS["PRESET_DONT_BUY_LETTER_1_SUBJECT_180"] = "Sześć miesięcy ciszy...";
 $MESS["PRESET_DONT_BUY_LETTER_1_SUBJECT_360"] = "Minął rok...";
-$MESS["PRESET_DONT_BUY_LETTER_1_SUBJECT_90"] = "Tęsknimy za Tobą! Minęły trzy miesiące!";
+$MESS["PRESET_DONT_BUY_LETTER_2_MESSAGE_90"] = "Witaj!<br><br>Minęło dużo czasu odkąd odwiedziłeś nasz sklep. Tęsknimy za Tobą!
+<br>Czy proces zamawiania był zbyt skomplikowany, czy może nie mogłeś znaleźć swojej ulubionej formy dostawy?
+<br>Sprawdź nas teraz!
+<br>Mieliśmy trzy miesiące na ulepszenie naszego sklepu internetowego - i zrobiliśmy to! Mamy teraz jeszcze więcej produktów i ofert.
+<br>Odwiedź <a href=\"http://#SERVER_NAME#\">#SITE_NAME#</a> teraz!
+<br><br>Aby osłodzić powrót, oto Twój osobisty kupon rabatowy: <b>%COUPON_3%</b>";
 $MESS["PRESET_DONT_BUY_LETTER_2_MESSAGE_180"] = "Minęło pół roku, w czasie którego nie słyszeliśmy wieści od Ciebie. Jesteśmy zaniepokojeni.
 <br>Daj nam znać, że wszystko w porządku! Och, przy okazji, mamy dla ciebie 7% zniżki!
 <br>Oto kupon rabatowy: <b>%COUPON_7%</b>
@@ -77,15 +83,13 @@ $MESS["PRESET_DONT_BUY_LETTER_2_MESSAGE_360"] = "Minęło tak dużo czasu, odką
 <br>Proszę, wróć! Oto mały dowód na naszą miłość: 15% zniżki.
 <br><br>Twój osobisty kupon rabatowy: <b>%COUPON_15%</b>
 <br><br>Jeśli masz jakiekolwiek pytania, nie wahaj się z nami skontaktować.";
-$MESS["PRESET_DONT_BUY_LETTER_2_MESSAGE_90"] = "Witaj!<br><br>Minęło dużo czasu odkąd odwiedziłeś nasz sklep. Tęsknimy za Tobą!
-<br>Czy proces zamawiania był zbyt skomplikowany, czy może nie mogłeś znaleźć swojej ulubionej formy dostawy?
-<br>Sprawdź nas teraz!
-<br>Mieliśmy trzy miesiące na ulepszenie naszego sklepu internetowego - i zrobiliśmy to! Mamy teraz jeszcze więcej produktów i ofert.
-<br>Odwiedź <a href=\"http://#SERVER_NAME#\">#SITE_NAME#</a> teraz!
-<br><br>Aby osłodzić powrót, oto Twój osobisty kupon rabatowy: <b>%COUPON_3%</b>";
-$MESS["PRESET_DONT_BUY_LETTER_2_SUBJECT_180"] = "Wciąż jest nadzieja";
-$MESS["PRESET_DONT_BUY_LETTER_2_SUBJECT_360"] = "Przedostatnia rozmowa!";
 $MESS["PRESET_DONT_BUY_LETTER_2_SUBJECT_90"] = "Czy to była nasza wina?";
+$MESS["PRESET_DONT_BUY_LETTER_2_SUBJECT_180"] = "Wciąż jest nadzieja";
+$MESS["PRESET_DONT_BUY_LETTER_2_SUBJECT_360"] = "Przedostatnie połączenie!";
+$MESS["PRESET_DONT_BUY_LETTER_3_MESSAGE_90"] = "Bądźmy szczerzy. Zrobiliśmy co w naszej mocy, aby uniknąć tej wiadomości. Teraz widzimy, że nie byliśmy wystarczająco przekonujący.
+<br><a href=\"http://#SERVER_NAME#\">Wracaj teraz</a> - i uzyskaj OGROMNE zniżki!<br>O tak, jesteśmy gotowi na wiele - wszystko, aby cię uszczęśliwić!
+<br><br>Oto Twój specjalny kupon rabatowy: <b>%COUPON%</b>
+<br>Jeśli masz jakiekolwiek pytania, nie wahaj się z nami skontaktować.";
 $MESS["PRESET_DONT_BUY_LETTER_3_MESSAGE_180"] = "Pssst! Jak ci się podoba? Czy to nie wspaniałe? To tajemnica, nie mów nikomu!
 <br>Ta oferta jest tylko dla Ciebie - tylko dlatego, że strasznie za Tobą tęsknimy i chcielibyśmy Cię znowu zobaczyć.
 <br><br>osobisty kupon rabatowy: <b>%COUPON_10%</b>
@@ -96,13 +100,9 @@ $MESS["PRESET_DONT_BUY_LETTER_3_MESSAGE_360"] = "Minął rok, odkąd cię widzie
 <br>Wróć do <a href=\"http://#SERVER_NAME#\">#SITE_NAME#</a>!
 <br><br>Twój specjalny kupon rabatowy: <b>%COUPON_20%</b>
 <br><br>Jeśli masz jakiekolwiek pytania, nie wahaj się z nami skontaktować.";
-$MESS["PRESET_DONT_BUY_LETTER_3_MESSAGE_90"] = "Bądźmy szczerzy. Zrobiliśmy co w naszej mocy, aby uniknąć tej wiadomości. Teraz widzimy, że nie byliśmy wystarczająco przekonujący.
-<br><a href=\"http://#SERVER_NAME#\">Wracaj teraz</a> - i uzyskaj OGROMNE zniżki!<br>O tak, jesteśmy gotowi na wiele - wszystko, aby cię uszczęśliwić!
-<br><br>Oto Twój specjalny kupon rabatowy: <b>%COUPON%</b>
-<br>Jeśli masz jakiekolwiek pytania, nie wahaj się z nami skontaktować.";
+$MESS["PRESET_DONT_BUY_LETTER_3_SUBJECT_90"] = "Minęły trzy miesiące!";
 $MESS["PRESET_DONT_BUY_LETTER_3_SUBJECT_180"] = "Pozwól nam pokazać, jak Cię kochamy!";
 $MESS["PRESET_DONT_BUY_LETTER_3_SUBJECT_360"] = "Czy to koniec?";
-$MESS["PRESET_DONT_BUY_LETTER_3_SUBJECT_90"] = "Minęły trzy miesiące!";
 $MESS["PRESET_DONT_BUY_NAME"] = "Alarm-%DAYS%";
 $MESS["PRESET_FORGOTTEN_BASKET_DESC"] = "To częsta praktyka, że kupujący w sieci umieszczają coś w koszyku tylko po to, by zobaczyć, jak wygląda kwestia ceny towaru lub zobaczyć opcje wysyłki, a następnie zostawić koszyk, nie dokańczając zamówienia. Te e-maile mają na celu rozmowę z potencjalnym klientem, tak aby powrócił i dokończył zamówienie.";
 $MESS["PRESET_FORGOTTEN_BASKET_DESC_USER"] = "Automatycznie wywoływana wiadomość e-mail";
@@ -157,4 +157,3 @@ $MESS["PRESET_PAID_ORDER_LETTER_5_SUBJECT"] = "Rabat dla cennego klienta!";
 $MESS["PRESET_PAID_ORDER_NAME"] = "Kontynuuj e-maile";
 $MESS["PRESET_TYPE_BASKET"] = "Dla mojego koszyka";
 $MESS["PRESET_TYPE_ORDER"] = "Dla zamówień";
-?>

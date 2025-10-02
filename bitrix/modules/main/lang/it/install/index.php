@@ -80,6 +80,17 @@ $MESS["MAIN_MODULE_NAME"] = "Modulo principale";
 $MESS["MAIN_RATING_TEXT_LIKE_D"] = "Mi piace";
 $MESS["MAIN_RATING_TEXT_LIKE_N"] = "Non mi piace";
 $MESS["MAIN_RATING_TEXT_LIKE_Y"] = "Mi piace";
+$MESS["MAIN_USER_INVITE_TYPE_DESC"] = "#ID# - ID utente
+#LOGIN# - Accesso
+#URL_LOGIN# - Accesso codificato da utilizzare nell'URL
+#EMAIL# - E-mail
+#NAME# - Nome
+#LAST_NAME# - Cognome
+#PASSWORD# - Password utente
+#CHECKWORD# - Parola di controllo password
+#XML_ID# - ID utente da collegare con origini dati esterne
+
+";
 $MESS["main_install_sms_event_confirm_descr"] = "#USER_PHONE# - numero di telefono
 #CODE# - codice di conferma";
 $MESS["main_install_sms_event_confirm_name"] = "Verifica il numero di telefono tramite SMS";

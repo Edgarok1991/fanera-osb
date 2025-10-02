@@ -1,4 +1,6 @@
 <?php
+$MESS["BIZPROC_CMP_WORKFLOW_START_CONSTANTS_ACCESS_DENIED"] = "Wyłącznie administratorzy mogą edytować stałe.";
+$MESS["BIZPROC_CMP_WORKFLOW_START_CONSTANTS_NOT_FOUND"] = "Ten szablon workflowu nie ma stałych.";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TEMPLATE_NOT_FOUND"] = "Workflow niedostępny. Mógł zostać usunięty lub ręczne uruchamianie jest wyłączone.";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TEMPLATE_NO_PERMISSIONS"] = "Niewystarczające uprawnienia do uruchomienia workflowu. Skontaktuj się z przełożonym lub administratorem Bitrix24.";
 $MESS["BPABS_EMPTY_DOC_ID"] = "Nie określonego identyfikatora elementu, dla którego ma zostać utworzony workflow.";

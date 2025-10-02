@@ -1,5 +1,4 @@
 <?
-$MESS["SC_ADD_ERROR"] = "Twoje konto jest już powiązane z kontem wskazanym w innej sieci społecznościowej.";
 $MESS["SC_MESSAGE_FROM_TWITTER"] = "Wiadomość z Twitter'a";
 $MESS["SC_USER_WROTE_YOU"] = "Wysłał ci wiadomość";
 $MESS["socserv_controller_error"] = "Błąd autoryzacji wystąpił w #SERVICE_NAME#.";

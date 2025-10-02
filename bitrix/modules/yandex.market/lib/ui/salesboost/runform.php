@@ -277,7 +277,11 @@ class RunForm extends Ui\Reference\RunForm
 
 	protected function preloadBoosts()
 	{
-		$selected = array_flip((array)$this->request->get('id'));
+        $ids = array_filter(
+            (array)$this->request->get('id'),
+            'is_numeric'
+        );
+        $selected = $ids ? array_flip($ids) : [];
 		$exists = [];
 		$filter = [
 			'filter' => Ui\Trading\Menu::businessFilter(Ui\Trading\Menu::extractBusinessId()),

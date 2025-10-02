@@ -1,9 +1,13 @@
 <?php
 $MESS["BP_SERVICE_USER_ACTIVE"] = "Aktywny";
 $MESS["BP_SERVICE_USER_DEPARTMENT"] = "Dział (lista ID)";
+$MESS["BP_SERVICE_USER_DEPARTMENT_1"] = "Identyfikatory działów użytkownika (starsza wersja)";
 $MESS["BP_SERVICE_USER_DEPARTMENT_PRINTABLE"] = "Dział (nazwy)";
+$MESS["BP_SERVICE_USER_DEPARTMENT_PRINTABLE_1"] = "Nazwy działów użytkownika (starsza wersja)";
 $MESS["BP_SERVICE_USER_EMAIL"] = "E-mail";
 $MESS["BP_SERVICE_USER_HEAD"] = "Przełożony";
+$MESS["BP_SERVICE_USER_HR_NODE"] = "Działy użytkownika";
+$MESS["BP_SERVICE_USER_HR_NODE_IDS"] = "Identyfikatory działów użytkownika";
 $MESS["BP_SERVICE_USER_IS_ABSENT"] = "Poza biurem (zgodnie z harmonogramem nieobecności)";
 $MESS["BP_SERVICE_USER_LAST_NAME"] = "Nazwisko";
 $MESS["BP_SERVICE_USER_LOGIN"] = "Login";

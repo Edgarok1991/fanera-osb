@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["SONET_AJAX_LONG_TIMEOUT"] = "Okres trwania ankietowania na serwerze";
 $MESS["SONET_DATE_TIME_FORMAT"] = "Format daty i godziny";
 $MESS["SONET_EVENTS_DYN_POPUP"] = "Informuj tylko raz";
@@ -14,7 +14,7 @@ $MESS["SONET_PATH_TO_MESSAGE_FORM"] = "Szablon ścieżki do formularza postu wia
 $MESS["SONET_PATH_TO_MESSAGE_FORM_MESS"] = "Szablon ścieżki do formularza odpowiedzi";
 $MESS["SONET_PATH_TO_SMILE"] = "Ścieżka do folderu buziek (w stosunku do głównego folderu serwisu)";
 $MESS["SONET_PATH_TO_USER"] = "Ścieżka do szablonu profilu użytkownika";
-$MESS["SONET_PATH_TO_VIDEO_CALL"] = "Strona rozmowy wideo";
+$MESS["SONET_PATH_TO_VIDEO_CALL"] = "Strona połączenia wideo";
 $MESS["SONET_SHOW_LOGIN"] = "Pokaż Login, jeżeli nie są dostępne wymagane pola nazwy użytkownika";
 $MESS["SONET_SHOW_YEAR"] = "Pokaż rok urodzenia";
 $MESS["SONET_SHOW_YEAR_VALUE_M"] = "tylko mężczyźni";
@@ -22,4 +22,3 @@ $MESS["SONET_SHOW_YEAR_VALUE_N"] = "Nikt";
 $MESS["SONET_SHOW_YEAR_VALUE_Y"] = "Wszystkie";
 $MESS["SONET_USER_VAR"] = "Zmienna Użytkownika";
 $MESS["SONET_VARIABLE_ALIASES"] = "Zmienne aliasów";
-?>

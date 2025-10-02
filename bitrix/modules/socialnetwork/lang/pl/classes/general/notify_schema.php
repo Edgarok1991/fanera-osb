@@ -7,5 +7,6 @@ $MESS["SONET_NS_INVITE_GROUP_INFO_MSGVER_1"] = "Zmiana członków grupy roboczej
 $MESS["SONET_NS_INVITE_USER"] = "Zaproszenie przyjaciela";
 $MESS["SONET_NS_MODERATORS_GROUP"] = "Dołączenie lub odłączenie moderatora grupy roboczej";
 $MESS["SONET_NS_OWNER_GROUP"] = "Zmiana właściciela grupy";
-$MESS["SONET_NS_OWNER_GROUP_MSGVER_1"] = "Zmiana właściciela grupy";
+$MESS["SONET_NS_OWNER_GROUP_MSGVER_1"] = "Zmiana właściciela grupy roboczej";
 $MESS["SONET_NS_SONET_GROUP_EVENT"] = "Aktualizacje grupy roboczej";
+$MESS["SONET_NS_SONET_GROUP_TITLE"] = "Grupy robocze i projekty";

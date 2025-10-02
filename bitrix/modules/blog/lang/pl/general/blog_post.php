@@ -86,5 +86,5 @@ $MESS["SONET_IM_NEW_POST_PUBLISHED_WO_TITLE"] = "Twój #link_post_start#post#lin
 $MESS["SONET_IM_NEW_POST_PUBLISHED_W_TITLE"] = "Twój #link_post_start#post \"#title#\"#link_post_end# został opublikowany przez moderatora";
 $MESS["SONET_IM_NEW_POST_TO_MODERATE_WO_TITLE"] = "Nowy post został przekazany do #link_mod_start#moderacji#link_mod_end#";
 $MESS["SONET_IM_NEW_POST_TO_MODERATE_W_TITLE"] = "Nowy post \"#title#\" został przesłany do #link_mod_start#moderacji#link_mod_end#";
-$MESS["SONET_IM_POST_GRAT_NEW"] = "wyraził wdzięczność w poście #link_post_start##title##link_post_end#";
-$MESS["SONET_PUSH_POST_GRAT_NEW"] = "#name# wyraził wdzięczność w #title#";
+$MESS["SONET_IM_POST_GRAT_NEW"] = "przyznał Ci odznakę w poście #link_post_start##title##link_post_end#";
+$MESS["SONET_PUSH_POST_GRAT_NEW"] = "Użytkownik #name# przyznał odznakę w #title#";

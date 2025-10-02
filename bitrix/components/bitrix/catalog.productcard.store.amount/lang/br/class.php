@@ -10,4 +10,4 @@ $MESS["STORE_LIST_GRID_IM_STUB_TITLE"] = "Ative o Gerenciamento de Estoque para 
 $MESS["STORE_LIST_GRID_OPEN_DETAILS_TITLE"] = "Abrir";
 $MESS["STORE_LIST_GRID_STORE_TITLE_WITHOUT_NAME"] = "Sem título";
 $MESS["STORE_LIST_GRID_STUB_TITLE"] = "Este produto está esgotado em todos os depósitos.";
-$MESS["STORE_LIST_INVENTORY_MANAGEMENT"] = "Gestão de inventário";
+$MESS["STORE_LIST_INVENTORY_MANAGEMENT"] = "Gerenciamento do inventário";

@@ -1,2 +1,2 @@
 <?php
-$MESS["STORE_GROUP_TITLE"] = "Gestão do inventário";
+$MESS["STORE_GROUP_TITLE"] = "Gerenciamento do inventário";

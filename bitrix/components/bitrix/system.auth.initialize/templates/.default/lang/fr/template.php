@@ -1,6 +1,6 @@
 <?php
 $MESS["CT_MAIN_REG_INIT_AUTH_LINK"] = "Pour vous connecter ou récupérer votre mot de passe, veuillez aller à <a href='#LINK#'>la page de connexion</a>";
-$MESS["CT_MAIN_REG_INIT_CHECKWORD_TITLE"] = "Ligne de contrôle";
+$MESS["CT_MAIN_REG_INIT_CHECKWORD_TITLE"] = "Mot de vérification";
 $MESS["CT_MAIN_REG_INIT_CONFIRM"] = "Accepter";
 $MESS["CT_MAIN_REG_INIT_CONFIRM_PASSWORD_TITLE"] = "Confirmation du mot de passe";
 $MESS["CT_MAIN_REG_INIT_FUTURE_COMMENT"] = "Ultérieurement vous pourrez modifier et compléter les données de votre compte sur la page de modification du profil.";

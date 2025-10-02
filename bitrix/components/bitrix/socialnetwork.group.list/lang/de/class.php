@@ -1,7 +1,7 @@
 <?php
 $MESS["SGL_GRID_STUB_DESCRIPTION"] = "In dieser Ansicht werden Arbeitsgruppen und Projekte angezeigt, an denen Sie und Ihre Kollegen teilnehmen.";
 $MESS["SGL_GRID_STUB_NO_FILTER_DATA_DESCRIPTION"] = "Versuchen Sie den Filter zurückzusetzen oder die Suchanfrage zu ändern.";
-$MESS["SGL_GRID_STUB_NO_FILTER_DATA_TITLE"] = "Ihre Suche brachte keine Treffer.";
+$MESS["SGL_GRID_STUB_NO_FILTER_DATA_TITLE"] = "Ihre Suche brachte keine Treffer";
 $MESS["SGL_GRID_STUB_TITLE"] = "Eine Gruppe oder ein Projekt erstellen";
 $MESS["SGL_TASKS_PROJECTS_GRID_STUB_DESCRIPTION"] = "In dieser Ansicht werden Projekte angezeigt, an denen Sie und Ihre Kollegen teilnehmen.";
 $MESS["SGL_TASKS_PROJECTS_GRID_STUB_TITLE"] = "Ein Projekt erstellen";

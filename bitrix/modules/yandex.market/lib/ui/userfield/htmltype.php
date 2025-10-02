@@ -28,10 +28,26 @@ class HtmlType extends StringType
 
             ob_start();
 
-            \CFileMan::AddHTMLEditorFrame($name, $htmlControl['VALUE'], 'html', 'html', [
-                'height' => 100,
-                'width' => 400
-            ]);
+            \CFileMan::AddHTMLEditorFrame(
+                $name,
+                $htmlControl['VALUE'],
+                'text',
+                'text',
+                [
+                    'height' => 100,
+                    'width' => 400
+                ],
+                "N",
+                0,
+                "",
+                "",
+                false,
+                true,
+                false,
+                [
+                    'hideTypeSelector' => true
+                ]
+            );
 
             $html .= ob_get_clean();
         }

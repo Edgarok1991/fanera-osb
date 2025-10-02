@@ -12,6 +12,6 @@ $MESS["CALENDAR_SHARING_MAIL_MEETING_HAS_MORE_USERS"] = "Autres participants :"
 $MESS["CALENDAR_SHARING_MAIL_OPEN_DETAIL_PAGE"] = "Voir les détails de la réunion";
 $MESS["CALENDAR_SHARING_MAIL_OPEN_VIDEOCONFERENCE"] = "Vidéoconférence";
 $MESS["CALENDAR_SHARING_MAIL_SELECT_SLOT"] = "Sélectionner le créneau horaire";
-$MESS["CALENDAR_SHARING_MAIL_SELECT_SLOT_SUBTITLE"] = "Veuillez choisir l'heure<br>pour me rencontrer.";
+$MESS["CALENDAR_SHARING_MAIL_SELECT_SLOT_SUBTITLE"] = "Veuillez choisir l'heure<br>de notre réunion.";
 $MESS["CALENDAR_SHARING_MAIL_SELECT_SLOT_TITLE"] = "Mes créneaux horaires disponibles";
 $MESS["CALENDAR_SHARING_MAIL_WHO_CANCELLED"] = "Annulé par : #NAME#";

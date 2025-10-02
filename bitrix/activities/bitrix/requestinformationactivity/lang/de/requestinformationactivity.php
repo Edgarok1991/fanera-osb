@@ -1,7 +1,10 @@
 <?php
 $MESS["BPAR_COMMENT_LABEL_MESSAGE"] = "Label für das Feld zur Kommentarangabe";
+$MESS["BPAR_COMMENT_LABEL_MESSAGE_1"] = "Name des Feldes für \"Anmerkungen\"";
 $MESS["BPAR_COMMENT_REQUIRED"] = "Kommentar ist erforderlich";
+$MESS["BPAR_COMMENT_REQUIRED_1"] = "Anmerkungen anfordern";
 $MESS["BPAR_SHOW_COMMENT"] = "Feld zur Kommentarangabe anzeigen";
+$MESS["BPAR_SHOW_COMMENT_1"] = "Feld \"Anmerkungen\" anzeigen";
 $MESS["BPAR_TASK_BUTTON_MESSAGE"] = "Schaltflächentext in der Aufgabe";
 $MESS["BPRIA_ACCESS_CONTROL"] = "Kurzbeschreibung anzeigen für alle bis auf den Verantwortlichen";
 $MESS["BPRIA_ACT_APPROVE"] = "Das Element wurde genehmigt";
@@ -9,6 +12,7 @@ $MESS["BPRIA_ACT_APPROVE_TRACK"] = "Der Nutzer #PERSON# hat zusätzliche Informa
 $MESS["BPRIA_ACT_BUTTON1"] = "Speichern";
 $MESS["BPRIA_ACT_BUTTON2"] = "Ablehnen";
 $MESS["BPRIA_ACT_COMMENT"] = "Kommentar";
+$MESS["BPRIA_ACT_COMMENT_1"] = "Anmerkungen";
 $MESS["BPRIA_ACT_COMMENT_ERROR"] = "Das Feld '#COMMENT_LABEL#' ist erforderlich.";
 $MESS["BPRIA_ACT_INFO"] = "Warten auf die zusätzliche Information";
 $MESS["BPRIA_ACT_NO"] = "Nein";
@@ -22,6 +26,8 @@ $MESS["BPRIA_ACT_TRACK1"] = "#VAL# muss zusätzliche Information bereitstellen";
 $MESS["BPRIA_ACT_YES"] = "Ja";
 $MESS["BPRIA_APPROVERS"] = "Wird von den Mitarbeitern ausgefüllt";
 $MESS["BPRIA_ARGUMENT_NULL"] = "Der erforderliche Feld ('#PARAM#') ist nicht vorhanden.";
+$MESS["BPRIA_COMMENT_REQUIRED_TO_APPROVE"] = "Erforderlich beim Genehmigen eines Workflow-Elements";
+$MESS["BPRIA_COMMENT_REQUIRED_TO_REJECT"] = "Erforderlich beim Ablehnen eines Workflow-Elements";
 $MESS["BPRIA_DESCR"] = "Aufgabenbeschreibung";
 $MESS["BPRIA_LOG_COMMENTS"] = "Kommentar";
 $MESS["BPRIA_LOG_N"] = "Abgelehnt";

@@ -1,9 +1,7 @@
 <?php
 $MESS["IM_LIB_INVITE_CANCEL"] = "Einladungen abbrechen";
 $MESS["IM_LIB_INVITE_CANCEL_CONFIRM"] = "Möchten Sie die Einladung wirklich abbrechen?";
-$MESS["IM_LIB_INVITE_CANCEL_DONE"] = "Einladung wurde angebrochen.";
 $MESS["IM_LIB_INVITE_RESEND"] = "Erneut einladen";
-$MESS["IM_LIB_INVITE_RESEND_DONE"] = "Einladung wurde gesendet.";
 $MESS["IM_LIB_MENU_CALL_2"] = "Videoanruf";
 $MESS["IM_LIB_MENU_COMMENTS_OPEN_IN_CHANNEL"] = "Im Kanal anzeigen";
 $MESS["IM_LIB_MENU_COPILOT_FEEDBACK"] = "Feedback";

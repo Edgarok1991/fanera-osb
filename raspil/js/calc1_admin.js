@@ -1,4 +1,3 @@
-
 ; /* Start:"a:4:{s:4:"full";s:96:"/local/templates/fan_2020/components/bitrix/catalog.section/calc_whole/script.js?165039018450305";s:6:"source";s:80:"/local/templates/fan_2020/components/bitrix/catalog.section/calc_whole/script.js";s:3:"min";s:0:"";s:3:"map";s:0:"";}"*/
 $(function() {
 /* убираем отправку в корзину проделанную ранее 12/07.2024 fedot
@@ -48,13 +47,13 @@ $(function() {
 
         // Проверка значений
         if (isNaN(width) || isNaN(length) || isNaN(depth) || isNaN(detailQuantity) || 
-            width < 100 || length < 100 || detailQuantity <= 0 || depth < 3 || depth > 40) {
+            width < 10 || length < 10 || detailQuantity <= 0 || depth < 3 || depth > 40) {
             
-            if (width < 100) {
-                errorContainer.append(`Значение в поле Ширина детали не может быть меньше 100 мм<br>`);
+            if (width < 10) {
+                errorContainer.append(`Значение в поле Ширина детали не может быть меньше 10 мм<br>`);
             }
-            if (length < 100) {
-                errorContainer.append(`Значение в поле Длина детали не может быть меньше 100 мм<br>`);
+            if (length < 10) {
+                errorContainer.append(`Значение в поле Длина детали не может быть меньше 10 мм<br>`);
             }
             if (detailQuantity <= 0) {
                 errorContainer.append(`Количество деталей должно быть больше 0<br>`);

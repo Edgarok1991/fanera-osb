@@ -782,6 +782,7 @@ class Action extends TradingService\Reference\Action\DataAction
 				'UIN' => $instance->getUin(),
 				'RNPT' => $instance->getRnpt(),
 				'GTD' => $instance->getGtd(),
+				'COUNTRY_CODE' => $instance->getCountryCode(),
 			];
 		}
 
@@ -1102,7 +1103,6 @@ class Action extends TradingService\Reference\Action\DataAction
 
 		return $basketItems;
 	}
-
 	protected function collectOrderActions()
 	{
 		$canEdit = ($this->isOrderProcessing() && !$this->isOrderShipped());

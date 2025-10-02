@@ -1,6 +1,6 @@
 <?php
 $MESS["REST_UF_ACTIVE_FILTER"] = "Afficher uniquement les actifs";
-$MESS["REST_UF_CRM_COMPANY"] = "Société";
+$MESS["REST_UF_CRM_COMPANY"] = "Entreprise";
 $MESS["REST_UF_CRM_CONTACT"] = "Contact";
 $MESS["REST_UF_CRM_DEAL"] = "Transaction";
 $MESS["REST_UF_CRM_LEAD"] = "Prospect";

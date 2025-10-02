@@ -67,3 +67,4 @@ $MESS["CT_BLLE_TOOLBAR_LIST_TITLE"] = "Wyświetl i edytuj elementy listy";
 $MESS["CT_BLLE_TOOLBAR_MIGRATE_PROCESSES"] = "Przenieś do Workflow";
 $MESS["CT_BLLE_TOOLBAR_MIGRATE_WARNING_PROCESS"] = "Na pewno chcesz przenieść tę listę?";
 $MESS["CT_BLLE_TOOLBAR_RETURN_LIST_ELEMENT"] = "POWRÓT DO LISTY";
+$MESS["CT_BLLE_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Powrót do listy";

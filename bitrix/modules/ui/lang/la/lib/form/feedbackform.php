@@ -1,3 +1,2 @@
-<?
-$MESS["UI_FEEDBACK_FORM_BUTTON"] = "Feedback";
-?>
+<?php
+$MESS["UI_FEEDBACK_FORM_BUTTON"] = "Comentarios";

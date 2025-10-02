@@ -1,5 +1,6 @@
 <?php
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_AUTOMATE_CONTROL"] = "Automatycznie twórz zadania i przypisuj je pracownikom. Przesyłaj raporty kierownictwu. Publikuj raporty na Tablicy Aktywności.";
+$MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_AUTOMATE_CONTROL_MSGVER_1"] = "Automatycznie twórz zadania i przypisuj je pracownikom; przesyłaj raporty do kierownictwa; publikuj raporty w Aktualnościach.";
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_AUTOMATE_SALES"] = "Automatyzuj postępy leadów i dealów wzdłuż lejka sprzedażowego oraz weryfikuj dane CRM.";
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_CHAT_BOT"] = "Twórz czatboty do wysyłania powiadomień i raportów bezpośrednio do komunikatorów pracowników.";
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_CUSTOM"] = "Zaimplementuj własne scenariusze pozyskiwania i przetwarzania danych w Bitrix24";

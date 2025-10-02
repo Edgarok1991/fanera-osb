@@ -27,6 +27,7 @@ $MESS["BPWI_OWNED_UNTIL"] = "Verrouillé jusqu'à";
 $MESS["BPWI_PAGE_TITLE"] = "Processus d'entreprise en cours d'exécution";
 $MESS["BPWI_TERMINATE_LABEL"] = "Arrêter";
 $MESS["BPWI_WORKFLOW_ID_ANY"] = "(peu importe)";
+$MESS["BPWI_WS_DOCUMENT_ID"] = "Elément CRM";
 $MESS["BPWI_WS_MODULE_ID"] = "Module";
 $MESS["BPWI_WS_STARTED"] = "Démarré(e)s le";
 $MESS["BPWI_WS_STARTED_BY"] = "Démarré(e)s par";

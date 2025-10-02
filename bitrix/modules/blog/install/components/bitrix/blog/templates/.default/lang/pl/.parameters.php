@@ -1,10 +1,10 @@
-<?
+<?php
 $MESS["BC_NAME_TEMPLATE"] = "Nazwa Formatu";
 $MESS["BC_NAME_TEMPLATE_DEFAULT"] = "#NOBR##NAME# #LAST_NAME##/NOBR#";
 $MESS["BC_PATH_TO_CONPANY_DEPARTMENT"] = "Szablon Ścieżki do Strony Działu";
 $MESS["BC_PATH_TO_MESSAGES_CHAT"] = "Szablon Ścieżki do Komunikatora Użytkownika";
 $MESS["BC_PATH_TO_SONET_USER_PROFILE"] = "Szablon ścieżki do profilu użytkownika Sieci Społecznościowej";
-$MESS["BC_PATH_TO_VIDEO_CALL"] = "Strona rozmowy wideo";
+$MESS["BC_PATH_TO_VIDEO_CALL"] = "Strona połączenia wideo";
 $MESS["BC_SHARE_HIDE"] = "Ukryj domyślnie belkę zakładek sieci społecznościowej";
 $MESS["BC_SHARE_SHORTEN_URL_KEY"] = "bit.ly Klucz";
 $MESS["BC_SHARE_SHORTEN_URL_LOGIN"] = "bit.ly Login";
@@ -34,4 +34,3 @@ $MESS["SEARCH_COLOR_TYPE"] = "Użyj kolorów gradientowych";
 $MESS["SEARCH_PERIOD"] = "Pokaż tagi z (dni)";
 $MESS["SEARCH_PERIOD_NEW_TAGS"] = "Rozważyć nowy tag w trakcie (dni)";
 $MESS["USER_PROPERTY_NAME"] = "Nazwa zakładki właściwości dodatkowych";
-?>

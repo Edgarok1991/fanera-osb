@@ -1,4 +1,5 @@
 <?php
+$MESS["DISAPPEAR_MESSAGES_CHANGE"] = "[USER=#USER_ID#][/USER] alterou o período de tempo de exclusão automática. A partir de agora, cada nova mensagem será excluída automaticamente #NEW_TIME_UNIT# após ser enviada. As mensagens anteriores permanecerão por #OLD_TIME_UNIT#.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_DAY"] = "O proprietário do bate-papo alterou o cronômetro de exclusão automática. Todas as mensagens expirarão um dia após serem postadas.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_FROM_DAY_ON_HOUR"] = "[USER=#USER_ID#][/USER] alterou o período de tempo de exclusão automática. De agora em diante, cada nova mensagem será excluída automaticamente 1 hora após o envio. As mensagens anteriores permanecerão por 1 dia.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_FROM_DAY_ON_MONTH"] = "[USER=#USER_ID#][/USER] alterou o período de tempo de exclusão automática. De agora em diante, cada nova mensagem será excluída automaticamente 1 mês após o envio. As mensagens anteriores permanecerão por 1 dia.";
@@ -20,6 +21,7 @@ $MESS["DISAPPEAR_MESSAGES_OFF_FROM_DAY"] = "[USER=#USER_ID#][/USER] desativou a 
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_HOUR"] = "[USER=#USER_ID#][/USER] desativou a opção de exclusão automática de mensagem. Novas mensagens não serão excluídas. Cada mensagem anterior será excluída automaticamente 1 hora após ser enviada.";
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_MONTH"] = "[USER=#USER_ID#][/USER] desativou a opção de exclusão automática de mensagem. Novas mensagens não serão excluídas. Cada mensagem anterior será excluída automaticamente 1 mês após ser enviada.";
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_WEEK"] = "[USER=#USER_ID#][/USER] desativou a opção de exclusão automática de mensagem. Novas mensagens não serão excluídas. Cada mensagem anterior será excluída automaticamente 1 semana após ser enviada.";
+$MESS["DISAPPEAR_MESSAGES_ON"] = "[USER=#USER_ID#][/USER] ativou a opção de exclusão automática de mensagens. Cada mensagem será excluída automaticamente #NEW_TIME_UNIT# após ser enviada.";
 $MESS["DISAPPEAR_MESSAGES_ON_DAY"] = "O proprietário do bate-papo ativou a função de exclusão automática. Todas as mensagens expirarão um dia após serem postadas.";
 $MESS["DISAPPEAR_MESSAGES_ON_DAY_MSGVER_1"] = "[USER=#USER_ID#][/USER] ativou a opção de exclusão automática de mensagem. Cada mensagem será excluída automaticamente 1 dia após ser enviada.";
 $MESS["DISAPPEAR_MESSAGES_ON_HOUR"] = "O proprietário do bate-papo ativou a função de exclusão automática. Todas as mensagens expirarão uma hora após serem postadas.";
@@ -28,3 +30,7 @@ $MESS["DISAPPEAR_MESSAGES_ON_MONTH"] = "O proprietário do bate-papo ativou a fu
 $MESS["DISAPPEAR_MESSAGES_ON_MONTH_MSGVER_1"] = "[USER=#USER_ID#][/USER] ativou a opção de exclusão automática de mensagem. Cada mensagem será excluída automaticamente 1 mês após ser enviada.";
 $MESS["DISAPPEAR_MESSAGES_ON_WEEK"] = "O proprietário do bate-papo ativou a função de exclusão automática. Todas as mensagens expirarão uma semana após serem postadas.";
 $MESS["DISAPPEAR_MESSAGES_ON_WEEK_MSGVER_1"] = "[USER=#USER_ID#][/USER] ativou a opção de exclusão automática de mensagem. Cada mensagem será excluída automaticamente 1 semana após ser enviada.";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_DAY"] = "1 dia";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_HOUR"] = "1 hora";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_MONTH"] = "1 mês";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_WEEK"] = "1 semana";

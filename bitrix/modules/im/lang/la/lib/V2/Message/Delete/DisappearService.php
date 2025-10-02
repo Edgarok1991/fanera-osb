@@ -1,4 +1,5 @@
 <?php
+$MESS["DISAPPEAR_MESSAGES_CHANGE"] = "[USER=#USER_ID#][/USER] cambió el tiempo de eliminación automática. A partir de ahora, cada nuevo mensaje se eliminará automáticamente #NEW_TIME_UNIT# después de ser enviado. Los mensajes anteriores permanecerán durante #OLD_TIME_UNIT#.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_DAY"] = "El propietario del chat cambió el temporizador del borrado automático. Todos los mensajes expirarán un día después de su publicación.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_FROM_DAY_ON_HOUR"] = "[USER=#USER_ID#][/USER] cambió el periodo de borrado automático. A partir de ahora, cada mensaje nuevo se borrará automáticamente 1 hora después de ser enviado. Los mensajes anteriores permanecerán durante 1 día.";
 $MESS["DISAPPEAR_MESSAGES_CHANGE_FROM_DAY_ON_MONTH"] = "[USER=#USER_ID#][/USER] cambió el periodo de borrado automático. A partir de ahora, cada mensaje nuevo se borrará automáticamente 1 mes después de ser enviado. Los mensajes anteriores permanecerán durante 1 día.";
@@ -20,6 +21,7 @@ $MESS["DISAPPEAR_MESSAGES_OFF_FROM_DAY"] = "[USER=#USER_ID#][/USER] desactivó l
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_HOUR"] = "[USER=#USER_ID#][/USER] desactivó la opción de borrado automático de mensajes. Los mensajes nuevos no se borrarán. Los mensajes anteriores se borrarán automáticamente 1 hora después de ser enviados.";
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_MONTH"] = "[USER=#USER_ID#][/USER] desactivó la opción de borrado automático de mensajes. Los mensajes nuevos no se borrarán. Los mensajes anteriores se borrarán automáticamente 1 mes después de ser enviados.";
 $MESS["DISAPPEAR_MESSAGES_OFF_FROM_WEEK"] = "[USER=#USER_ID#][/USER] desactivó la opción de borrado automático de mensajes. Los mensajes nuevos no se borrarán. Los mensajes anteriores se borrarán automáticamente 1 semana después de ser enviados.";
+$MESS["DISAPPEAR_MESSAGES_ON"] = "[USER=#USER_ID#][/USER] activó la opción de eliminación automática de mensajes. Cada mensaje se eliminará automáticamente #NEW_TIME_UNIT# después de ser enviado.";
 $MESS["DISAPPEAR_MESSAGES_ON_DAY"] = "El propietario del chat activó la función de borrado automático. Todos los mensajes expirarán un día después de su publicación.";
 $MESS["DISAPPEAR_MESSAGES_ON_DAY_MSGVER_1"] = "[USER=#USER_ID#][/USER] activó la opción de borrado automático de los mensajes. Los mensajes se borrarán automáticamente 1 día después de ser enviados.";
 $MESS["DISAPPEAR_MESSAGES_ON_HOUR"] = "El propietario del chat activó la función de borrado automático. Todos los mensajes expirarán una hora después de su publicación.";
@@ -28,3 +30,7 @@ $MESS["DISAPPEAR_MESSAGES_ON_MONTH"] = "El propietario del chat activó la funci
 $MESS["DISAPPEAR_MESSAGES_ON_MONTH_MSGVER_1"] = "[USER=#USER_ID#][/USER] activó la opción de borrado automático de los mensajes. Cada mensaje se borrará automáticamente 1 mes después de ser enviado.";
 $MESS["DISAPPEAR_MESSAGES_ON_WEEK"] = "El propietario del chat activó la función de borrado automático. Todos los mensajes expirarán una semana después de su publicación.";
 $MESS["DISAPPEAR_MESSAGES_ON_WEEK_MSGVER_1"] = "[USER=#USER_ID#][/USER] activó la opción de borrado automático de los mensajes. Cada mensaje se borrará automáticamente 1 semana después de ser enviado.";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_DAY"] = "1 día";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_HOUR"] = "1 hora";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_MONTH"] = "1 mes";
+$MESS["DISAPPEAR_TIME_UNIT_ONE_WEEK"] = "1 semana";

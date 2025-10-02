@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["FILEMAN_ACCESS_APPLY"] = "Appliquer";
 $MESS["FILEMAN_ACCESS_CHANGE_TO"] = "Modifiez les droits d'accès à";
 $MESS["FILEMAN_ACCESS_DIFFERENT"] = "Paramètres d'accès de ce groupe ont les droits différent pour les fichiers. Après avoir sauvagardé tous les fichiers auront les droits d'accès similaires pour ce groupe.";
@@ -25,6 +25,5 @@ $MESS["FILEMAN_TAB_ALT"] = "Installation du module";
 $MESS["FM_FOLDER_ACCESS_DENIED"] = "Fermé";
 $MESS["FM_FOLDER_ACCESS_FULL"] = "Accès administratif complet";
 $MESS["FM_FOLDER_ACCESS_READ"] = "Lecture";
-$MESS["FM_FOLDER_ACCESS_WORKFLOW"] = "Flux de documents";
+$MESS["FM_FOLDER_ACCESS_WORKFLOW"] = "Processus d'entreprise";
 $MESS["FM_FOLDER_ACCESS_WRITE"] = "Écrire";
-?>

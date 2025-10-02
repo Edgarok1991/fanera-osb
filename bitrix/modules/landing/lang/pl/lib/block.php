@@ -12,6 +12,7 @@ $MESS["LANDING_BLOCK_MESSAGE_ERROR_EVAL"] = "Błąd podczas uruchamiania bloku. 
 $MESS["LANDING_BLOCK_MESSAGE_ERROR_LIMIT_BUTTON"] = "Rozszerz teraz";
 $MESS["LANDING_BLOCK_NOT_FOUND"] = "Zawartość bloku lub bloku nie została znaleziona";
 $MESS["LANDING_BLOCK_SEPARATOR_PARTNER_2"] = "Bitrix24 Market";
+$MESS["LANDING_BLOCK_SEPARATOR_PARTNER_2_MSGVER_1"] = "Market";
 $MESS["LANDING_BLOCK_TEXT_FULL"] = "Wymiary bloku poza granicami";
 $MESS["LANDING_BLOCK_TITLE"] = "Tytuł strony";
 $MESS["LANDING_BLOCK_WRONG_VERSION"] = "Wersja bloku jest niezgodna z wersją modułu";

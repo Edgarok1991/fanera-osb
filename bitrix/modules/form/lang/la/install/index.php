@@ -1,6 +1,4 @@
 <?
-$MESS["COPY_FOLDER"] = "Carpeta en la que se copiarán los archivos (en relación a la carpeta root del sitio web):";
-$MESS["COPY_PUBLIC_FILES"] = "Copie los archivos públicos";
 $MESS["FORM_ATTENTION"] = "¡Advertencia! El módulo será desinstalado.";
 $MESS["FORM_BACK"] = "Volver";
 $MESS["FORM_COMPLETE"] = "Instalación completada.";
@@ -25,5 +23,4 @@ $MESS["FORM_UNINSTALL_TITLE"] = "Desinstalación del módulo Formularios Web";
 $MESS["FORM_URL_PUBLIC"] = "Carpeta para archivos demo:";
 $MESS["FORM_WRONG_MAIN_VERSION"] = "Para instalar este módulo tiene que actualizar el kernel del sistema a la versión #VER#";
 $MESS["FORM_YOU_CAN_SAVE_TABLES"] = "Para guardar los datos almacenados en las tablas de la base de datos, haga check en &quot;Guardar tablas&quot;";
-$MESS["INSTALL_PUBLIC_REW"] = "Sobrescribir archivos existentes";
 ?>

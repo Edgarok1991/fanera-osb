@@ -2,7 +2,7 @@
 $MESS["AUTH_AUTH"] = "Autoryzacja";
 $MESS["AUTH_CHANGE"] = "Zmiana hasła";
 $MESS["AUTH_CHANGE_PASSWORD"] = "Zmiana hasła";
-$MESS["AUTH_CHECKWORD"] = "Kod autoryzacji";
+$MESS["AUTH_CHECKWORD"] = "Słowo sprawdzające:";
 $MESS["AUTH_LOGIN"] = "Login";
 $MESS["AUTH_NEW_PASSWORD_CONFIRM"] = "Potwierdzenie hasła";
 $MESS["AUTH_NEW_PASSWORD_REQ"] = "Nowe hasło";

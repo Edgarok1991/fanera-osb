@@ -28,6 +28,7 @@
 .bitrix-footer-link,
 a.bitrix-footer-link,
 a.bitrix-footer-link:visited,
+.bitrix-footer-terms,
 .bitrix-footer-text {
 	color: #919191;
 	font: 12px/14px var(--ui-font-family-secondary, var(--ui-font-family-open-sans));

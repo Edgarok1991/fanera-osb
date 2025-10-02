@@ -37,3 +37,5 @@ $MESS["IM_LIB_EXIT_DELETE_CHAT_TITLE"] = "Chat löschen";
 $MESS["IM_LIB_EXIT_UPDATE_CHANNEL_TITLE"] = "Möchten Sie die Änderungen speichern und mit der Verwaltung der Abonnenten fortfahren?";
 $MESS["IM_LIB_EXIT_UPDATE_CHAT_TEXT_CONFIRM"] = "Ja";
 $MESS["IM_LIB_EXIT_UPDATE_CHAT_TITLE"] = "Möchten Sie die Änderungen speichern und mit der Verwaltung der Chat-Teilnehmer fortfahren?";
+$MESS["IM_LIB_CONFIRM_ACTIVE_CALL_CONFIRM"] = "Möchten Sie die Seite wirklich schließen? Ihre Verbindung mit dem Anruf wird getrennt, wenn Sie die Seite schließen.";
+

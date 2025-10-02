@@ -10,4 +10,5 @@ $MESS["DOCUMENT_CONTROLLER_DELETE_ERROR"] = "Errore durante l'eliminazione dell'
 $MESS["DOCUMENT_CONTROLLER_MANAGEMENT_NOT_ENABLED"] = "Devi abilitare la gestione dell'inventario per elaborare l'oggetto dell'inventario";
 $MESS["DOCUMENT_CONTROLLER_NO_INVENTORY_MANAGEMENT_ENABLED_ERROR"] = "La gestione inventario non è disponibile sul tuo piano.";
 $MESS["DOCUMENT_CONTROLLER_NO_RIGHTS_ERROR"] = "Autorizzazioni insufficienti per salvare l'oggetto dell'inventario";
+$MESS["DOCUMENT_CONTROLLER_NO_RIGHTS_TO_DELETE_ERROR"] = "Autorizzazioni insufficienti per eliminare l'oggetto dell'inventario \"#DOC_TITLE#\".";
 $MESS["DOCUMENT_CONTROLLER_NO_STORE_RIGHTS_ERROR"] = "Non è possibile completare l'azione perché non disponi delle autorizzazioni necessarie per visualizzare e selezionare i magazzini.";

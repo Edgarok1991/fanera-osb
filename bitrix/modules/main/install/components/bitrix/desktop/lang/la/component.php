@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["CMDESKTOP_AUTH_ERR"] = "Error de autorización";
 $MESS["CMDESKTOP_GROUP_ADMIN_CONTENT"] = "Contenido";
 $MESS["CMDESKTOP_GROUP_ADMIN_CONTENT_DESCR"] = "Contenido de los Gadgets del Panel de Control";
@@ -17,7 +17,7 @@ $MESS["CMDESKTOP_GROUP_COMPANY_DESCR"] = "Compañía de la vida";
 $MESS["CMDESKTOP_GROUP_CRM"] = "CRM";
 $MESS["CMDESKTOP_GROUP_CRM_DESCR"] = "Prospectos, contactos, compañías, negociaciones";
 $MESS["CMDESKTOP_GROUP_EMPL"] = "Staff";
-$MESS["CMDESKTOP_GROUP_EMPL_DESCR"] = "Estructura de la compañía, empleados";
+$MESS["CMDESKTOP_GROUP_EMPL_DESCR"] = "Estructura de la empresa, empleados";
 $MESS["CMDESKTOP_GROUP_OTHER"] = "Otro";
 $MESS["CMDESKTOP_GROUP_OTHER_DESCR"] = "Artilugios sin categoría";
 $MESS["CMDESKTOP_GROUP_PERSONAL"] = "Personal";
@@ -29,4 +29,3 @@ $MESS["CMDESKTOP_GROUP_SONET_GROUP_DESCR"] = "Información de grupo de trabajo p
 $MESS["CMDESKTOP_GROUP_SONET_USER"] = "Información de usuario";
 $MESS["CMDESKTOP_GROUP_SONET_USER_DESCR"] = "Información de perfil de usuario para la red social";
 $MESS["CMDESKTOP_NAME_TEMPLATE_DEFAULT"] = "#NOBR##NAME# #LAST_NAME##/NOBR#";
-?>

@@ -71,6 +71,7 @@ $MESS["HINT_CATALOG_SETTINGS_STORE_DOCUMENT_CARD_EDIT"] = "Użytkownik może dod
 $MESS["HINT_CATALOG_STORE_DOCUMENT_ALLOW_NEGATION_PRODUCT_QUANTITY_D"] = "Użytkownik może odpisywać ilość produktu przekraczającą rzeczywisty stan magazynowy, co spowoduje ujemny zapas produktu dla tego magazynu.";
 $MESS["HINT_CATALOG_STORE_DOCUMENT_ALLOW_NEGATION_PRODUCT_QUANTITY_M"] = "Użytkownik może transferować ilość produktu przekraczającą rzeczywisty stan magazynowy, co spowoduje ujemny zapas produktu dla tego magazynu. Może to być przydatne, gdy produkt dotarł, ale nie został jeszcze zarejestrowany.";
 $MESS["HINT_CATALOG_STORE_DOCUMENT_ALLOW_NEGATION_PRODUCT_QUANTITY_W"] = "Użytkownik może sprzedać ilość produktu przekraczającą rzeczywisty stan magazynowy, co spowoduje ujemny zapas produktu dla tego magazynu. Może to być przydatne, gdy produkt dotarł, ale nie został jeszcze zarejestrowany.";
+$MESS["HINT_CATALOG_STORE_DOCUMENT_DELETE"] = "Użytkownik musi mieć uprawnienia dostępu do wszystkich magazynów określonych w obiekcie magazynowym.";
 $MESS["HINT_CATALOG_STORE_MODIFY"] = "Pracownik może dodawać, edytować i usuwać magazyny.";
 $MESS["HINT_CATALOG_STORE_RESERVE"] = "Wybierz magazyny, w których użytkownik może rezerwować produkty. Użyj tej opcji, aby ograniczyć dostęp użytkownika wyłącznie do określonego magazynu.";
 $MESS["HINT_CATALOG_STORE_VIEW"] = "Użytkownik ma możliwość wyświetlenia aktualnej dostępności produktów w magazynie oraz wyboru magazynów podczas przygotowywania obiektów magazynowych, realizacji kwitu składowego lub odpisu.";

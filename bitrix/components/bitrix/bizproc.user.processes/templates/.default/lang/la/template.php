@@ -2,6 +2,10 @@
 $MESS["BIZPROC_RENDERED_RESULT_NO_RIGHTS_TOOLTIP"] = "Comuníquese con su supervisor o administrador de Bitrix24 para ver los resultados del flujo de trabajo.";
 $MESS["BIZPROC_RENDERED_RESULT_NO_RIGHTS_VIEW"] = "Permisos insuficientes para ver el resultado.";
 $MESS["BIZPROC_RENDERED_RESULT_VALUE"] = "Resultado del flujo de trabajo:";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_CONTROL"] = "Administre los flujos de trabajo desde cualquier lugar";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_DO_PROCESS"] = "Trabaje desde su dispositivo móvil";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_REACT"] = "Reaccione a los comentarios";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_TITLE"] = "Administrar flujos de trabajo en la aplicación móvil";
 $MESS["BIZPROC_USER_PROCESSES_TEMPLATE_COUNTERS_COMMENT"] = "Comentarios";
 $MESS["BIZPROC_USER_PROCESSES_TEMPLATE_COUNTERS_LABEL"] = "Asignaciones:";
 $MESS["BIZPROC_USER_PROCESSES_TEMPLATE_COUNTERS_TASK"] = "Pendiente";

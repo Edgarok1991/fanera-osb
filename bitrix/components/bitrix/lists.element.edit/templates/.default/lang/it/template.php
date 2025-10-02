@@ -50,3 +50,4 @@ $MESS["CT_BLEE_TOOLBAR_DELETE_TITLE"] = "Elimina un elemento e torna all'elenco"
 $MESS["CT_BLEE_TOOLBAR_DELETE_WARNING"] = "Eliminare questo elemento?";
 $MESS["CT_BLEE_TOOLBAR_LIST_TITLE"] = "Visualizza tutti gli elementi";
 $MESS["CT_BLEE_TOOLBAR_RETURN_LIST_ELEMENT"] = "Torna all'elenco";
+$MESS["CT_BLEE_TOOLBAR_RETURN_LIST_ELEMENT_MSGVER_1"] = "Torna all'elenco";

@@ -18,6 +18,7 @@ $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_EXIT_DIALOG_DESCRIPTION"] = "La informac
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_EXIT_DIALOG_TITLE"] = "Cancelar el lanzamiento del flujo de trabajo";
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_EXPAND_DESCRIPTION"] = "Más";
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_MAIN_SECTION_TITLE"] = "Parámetros del flujo de trabajo";
+$MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_NETWORK_ERROR"] = "Algo salió mal. Vuelve a intentarlo.";
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_NOT_TUNING_CONSTANTS"] = "El flujo de trabajo puede iniciarse después de que el administrador haya especificado las constantes.";
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_NOT_TUNING_CONSTANTS_HINT"] = "Constantes no especificadas";
 $MESS["LISTS_ELEMENT_CREATION_GUIDE_CMP_NOT_TUNING_CONSTANTS_NOTIFY"] = "Administradores";

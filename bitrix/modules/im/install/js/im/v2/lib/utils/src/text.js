@@ -1,6 +1,6 @@
-import {Type, Loc, Text, Dom} from 'main.core';
+import { Type, Loc, Text, Dom } from 'main.core';
 
-import { FakeMessagePrefix, FakeDraftMessagePrefix, GetParameter } from 'im.v2.const';
+import { FakeMessagePrefix, FakeDraftMessagePrefix, GetParameter, Path } from 'im.v2.const';
 
 import { emojiRegex } from './emoji-regex';
 
@@ -16,9 +16,14 @@ export const TextUtil = {
 
 	convertSnakeToCamelCase(text: string): string
 	{
-		return text.replace(/(_[a-z])/gi, ($1) => {
+		return text.replaceAll(/(_[a-z])/gi, ($1) => {
 			return $1.toUpperCase().replace('_', '');
 		});
+	},
+
+	convertCamelToSnakeCase(text: string): string
+	{
+		return text.replaceAll(/([A-Z])/g, (match) => `_${match.toLowerCase()}`);
 	},
 
 	escapeRegex(string): string
@@ -214,7 +219,12 @@ export const TextUtil = {
 
 	getMessageLink(dialogId: string, messageId: number): string
 	{
-		return `${location.origin}/online/?${GetParameter.openChat}=${dialogId}&${GetParameter.openMessage}=${messageId}`;
+		const getParams = new URLSearchParams({
+			[GetParameter.openChat]: dialogId,
+			[GetParameter.openMessage]: messageId,
+		});
+
+		return `${location.origin}${Path.online}?${getParams.toString()}`;
 	},
 
 	async copyToClipboard(textToCopy: string): Promise<void>

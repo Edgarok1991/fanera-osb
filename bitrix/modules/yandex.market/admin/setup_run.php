@@ -280,24 +280,24 @@ if ($requestAction)
 						'INIT_TIME' => $initTime->getTimestamp()
 					];
 				}
-				else
-				{
-					Market\Export\Run\Admin::release($setupId);
+                else
+                {
+                    Market\Export\Run\Admin::release($setupId);
 
-					$errorMessage = $processResult->hasErrors()
-						? implode('<br />', $processResult->getErrorMessages())
-						: Market\Config::getLang('ADMIN_SETUP_RUN_ACTION_RUN_ERROR_UNDEFINED');
+                    $errorMessage = $processResult->hasErrors()
+                        ? implode('<br />', $processResult->getErrorMessages())
+                        : Market\Config::getLang('ADMIN_SETUP_RUN_ACTION_RUN_ERROR_UNDEFINED');
 
-					$adminMessage = new CAdminMessage(array(
-						'TYPE' => 'ERROR',
-						'MESSAGE' => Market\Config::getLang('ADMIN_SETUP_RUN_ACTION_RUN_ERROR_TITLE'),
-						'DETAILS' => $errorMessage,
-						'HTML' => true,
-					));
-					
-					$response['status'] = 'error';
-					$response['message'] = $adminMessage->Show();
-				}
+                    $adminMessage = new CAdminMessage(array(
+                        'TYPE' => 'ERROR',
+                        'MESSAGE' => Market\Config::getLang('ADMIN_SETUP_RUN_ACTION_RUN_ERROR_TITLE'),
+                        'DETAILS' => $errorMessage,
+                        'HTML' => true,
+                    ));
+
+                    $response['status'] = 'error';
+                    $response['message'] = $adminMessage->Show();
+                }
 
 			break;
 
@@ -334,6 +334,7 @@ if ($requestAction)
 			'MESSAGE' => $exception->getMessage()
 		));
 
+
 		$response['status'] = 'error';
 		$response['message'] = $adminMessage->Show();
 
@@ -365,24 +366,32 @@ if ($requestAction)
 		$response['message'] = $adminMessage->Show();
 	}
 	/** @noinspection PhpElementIsNotAvailableInCurrentPhpVersionInspection */
-	catch (\Throwable $exception)
-	{
-		$adminMessage = new CAdminMessage(array(
-			'TYPE' => 'ERROR',
-			'MESSAGE' => Market\Config::getLang('ADMIN_SETUP_RUN_FATAL_EXCEPTION'),
-			'DETAILS' =>
-				$exception->getMessage()
-				. '<br />'
-				. sprintf(
-					'<textarea cols="90" rows="8">%s</textarea>',
-					$exception->getTraceAsString()
-				),
-			'HTML' => true,
-		));
+    catch (\Throwable $exception) {
+        if ($USER->IsAdmin()) {
+            $adminMessage = new CAdminMessage([
+                'TYPE' => 'ERROR',
+                'MESSAGE' => Market\Config::getLang('ADMIN_SETUP_RUN_FATAL_EXCEPTION'),
+                'DETAILS' =>
+                    $exception->getMessage() .
+                    '<br>' .
+                    sprintf(
+                        '<textarea cols="90" rows="8" readonly>%s</textarea>',
+                        $exception->getTraceAsString()
+                    ),
+                'HTML' => true,
+            ]);
+        } else {
+            $adminMessage = new CAdminMessage([
+                'TYPE' => 'ERROR',
+                'MESSAGE' => Market\Config::getLang('ADMIN_SETUP_RUN_FATAL_EXCEPTION'),
+                'DETAILS' => $exception->getMessage(),
+                'HTML' => true,
+            ]);
+        }
 
-		$response['status'] = 'error';
-		$response['message'] = $adminMessage->Show();
-	}
+        $response['status'] = 'error';
+        $response['message'] = $adminMessage->Show();
+    }
 
 	if ($request->isAjaxRequest())
 	{
@@ -403,138 +412,136 @@ if (!$USER->IsAuthorized())
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_admin_after.php';
 
-if (!Market\Ui\Access::isProcessExportAllowed())
-{
-	\CAdminMessage::ShowMessage([
-		'TYPE' => 'ERROR',
-		'MESSAGE' => Loc::getMessage('YANDEX_MARKET_ACCESS_DENIED')
-	]);
-}
+try {
+    if (!Market\Ui\Access::isProcessExportAllowed()) {
+        throw new Main\AccessDeniedException(Market\Config::getLang('READ_ACCESS_DENIED'));
+    }
 
-// load form data
+    // load form data
+    $requestSetup = (int)$request->get('id');
+    $setupList = Market\Export\Setup\Table::getList([
+        'select' => [ 'ID', 'NAME' ]
+    ])->fetchAll();
 
-$requestSetup = (int)$request->get('id');
-$setupList = Market\Export\Setup\Table::getList([
-	'select' => [ 'ID', 'NAME' ]
-])->fetchAll();
+    if (empty($setupList))
+    {
+        \CAdminMessage::ShowMessage([
+            'TYPE' => 'ERROR',
+            'MESSAGE' => Market\Config::getLang('ADMIN_SETUP_RUN_SETUP_LIST_EMPTY')
+        ]);
 
-if (empty($setupList))
-{
-	\CAdminMessage::ShowMessage([
-		'TYPE' => 'ERROR',
-		'MESSAGE' => Market\Config::getLang('ADMIN_SETUP_RUN_SETUP_LIST_EMPTY')
-	]);
+        return;
+    }
 
-	return;
-}
+    // form display
 
-// form display
+    $APPLICATION->SetTitle(Market\Config::getLang('ADMIN_SETUP_RUN_TITLE'));
 
-$APPLICATION->SetTitle(Market\Config::getLang('ADMIN_SETUP_RUN_TITLE'));
+    Market\Ui\Library::load('jquery');
 
-Market\Ui\Library::load('jquery');
+    Market\Ui\Assets::loadPlugin('base', 'css');
 
-Market\Ui\Assets::loadPlugin('base', 'css');
+    Market\Ui\Assets::loadPluginCore();
+    Market\Ui\Assets::loadFieldsCore();
+    Market\Ui\Assets::loadPlugins([
+        'Ui.Admin.ExportForm',
+        'Ui.Input.CopyClipboard',
+    ]);
 
-Market\Ui\Assets::loadPluginCore();
-Market\Ui\Assets::loadFieldsCore();
-Market\Ui\Assets::loadPlugins([
-	'Ui.Admin.ExportForm',
-	'Ui.Input.CopyClipboard',
-]);
+    Market\Metrika::reachGoal('generate_YML');
 
-Market\Metrika::reachGoal('generate_YML');
+    $tabs = [
+        [ 'DIV' => 'common', 'TAB' => Market\Config::getLang('ADMIN_SETUP_RUN_TAB_COMMON') ]
+    ];
 
-$tabs = [
-	[ 'DIV' => 'common', 'TAB' => Market\Config::getLang('ADMIN_SETUP_RUN_TAB_COMMON') ]
-];
+    $tabControl = new CAdminTabControl('YANDEX_MARKET_ADMIN_SETUP_RUN', $tabs, true, true);
+    $formQuery = [
+        'lang' => LANGUAGE_ID,
+    ];
 
-$tabControl = new CAdminTabControl('YANDEX_MARKET_ADMIN_SETUP_RUN', $tabs, true, true);
-$formQuery = [
-	'lang' => LANGUAGE_ID,
-];
+    $formUrl = $APPLICATION->GetCurPage() . '?' . http_build_query($formQuery);
 
-$formUrl = $APPLICATION->GetCurPage() . '?' . http_build_query($formQuery);
+    ?>
+    <form class="js-plugin" action="<?= $formUrl ?>" method="post" data-plugin="Ui.Admin.ExportForm">
+        <div class="js-export-form__message">
+            <?= $actionMessage ?>
+        </div>
+        <div class="b-admin-text-message is--hidden js-export-form__timer-holder">
+            <?= Market\Config::getLang('ADMIN_SETUP_RUN_TIMER_LABEL') ?>:
+            <span class="js-export-form__timer">00:00</span>
+        </div>
+        <?php
+        $tabControl->Begin();
 
-?>
-<form class="js-plugin" action="<?= $formUrl ?>" method="post" data-plugin="Ui.Admin.ExportForm">
-	<div class="js-export-form__message">
-		<?= $actionMessage ?>
-	</div>
-	<div class="b-admin-text-message is--hidden js-export-form__timer-holder">
-		<?= Market\Config::getLang('ADMIN_SETUP_RUN_TIMER_LABEL') ?>:
-		<span class="js-export-form__timer">00:00</span>
-	</div>
-	<?php
-	$tabControl->Begin();
+        echo bitrix_sessid_post();
 
-	echo bitrix_sessid_post();
+        // common tab
 
-	// common tab
+        $tabControl->BeginNextTab([ 'showTitle' => false ]);
 
-	$tabControl->BeginNextTab([ 'showTitle' => false ]);
-
-	?>
-	<tr>
-		<td width="40%" align="right"><?= Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_SETUP_ID') ?></td>
-		<td width="60%">
-			<select name="SETUP_ID">
-				<?php
-				foreach ($setupList as $setup)
-				{
-					?>
-					<option value="<?= $setup['ID'] ?>" <?= (int)$setup['ID'] === $requestSetup ? 'selected' : '' ?>>[<?= $setup['ID'] ?>] <?= Market\Utils::htmlEscape($setup['NAME']) ?></option>
-					<?php
-				}
-				?>
-			</select>
-		</td>
-	</tr>
-	<tr>
-		<td width="40%" align="right">
+        ?>
+        <tr>
+            <td width="40%" align="right"><?= Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_SETUP_ID') ?></td>
+            <td width="60%">
+                <select name="SETUP_ID">
+                    <?php
+                    foreach ($setupList as $setup)
+                    {
+                        ?>
+                        <option value="<?= $setup['ID'] ?>" <?= (int)$setup['ID'] === $requestSetup ? 'selected' : '' ?>>[<?= $setup['ID'] ?>] <?= Market\Utils::htmlEscape($setup['NAME']) ?></option>
+                        <?php
+                    }
+                    ?>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td width="40%" align="right">
 			<span class="b-icon icon--question indent--right b-tag-tooltip--holder">
 				<span class="b-tag-tooltip--content"><?= Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_TIME_LIMIT_HELP') ?></span>
 			</span><?php
-			echo Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_TIME_LIMIT')
-			?>
-		</td>
-		<td>
-			<input type="text" name="TIME_LIMIT" value="<?= Market\Export\Run\Admin::getTimeLimit() ?>" size="2" />
-			<?= Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_TIME_LIMIT_UNIT') ?><?php
-			?><?= Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_TIME_LIMIT_SLEEP') ?>
-			<input type="text" name="TIME_SLEEP" value="<?= Market\Export\Run\Admin::getTimeSleep() ?>" size="2" />
-			<?= Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_TIME_LIMIT_UNIT') ?>
-		</td>
-	</tr>
-	<?php
+                echo Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_TIME_LIMIT')
+                ?>
+            </td>
+            <td>
+                <input type="text" name="TIME_LIMIT" value="<?= Market\Export\Run\Admin::getTimeLimit() ?>" size="2" />
+                <?= Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_TIME_LIMIT_UNIT') ?><?php
+                ?><?= Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_TIME_LIMIT_SLEEP') ?>
+                <input type="text" name="TIME_SLEEP" value="<?= Market\Export\Run\Admin::getTimeSleep() ?>" size="2" />
+                <?= Market\Config::getLang('ADMIN_SETUP_RUN_FIELD_TIME_LIMIT_UNIT') ?>
+            </td>
+        </tr>
+        <?php
 
-	// buttons
+        // buttons
 
-	$tabControl->Buttons();
+        $tabControl->Buttons();
 
-	?>
-	<input
-		type="button"
-		class="adm-btn adm-btn-save js-export-form__run-button"
-		value="<?= Market\Config::getLang('ADMIN_SETUP_RUN_BUTTON_START') ?>"
-		<?= !Market\Ui\Access::isProcessExportAllowed() ? 'disabled' : '' ?>
-	/>
-	<input type="button" class="adm-btn js-export-form__stop-button" value="<?= Market\Config::getLang('ADMIN_SETUP_RUN_BUTTON_STOP') ?>" disabled />
-	<?php
-	$tabControl->End();
-	?>
-</form>
-<?php
-$jsLang = [
-	'YANDEX_MARKET_INPUT_COPY_CLIPBOARD_SUCCESS' => Market\Config::getLang('ADMIN_SETUP_RUN_CLIPBOARD_SUCCESS'),
-	'YANDEX_MARKET_INPUT_COPY_CLIPBOARD_FAIL' => Market\Config::getLang('ADMIN_SETUP_RUN_CLIPBOARD_FAIL'),
-	'YANDEX_MARKET_EXPORT_FORM_QUERY_ERROR_TITLE' => Market\Config::getLang('ADMIN_SETUP_RUN_QUERY_ERROR_TITLE'),
-	'YANDEX_MARKET_EXPORT_FORM_QUERY_ERROR_TEXT' => Market\Config::getLang('ADMIN_SETUP_RUN_QUERY_ERROR_TEXT'),
-];
-?>
-<script>
-	BX.message(<?= Market\Utils::jsonEncode($jsLang, JSON_UNESCAPED_UNICODE) ?>);
-</script>
-<?php
+        ?>
+        <input
+                type="button"
+                class="adm-btn adm-btn-save js-export-form__run-button"
+                value="<?= Market\Config::getLang('ADMIN_SETUP_RUN_BUTTON_START') ?>"
+            <?= !Market\Ui\Access::isProcessExportAllowed() ? 'disabled' : '' ?>
+        />
+        <input type="button" class="adm-btn js-export-form__stop-button" value="<?= Market\Config::getLang('ADMIN_SETUP_RUN_BUTTON_STOP') ?>" disabled />
+        <?php
+        $tabControl->End();
+        ?>
+    </form>
+    <?php
+    $jsLang = [
+        'YANDEX_MARKET_INPUT_COPY_CLIPBOARD_SUCCESS' => Market\Config::getLang('ADMIN_SETUP_RUN_CLIPBOARD_SUCCESS'),
+        'YANDEX_MARKET_INPUT_COPY_CLIPBOARD_FAIL' => Market\Config::getLang('ADMIN_SETUP_RUN_CLIPBOARD_FAIL'),
+        'YANDEX_MARKET_EXPORT_FORM_QUERY_ERROR_TITLE' => Market\Config::getLang('ADMIN_SETUP_RUN_QUERY_ERROR_TITLE'),
+        'YANDEX_MARKET_EXPORT_FORM_QUERY_ERROR_TEXT' => Market\Config::getLang('ADMIN_SETUP_RUN_QUERY_ERROR_TEXT'),
+    ];
+    ?>
+    <script>
+        BX.message(<?= Market\Utils::jsonEncode($jsLang, JSON_UNESCAPED_UNICODE) ?>);
+    </script>
+<?php } catch (Main\AccessDeniedException $exception) {
+    $APPLICATION->AuthForm('');
+}
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/epilog_admin.php';

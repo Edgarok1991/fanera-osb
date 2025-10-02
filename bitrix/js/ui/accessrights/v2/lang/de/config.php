@@ -1,5 +1,4 @@
 <?php
-$MESS["JS_UI_ACCESSRIGHTS_V2_ACCESS"] = "Zugriff";
 $MESS["JS_UI_ACCESSRIGHTS_V2_ACTIONS"] = "Aktionen";
 $MESS["JS_UI_ACCESSRIGHTS_V2_ADD"] = "Hinzufügen";
 $MESS["JS_UI_ACCESSRIGHTS_V2_ALL_ACCEPTED"] = "Alle";
@@ -13,6 +12,8 @@ $MESS["JS_UI_ACCESSRIGHTS_V2_COPIED_ROLE_NAME"] = "Kopie von #ORIGINAL#";
 $MESS["JS_UI_ACCESSRIGHTS_V2_COPY"] = "Kopieren";
 $MESS["JS_UI_ACCESSRIGHTS_V2_COPY_ROLE"] = "Rolle kopieren";
 $MESS["JS_UI_ACCESSRIGHTS_V2_COPY_ROLE_SUBTITLE"] = "Erstellt eine neue Rolle, die eine genaue Kopie von dieser Rolle ist.";
+$MESS["JS_UI_ACCESSRIGHTS_V2_DELETE_ROW"] = "Löschen";
+$MESS["JS_UI_ACCESSRIGHTS_V2_DELETE_ROW_SUBTITLE"] = "Diese Aktion wird mit allen verknüpften Zugriffsrechten gelöscht.";
 $MESS["JS_UI_ACCESSRIGHTS_V2_EXPAND_ALL_SECTIONS"] = "Alle Bereiche maximieren";
 $MESS["JS_UI_ACCESSRIGHTS_V2_HAS_SELECTED_ITEMS"] = "#FIRST_ITEM_NAME# und noch #COUNT_REST_ITEMS#";
 $MESS["JS_UI_ACCESSRIGHTS_V2_MODIFIED_CANCEL_NO_CANCEL"] = "Nein";

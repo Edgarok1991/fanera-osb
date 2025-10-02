@@ -1,5 +1,4 @@
 <?php
-$MESS["IM_NAVIGATION_ACTIVE_CALL_CONFIRM"] = "Möchten Sie die Seite wirklich schließen? Ihre Verbindung mit dem Anruf wird getrennt, wenn Sie die Seite schließen.";
 $MESS["IM_NAVIGATION_CALLS_V2"] = "Telefonie";
 $MESS["IM_NAVIGATION_CHANNELS"] = "Kanäle";
 $MESS["IM_NAVIGATION_CHATS"] = "Chats";

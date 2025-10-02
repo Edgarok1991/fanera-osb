@@ -1,5 +1,8 @@
 <?php
 $MESS["SN_COLLAB_ACCESS_RIGHTS"] = "Autorisations d'accès";
+$MESS["SN_COLLAB_ACCESS_RIGHTS_ALLOW_GUESTS_INVITATION_LABEL"] = "Autoriser l'invitation d'utilisateurs à cette collab :";
+$MESS["SN_COLLAB_ACCESS_RIGHTS_ALLOW_GUESTS_INVITATION_LABEL_HINT_DISABLED"] = "Votre administrateur Bitrix24 a désactivé les invitations à cette collab.";
+$MESS["SN_COLLAB_ACCESS_RIGHTS_ALLOW_GUESTS_INVITATION_LABEL_HINT_ENABLED"] = "Les membres de la collab peuvent inviter des utilisateurs.";
 $MESS["SN_COLLAB_ACCESS_RIGHTS_BUTTON_CANCEL"] = "Annuler";
 $MESS["SN_COLLAB_ACCESS_RIGHTS_BUTTON_SAVE"] = "Enregistrer";
 $MESS["SN_COLLAB_ACCESS_RIGHTS_CHAT_LABEL"] = "Utilisateurs autorisés à publier des messages :";

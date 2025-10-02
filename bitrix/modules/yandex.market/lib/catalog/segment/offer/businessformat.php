@@ -27,7 +27,6 @@ class BusinessFormat implements Param\Format
                 new Xml\Tag\Category(),
                 new Xml\Tag\Picture([ 'name' => 'pictures', 'multiple' => true, 'value_type' => new Type\FileType(), 'preselect' => true ]),
                 new Xml\Tag\Base([ 'name' => 'videos', 'multiple' => true, 'max_count' => 6, 'value_type' => new Type\FileType() ]),
-                new Xml\Tag\Base([ 'name' => 'firstVideoAsCover', 'value_type' => new Type\BooleanType() ]),
                 new Xml\Tag\Base([
                     'name' => 'manuals',
                     'multiple' => true,

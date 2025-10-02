@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["SECURITY_OTP_MANDATORY_AUTH_APP_EXECUTE"] = "Uruchom aplikację";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_APP_EXECUTE2"] = "i kliknij przycisk <strong>Konfiguruj</strong>";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_APP_EXECUTE_TMP"] = "i kliknij przycisk nowe konto";
@@ -11,4 +11,4 @@ $MESS["SECURITY_OTP_MANDATORY_AUTH_ENTER_CODE_PL1"] = "Pierwszy kod";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_ENTER_CODE_PL2"] = "Drugi kod";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_ERROR_TITLE"] = "Nie można zapisać, ponieważ wystąpił błąd.";
 $MESS["SECURITY_OTP_MANDATORY_AUTH_INPUT_METHODS_SEPARATOR"] = "lub";
-?>
+$MESS["SECURITY_OTP_MANDATORY_AUTH_MOBILE_MSGVER_1"] = "Pobierz aplikację Bitrix OTP";

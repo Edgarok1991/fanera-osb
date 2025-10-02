@@ -1,4 +1,4 @@
-<?
+<?php
 $MESS["FILEMAN_ACCESS"] = "Accès";
 $MESS["FILEMAN_FOLDER_ACCESS"] = "Droits d'accès";
 $MESS["FILEMAN_FOLDER_ACCESS_FOR_INHERIT"] = "Tous les groupes avec &quot;Inherit&quot; Hériter niveau d'accès";
@@ -24,6 +24,5 @@ $MESS["FILEMAN_TAB_ALT"] = "Propriétés du dossier";
 $MESS["FM_FOLDER_ACCESS_DENIED"] = "Fermé";
 $MESS["FM_FOLDER_ACCESS_FULL"] = "Accès administratif complet";
 $MESS["FM_FOLDER_ACCESS_READ"] = "Lecture";
-$MESS["FM_FOLDER_ACCESS_WORKFLOW"] = "Flux de documents";
+$MESS["FM_FOLDER_ACCESS_WORKFLOW"] = "Processus d'entreprise";
 $MESS["FM_FOLDER_ACCESS_WRITE"] = "Écrire";
-?>

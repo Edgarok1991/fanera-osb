@@ -2,6 +2,10 @@
 $MESS["BIZPROC_RENDERED_RESULT_NO_RIGHTS_TOOLTIP"] = "Aby wyświetlić rezultaty workflowu, skontaktuj się z przełożonym lub administratorem Bitrix24.";
 $MESS["BIZPROC_RENDERED_RESULT_NO_RIGHTS_VIEW"] = "Niewystarczające uprawnienia do wyświetlenia rezultatu.";
 $MESS["BIZPROC_RENDERED_RESULT_VALUE"] = "Rezultat workflowu:";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_CONTROL"] = "Zarządzaj workflowami z dowolnego miejsca";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_DO_PROCESS"] = "Pracuj na urządzeniu przenośnym";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_REACT"] = "Reaguj na komentarze";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_TITLE"] = "Zarządzaj workflowami w aplikacji mobilnej";
 $MESS["BIZPROC_USER_PROCESSES_TEMPLATE_COUNTERS_COMMENT"] = "Komentarze";
 $MESS["BIZPROC_USER_PROCESSES_TEMPLATE_COUNTERS_LABEL"] = "Zadania:";
 $MESS["BIZPROC_USER_PROCESSES_TEMPLATE_COUNTERS_TASK"] = "Oczekujące";

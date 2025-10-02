@@ -525,7 +525,7 @@ class CAssocData extends CCSVData
 					if (
 						HasScriptExtension($fileValue)
 						|| IsFileUnsafe($fileValue)
-						|| IsConfigFile($fileValue)
+						|| (function_exists('IsConfigFile') && IsConfigFile($fileValue))
 						|| IsPHP($fileValue)
 					)
 					{

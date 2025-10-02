@@ -39,7 +39,7 @@ $MESS["EC_MESS_VIEW_OWN_CALENDAR"] = "Możesz zobaczyć inne wydarzenia w swoim 
 $MESS["EC_MESS_VIEW_OWN_CALENDAR_OUT"] = "Możesz zobaczyć inne wydarzenia oraz spotkania w swoim osobistym kalendarzu: #LINK#";
 $MESS["EC_NOTIFY_ATTENDEES_CHANGED"] = "W wydarzeniu \"#TITLE#\", w którym bierzesz udział, zmienili się goście, data wydarzenia: #ACTIVE_FROM#";
 $MESS["EC_NOTIFY_CANCEL_BOOKING_ALL"] = "Anulowano rezerwację sali konferencyjnej na wszystkie wydarzenia „[url=#LINK#]#EVENT#[/url]” zaplanowane na [B]#FREQUENCY#, #FROM_TIME#[/B].";
-$MESS["EC_NOTIFY_CANCEL_BOOKING_ENDING"] = "Za pomocą funkcji wideorozmów Bitrix24 można wybrać wolną salę konferencyjną lub skonfigurować wydarzenie online.";
+$MESS["EC_NOTIFY_CANCEL_BOOKING_ENDING"] = "Za pomocą funkcji połączeń wideo Bitrix24 można wybrać wolną salę konferencyjną lub skonfigurować wydarzenie online.";
 $MESS["EC_NOTIFY_CANCEL_BOOKING_NEXT"] = "Anulowano rezerwację sali konferencyjnej na wydarzenia „[url=#LINK#]#EVENT#[/url]” zaplanowane na [B]#FREQUENCY#, #FROM_TIME#[/B].";
 $MESS["EC_NOTIFY_CANCEL_BOOKING_THIS"] = "Anulowano rezerwację sali konferencyjnej na wydarzenie „[url=#LINK#]#EVENT#[/url]” zaplanowane na [B]#FROM#[/B].";
 $MESS["EC_NOTIFY_CANCEL_BOOKING_TIME"] = "o #FROM_TIME#";

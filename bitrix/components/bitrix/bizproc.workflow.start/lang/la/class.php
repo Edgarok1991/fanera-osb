@@ -1,4 +1,6 @@
 <?php
+$MESS["BIZPROC_CMP_WORKFLOW_START_CONSTANTS_ACCESS_DENIED"] = "Solo los administradores pueden editar las constantes.";
+$MESS["BIZPROC_CMP_WORKFLOW_START_CONSTANTS_NOT_FOUND"] = "Esta plantilla de flujo de trabajo no tiene constantes.";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TEMPLATE_NOT_FOUND"] = "El flujo de trabajo no está disponible. Tal vez fue eliminado o el inicio manual está desactivado.";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TEMPLATE_NO_PERMISSIONS"] = "Permisos insuficientes para iniciar el flujo de trabajo. Póngase en contacto con su supervisor o administrador de Bitrix24.";
 $MESS["BPABS_EMPTY_DOC_ID"] = "No se especificó el ID del documento, por lo cual no se puede crear el flujo de trabajo.";

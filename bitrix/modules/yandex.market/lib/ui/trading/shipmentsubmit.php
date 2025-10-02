@@ -540,6 +540,15 @@ class ShipmentSubmit extends Market\Ui\Reference\Page
 				{
 					$value = Market\Data\Trading\Uin::formatMarkingCode($value);
 				}
+                else if ($type === Market\Data\Trading\MarkingRegistry::COUNTRY_CODE)
+                {
+                    $key = Market\Data\Trading\CountryCode::formatMarkingCode($key);
+
+                    if (!Market\Data\Trading\CountryCode::isValidCountryCode($value))
+                    {
+                        $value = null;
+                    }
+                }
 
 				$result[$index][$key] = $value;
 			}

@@ -1,4 +1,6 @@
 <?php
+$MESS["BIZPROC_CMP_WORKFLOW_START_CONSTANTS_ACCESS_DENIED"] = "Seuls les administrateurs peuvent éditer les constantes.";
+$MESS["BIZPROC_CMP_WORKFLOW_START_CONSTANTS_NOT_FOUND"] = "Ce modèle de processus d'entreprise ne contient pas de constantes.";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TEMPLATE_NOT_FOUND"] = "Le processus d'entreprise n'est pas disponible. Il a peut-être été supprimé ou le lancement manuel est désactivé.";
 $MESS["BIZPROC_CMP_WORKFLOW_START_TEMPLATE_NO_PERMISSIONS"] = "Autorisations insuffisantes pour démarrer le processus d'entreprise. Veuillez contacter votre superviseur ou administrateur Bitrix24.";
 $MESS["BPABS_EMPTY_DOC_ID"] = "Aucun ID d'élément spécifié pour lequel le processus d'entreprise doit être créé.";

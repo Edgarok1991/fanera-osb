@@ -1,5 +1,5 @@
 <?php
-$MESS["IM_TEXTAREA_AUDIO_INPUT_ERROR"] = "Spracherkennung fehlgeschlagen. Versuchen Sie es bitte später erneut.";
+$MESS["IM_TEXTAREA_AUTO_DELETE_TITLE"] = "Alte Nachrichten werden in diesem Chat automatisch gelöscht";
 $MESS["IM_TEXTAREA_CREATE_AI_IMAGE_SUBTITLE"] = "AI wird ein Bild entsprechend Ihrer Beschreibung erstellen. ";
 $MESS["IM_TEXTAREA_CREATE_AI_IMAGE_TITLE"] = "Bild erstellen";
 $MESS["IM_TEXTAREA_CREATE_AI_TEXT_SUBTITLE"] = "AI wird einen Text entsprechend Ihrer Beschreibung erstellen oder ihn verbessern.";
@@ -63,11 +63,10 @@ $MESS["IM_TEXTAREA_SELECT_MEETING"] = "Termin oder Besprechung";
 $MESS["IM_TEXTAREA_SELECT_TASK"] = "Aufgabe";
 $MESS["IM_TEXTAREA_SELECT_VOTE"] = "Umfrage";
 $MESS["IM_TEXTAREA_SMILE_SELECTOR_SMILES_TAB"] = "Smileys";
-$MESS["IM_TEXTAREA_UNKNOWN_ERROR"] = "Aktion kann nicht ausgeführt werden. Versuchen Sie es später erneut.";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_BUTTON_CANCEL"] = "Abbrechen";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_BUTTON_SEND"] = "Senden";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_COMPUTED_TITLE"] = "Ausgewählt: #COUNT#";
-$MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_FILES_LIMIT_MESSAGE_10"] = "Sie können bis zu 10 Dateien auf einmal hochladen.";
+$MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_FILES_LIMIT_MESSAGE_100"] = "Sie können nicht mehr als 100 Dateien auf einmal senden.";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_FILE_UPLOAD_ERROR"] = "Datei kann nicht hochgeladen werden.";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_INPUT_PLACEHOLDER_2"] = "Text hinzufügen";
 $MESS["IM_TEXTAREA_UPLOAD_PREVIEW_POPUP_SEND_WITHOUT_COMPRESSION"] = "Bilder nicht komprimieren";

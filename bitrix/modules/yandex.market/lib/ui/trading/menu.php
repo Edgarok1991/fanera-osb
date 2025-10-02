@@ -12,7 +12,7 @@ class Menu
 
 	public static function stored()
 	{
-		$option = \CUserOptions::GetOption('yandex.market', self::OPTION_NAME, 'unknown');
+		$option = \CUserOptions::GetOption('yandex.market', self::OPTION_NAME, 'unknown', 0);
 
 		if ($option === 'unknown') { return []; }
 
@@ -25,7 +25,7 @@ class Menu
 
 	public static function store(array $items)
 	{
-		\CUserOptions::SetOption('yandex.market', self::OPTION_NAME, serialize($items));
+		\CUserOptions::SetOption('yandex.market', self::OPTION_NAME, serialize($items), true);
 	}
 
 	public static function extractBusinessId(Main\Request $request = null)

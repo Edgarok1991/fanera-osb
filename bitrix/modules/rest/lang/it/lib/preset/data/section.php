@@ -1,5 +1,6 @@
 <?php
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_AUTOMATE_CONTROL"] = "Crea automaticamente gli incarichi e assegnali ai dipendenti; invia rapporti alla direzione; pubblica rapporti nel Feed.";
+$MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_AUTOMATE_CONTROL_MSGVER_1"] = "Crea automaticamente gli incarichi e assegnali ai dipendenti; invia rapporti alla direzione; pubblica rapporti nel Feed.";
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_AUTOMATE_SALES"] = "Automatizza l'avanzamento dei lead e degli affari lungo il funnel di vendita e convalida i dati CRM.";
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_CHAT_BOT"] = "Crea chat bot per inviare notifiche e rapporti direttamente ai messenger dei dipendenti.";
 $MESS["REST_INTEGRATION_OPTION_SECTION_DESCRIPTION_CUSTOM"] = "Implementa i tuoi scenari di acquisizione ed elaborazione dati in Bitrix24";

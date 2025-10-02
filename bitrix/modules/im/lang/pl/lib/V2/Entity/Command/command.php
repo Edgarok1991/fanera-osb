@@ -14,6 +14,6 @@ $MESS["COMMAND_DEF_RENAME_PARAMS"] = "nowy tytuł";
 $MESS["COMMAND_DEF_RENAME_TITLE"] = "Edytuj tytuł czatu";
 $MESS["COMMAND_DEF_SPTS_TITLE"] = "Wyłącz śledzenie statusu \"online\"";
 $MESS["COMMAND_DEF_STTS_TITLE"] = "Uruchom śledzenie statusu \"online\"";
-$MESS["COMMAND_DEF_WD_TITLE"] = "Włącz tryb debugowania wideo rozmowy";
+$MESS["COMMAND_DEF_WD_TITLE"] = "Włącz tryb debugowania połączeń wideo";
 $MESS["COMMAND_IM_CATEGORY"] = "Komunikator";
 $MESS["COMMAND_SYSTEM_ANSWER"] = "Odpowiedz na komendę #COMMAND#";
