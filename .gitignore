@@ -13,6 +13,7 @@ desktop.ini
 /bitrix/php_interface/after_connect.php
 /bitrix/backup/*
 /upload/resize_cache/*
+/bitrix/stack_cache/*
 
 # Временные файлы
 *.tmp
