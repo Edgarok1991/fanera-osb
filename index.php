@@ -534,7 +534,7 @@ $APPLICATION->IncludeComponent(
 		"MAX_IMAGE_SIZE" => "0.5",
 		"DETAIL_BLOG_EMAIL_NOTIFY" => "Y",
 		"RESTART" => "N",
-		"USE_LANGUAGE_GUESS" => "Y",
+		"USE_LANGUAGE_GUESS" => "N",
 		"NO_WORD_LOGIC" => "Y",
 		"SECTIONS_SEARCH_COUNT" => "10",
 		"SHOW_SORT_RANK_BUTTON" => "N",
