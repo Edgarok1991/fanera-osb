@@ -11,6 +11,8 @@ desktop.ini
 /bitrix/cache/*
 /bitrix/managed_cache/*
 /bitrix/php_interface/after_connect.php
+/bitrix/backup/*
+/upload/resize_cache/*
 
 # Временные файлы
 *.tmp
