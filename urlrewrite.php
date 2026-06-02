@@ -104,7 +104,7 @@ $arUrlRewrite=array (
     'PATH' => '/company/news/index.php',
     'SORT' => 100,
   ),
-  31 => 
+  39 => 
   array (
     'CONDITION' => '#^/info/brands/#',
     'RULE' => '',
@@ -144,14 +144,6 @@ $arUrlRewrite=array (
     'PATH' => '/landings/index.php',
     'SORT' => 100,
   ),
-  34 => 
-  array (
-    'CONDITION' => '#^/articles/#',
-    'RULE' => '',
-    'ID' => 'bitrix:news',
-    'PATH' => '/articles/index.php',
-    'SORT' => 100,
-  ),
   36 => 
   array (
     'CONDITION' => '#^/personal/#',
@@ -166,6 +158,14 @@ $arUrlRewrite=array (
     'RULE' => '',
     'ID' => 'bitrix:news',
     'PATH' => '/contacts/page_contacts_3.php',
+    'SORT' => 100,
+  ),
+  41 => 
+  array (
+    'CONDITION' => '#^/articles/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news',
+    'PATH' => '/articles/index.php',
     'SORT' => 100,
   ),
   29 => 
@@ -208,7 +208,7 @@ $arUrlRewrite=array (
     'PATH' => '/sale/index.php',
     'SORT' => 100,
   ),
-  35 => 
+  42 => 
   array (
     'CONDITION' => '#^/#',
     'RULE' => '',

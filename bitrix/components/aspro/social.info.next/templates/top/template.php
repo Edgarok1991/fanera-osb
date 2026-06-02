@@ -21,7 +21,8 @@
 			!empty($arResult["SOCIAL_PINTEREST"]) ||
 			!empty($arResult["SOCIAL_SNAPCHAT"]) ||
 			!empty($arResult["SOCIAL_TIKTOK"]) ||
-			!empty($arResult["SOCIAL_LINKEDIN"])
+			!empty($arResult["SOCIAL_LINKEDIN"]) ||
+			!empty($arResult["SOCIAL_MAX"]) // Добавлено MAX
 		)
 	):?>
 		<div class="small_title"><?=$arParams["SOCIAL_TITLE"];?></div>
@@ -87,7 +88,7 @@
 		<?if(!empty($arResult['SOCIAL_MAIL'])):?>
 			<li class="mail">
 				<a href="<?=$arResult['SOCIAL_MAIL']?>" target="_blank" rel="nofollow" title="<?=GetMessage('TEMPL_SOCIAL_MAILRU')?>">
-					<?=GetMessage('TEMPL_SOCIAL_GOOGLEPLUS')?>
+					<?=GetMessage('TEMPL_SOCIAL_MAILRU')?> <!-- Исправлено: было GOOGLEPLUS -->
 				</a>
 			</li>
 		<?endif;?>
@@ -163,6 +164,15 @@
 				</a>
 			</li>
 		<?endif;?>
+		
+		<?if(!empty($arResult['SOCIAL_MAX'])): // Добавлен блок для MAX?>
+			<li class="max">
+				<a href="<?=$arResult['SOCIAL_MAX']?>" target="_blank" rel="nofollow" title="<?=GetMessage('TEMPL_SOCIAL_MAX')?>">
+					<?=GetMessage('TEMPL_SOCIAL_MAX')?>
+				</a>
+			</li>
+		<?endif;?>
+		
 	</ul>
 	<!-- /noindex -->
 </div>

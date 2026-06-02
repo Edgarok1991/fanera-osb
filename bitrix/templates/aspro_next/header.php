@@ -55,6 +55,7 @@ $bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
         clickmap:true,
         trackLinks:true,
         accurateTrackBounce:true,
+        webvisor:true,
    });
    ym(4901359, "init", {});
 </script>
@@ -75,7 +76,7 @@ $bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
                     <div class="top-msg__contents-valign">
                         <?/*<span class="top-msg__icon top-msg__icon_check"></span>*/?>
                         <div class="dflex">
-                            <div class="top-msg__contents-title">Разрешить использовать cookie на нашем сайте</div>
+                            <div class="top-msg__contents-title">Продолжая работу с сайтом, вы соглашаетесь с использованием файлов cookies в соответствии с <a href="https://fanera-osb.ru/include/licenses_detail.php">политикой конфиденциальности.</a> </div>
                             <div class="top-msg__contents-btn">
                                 <button class="btn">Да</button>
                             </div>

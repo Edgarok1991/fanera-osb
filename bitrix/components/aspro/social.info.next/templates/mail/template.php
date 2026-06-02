@@ -96,4 +96,11 @@
 			<img src="/bitrix/components/aspro/social.info.next/images/linkedin.png" alt="<?=GetMessage("LINKEDIN")?>" title="<?=GetMessage("LINKEDIN")?>" />
 		</a>
 	<?endif;?>
+	
+	<?if(!empty($arResult['SOCIAL_MAX'])): // Добавлен блок для MAX?>
+		<a href="<?=$arResult['SOCIAL_MAX']?>" target="_blank" class="mail_soc" style="display:inline-block;font-size:0px;padding:5px;" title="<?=GetMessage('MAX')?>">
+			<img src="/bitrix/components/aspro/social.info.next/images/max.png" alt="<?=GetMessage("MAX")?>" title="<?=GetMessage("MAX")?>" />
+		</a>
+	<?endif;?>
+	
 </div>

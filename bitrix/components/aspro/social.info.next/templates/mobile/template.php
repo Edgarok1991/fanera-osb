@@ -146,6 +146,16 @@
 				</a>
 			</li>
 		<?endif;?>
+		
+		<?if(!empty($arResult['SOCIAL_MAX'])): // Добавлен блок для MAX?>
+			<li class="max">
+				<a href="<?=$arResult['SOCIAL_MAX']?>" class="dark-color" target="_blank" rel="nofollow" title="<?=GetMessage('TEMPL_SOCIAL_MAX')?>">
+					<?=CNext::showIconSvg("max", SITE_TEMPLATE_PATH."/images/svg/social/Max.svg");?>
+					<?=GetMessage('TEMPL_SOCIAL_MAX')?>
+				</a>
+			</li>
+		<?endif;?>
+		
 	</ul>
 	<!-- /noindex -->
 </div>

@@ -5065,17 +5065,17 @@ $(document).ready(function(){
 			}else if($(this).data('rid')){
 				rid=$(this).data('rid');
 			}
-			if($(this).data("length")){
-				length=$(this).data("length");
+			if($(this).attr("data-length")){
+				length=$(this).attr("data-length");
 			}
-			if($(this).data("width")){
-				width=$(this).data("width");
+			if($(this).attr("data-width")){
+				width=$(this).attr("data-width");
 			}
-			if($(this).data("depth")){
-				depth=$(this).data("depth");
+			if($(this).attr("data-depth")){
+				depth=$(this).attr("data-depth");
 			}
-			if($(this).data("detail_quantity")){
-				detail_quantity=$(this).data("detail_quantity");
+			if($(this).attr("data-detail_quantity")){
+				detail_quantity=$(this).attr("data-detail_quantity");
 			}
 			fill_prop=fillBasketPropsExt(th, 'prop', th.data('bakset_div'));
 

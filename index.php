@@ -3,7 +3,7 @@ if (str_contains($APPLICATION->GetCurPage(true), 'filter') === false && str_cont
 	$APPLICATION->AddHeadString('<link href="https://fanera-osb.ru'. str_replace('index.php', '', $APPLICATION->GetCurPage(true)) . '" rel="canonical" />',true);
 }
 $APPLICATION->SetPageProperty("description", "Интернет магазин и официальный сайт дилера по продаже  фанеры и  OSB плит в России");
-$APPLICATION->SetPageProperty("title", "Продажа фанеры и плит OSB. Официальный сайт дилера.");
+$APPLICATION->SetPageProperty("title", "Продажа фанеры и OSB. Сайт официального дилера.");
 $APPLICATION->SetPageProperty("viewed_show", "Y");
 $APPLICATION->SetTitle("Оптово-розничный сайт по продаже строительных материалов");
 $APPLICATION->IncludeComponent(

@@ -1,5 +1,8 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+$APPLICATION->SetPageProperty("description", "Фанера разных типов, сортов, толщин и форматов. Доставка, самовывоз, распил.");
+$APPLICATION->SetPageProperty("keywords", "Большой ассортимент фанеры, ОСП и других строительных плит");
+$APPLICATION->SetPageProperty("title", "Полезная информация для покупателей");
 $APPLICATION->SetTitle("Справочная информация");
 ?><div class="inside_page_content">
 	<div>

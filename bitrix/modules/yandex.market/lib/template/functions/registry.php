@@ -19,6 +19,10 @@ class Registry
 	const FUNCTION_CEIL = 'ceil';
 	const FUNCTION_SPLIT = 'split';
 	const FUNCTION_REPLACE = 'replace';
+    const FUNCTION_LT = 'lt';
+    const FUNCTION_GT = 'gt';
+    const FUNCTION_LTE = 'lte';
+    const FUNCTION_GTE = 'gte';
 
 	protected static $typeMap;
 
@@ -38,6 +42,10 @@ class Registry
 			static::FUNCTION_CEIL,
 			static::FUNCTION_SPLIT,
 			static::FUNCTION_REPLACE,
+            static::FUNCTION_LT,
+            static::FUNCTION_GT,
+            static::FUNCTION_LTE,
+            static::FUNCTION_GTE
 		];
 	}
 

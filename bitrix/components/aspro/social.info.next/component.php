@@ -41,6 +41,11 @@ if(\Bitrix\Main\Loader::includeModule('aspro.next'))
 	$arResult['SOCIAL_SNAPCHAT'] = $arFrontParametrs['SOCIAL_SNAPCHAT'];
 	$arResult['SOCIAL_TIKTOK'] = $arFrontParametrs['SOCIAL_TIKTOK'];
 	$arResult['SOCIAL_LINKEDIN'] = $arFrontParametrs['SOCIAL_LINKEDIN'];
+	
+	// Добавлено для MAX с проверкой и значением по умолчанию
+	$arResult['SOCIAL_MAX'] = isset($arFrontParametrs['SOCIAL_MAX']) ? $arFrontParametrs['SOCIAL_MAX'] : "https://max.ru/u/f9LHodD0cOIsW5a_KbQH57pxw2NC658tkzxDht7ZVb8aezv2jZtPvaoDDkA";
+	// Если хотите всегда одну и ту же ссылку, используйте:
+	// $arResult['SOCIAL_MAX'] = "https://ваша-постоянная-ссылка-на-max.com";
 
 	if($this->StartResultCache(false, array(($arParams['CACHE_GROUPS'] === 'N'? false : $USER->GetGroups()), $arResult, $bUSER_HAVE_ACCESS, $arNavigation))){
 		$this->SetResultCacheKeys(array(
@@ -61,6 +66,7 @@ if(\Bitrix\Main\Loader::includeModule('aspro.next'))
 			'SOCIAL_TIKTOK',
 			'SOCIAL_PINTEREST',
 			'SOCIAL_SNAPCHAT',
+			'SOCIAL_MAX', // Добавлено для кеширования
 		));
 
 		$this->IncludeComponentTemplate();

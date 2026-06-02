@@ -6,6 +6,11 @@ use Bitrix\Main;
 use Yandex\Market;
 use Yandex\Market\Trading\Entity as TradingEntity;
 use Yandex\Market\Trading\Service as TradingService;
+use Yandex\Market\Logger\Trading\Logger as TradingLogger;
+use Yandex\Market\Glossary;
+use Yandex\Market\Logger\Level;
+use Yandex\Market\Logger\Trading\Audit;
+use Yandex\Market\Catalog;
 
 class Action extends TradingService\MarketplaceDbs\Action\SendDigital\Action
 {
@@ -18,6 +23,11 @@ class Action extends TradingService\MarketplaceDbs\Action\SendDigital\Action
 	/** @var TradingService\MarketplaceDbs\Provider */
 	protected $provider;
 
+    /**
+     * @var TradingLogger
+     */
+    private TradingLogger $tradingLogger;
+
 	protected function createRequest(array $data)
 	{
 		return new Request($data);
@@ -25,19 +35,22 @@ class Action extends TradingService\MarketplaceDbs\Action\SendDigital\Action
 
 	public function process()
 	{
-		try
-		{
-			if ($this->isOrderOutOfProcessing()) { return; }
+        try {
+            if ($this->isOrderOutOfProcessing()) {
+                return;
+            }
 
-			$orderId = $this->request->getOrderId();
-			$codes = $this->reserveCodes();
-			$items = $this->makeItems($codes);
+            $orderId = $this->request->getOrderId();
+            $codes = $this->reserveCodes();
+            $items = $this->makeItems($codes);
 
-			$this->sendDigitalGoods($orderId, $items);
-			$this->shipCodes($codes);
+            $this->logSentKeys($items);
 
-			$this->resolveOrderMarker(true);
-		}
+            $this->sendDigitalGoods($orderId, $items);
+            $this->shipCodes($codes);
+
+            $this->resolveOrderMarker(true);
+        }
 		catch (Main\SystemException $exception)
 		{
 			if (isset($codes)) { $this->failCodes($codes); }
@@ -53,6 +66,53 @@ class Action extends TradingService\MarketplaceDbs\Action\SendDigital\Action
 			throw $exception;
 		}
 	}
+
+    /**
+     * Логирует отправку ключей по каждому товару из $items.
+     * $items: массив с полями id_element, id_element_code.
+     */
+    protected function logSentKeys(array $items): void
+    {
+        $logger = $this->logger();
+        $message = self::getMessage('DG_SEND', ['#ORDER_ID#' => (string)$this->request->getOrderId()]);
+
+        foreach ($items as $item) {
+            if (!isset($item['id_element'])) {
+                continue;
+            }
+
+            $logger->log(
+                Level::INFO,
+                $message,
+                [
+                    'ENTITY_TYPE' => Catalog\Glossary::ENTITY_SKU,
+                    'ENTITY_ID' => (string)$item['id_element'],
+                    'AUDIT' => Audit::DG_SEND,
+                    'CODE' => isset($item['id_element_code']) ? (string)$item['id_element_code'] : '',
+                ]
+            );
+        }
+    }
+
+    protected function logger(): TradingLogger
+    {
+        $opts       = $this->provider->getOptions();
+        $setupId    = (int)$opts->getSetupId();
+        $businessId = (int)$opts->getBusinessId();
+        $campaignId = (int)$opts->getCampaignId();
+
+        $logger = new TradingLogger(Glossary::SERVICE_TRADING, $setupId);
+
+        if (method_exists($opts, 'getLogLevel')) {
+            $logger->setLevel($opts->getLogLevel());
+        }
+
+        if ($businessId > 0) { $logger->setContext('BUSINESS_ID', $businessId); }
+        if ($campaignId > 0) { $logger->setContext('CAMPAIGN_ID', $campaignId); }
+
+        $logger->allowBatch();
+        return $this->tradingLogger = $logger;
+    }
 
 	protected function isOrderOutOfProcessing()
 	{
@@ -79,6 +139,8 @@ class Action extends TradingService\MarketplaceDbs\Action\SendDigital\Action
 
 			$result[] = [
 				'id' => $basketMap[$code['BASKET_CODE']],
+                'id_element' => $code['IBLOCK_ELEMENT_ID'],
+                'id_element_code' => $code['ID'],
 				'code' => $code['CODE'],
 				'slip' => $code['SLIP'],
 				'activate_till' => $code['ACTIVATE_TILL'],

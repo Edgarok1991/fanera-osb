@@ -162,7 +162,7 @@
 <div itemscope itemtype="http://schema.org/Organization">
 	<div class="contacts contacts-page-map-inline  maxwidth-theme">
 		<div class="contacts-wrapper">
-			<div class="row">
+			<div id="rekv" class="row">
 				<?/*<div class="<?=($bUseFeedback ? 'col-md-4' : 'col-md-6')?>">
 					<?CNext::showContactAddr('Офис');?>
 				</div>*/?>

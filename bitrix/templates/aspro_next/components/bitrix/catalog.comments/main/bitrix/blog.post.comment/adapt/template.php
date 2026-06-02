@@ -243,7 +243,18 @@ else
 						<?
 					}
 					?>
-
+		<div class="form_footer">
+			<?$bShowLicenses = (isset($arParams["SHOW_LICENCE"]) ? $arParams["SHOW_LICENCE"] : COption::GetOptionString("aspro.next", "SHOW_LICENCE", "Y"));?>
+			<?if($bShowLicenses == "Y"):?>
+				<div class="licence_block filter label_block">
+					<input type='hidden' name='aspro_next_form_validate'/>
+					<input type="checkbox" id="licenses_popup" name="licenses_popup" <?=(COption::GetOptionString("aspro.next", "LICENCE_CHECKED", "N") == "Y" ? "checked" : "");?> required value="Y">
+					<label for="licenses_popup">
+						<?$APPLICATION->IncludeFile(SITE_DIR."include/licenses_text.php", Array(), Array("MODE" => "html", "NAME" => "LICENSES")); ?>
+					</label>
+				</div>
+			<?endif;?>
+		</div>
 					<div class="blog-comment-buttons-wrapper">
 						<input tabindex="10" class="btn btn-default" value="<?=GetMessage("B_B_MS_SEND")?>" type="button" name="sub-post" id="post-button" onclick="submitComment()">
 					</div>

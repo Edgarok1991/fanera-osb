@@ -38,6 +38,7 @@ class Audit
 	const CATALOG_CARD = 'catalog_card';
 	const CATALOG_TERMS = 'catalog_terms';
 	const CATALOG_ARCHIVE = 'catalog_archive';
+    const DG_SEND = 'dg_send';
 
 	public static function getVariants()
 	{
@@ -68,6 +69,7 @@ class Audit
 				static::OUTGOING_REQUEST,
 				static::OUTGOING_RESPONSE,
 				static::PROCEDURE,
+                static::DG_SEND,
 			],
 			Glossary::SERVICE_SALES_BOOST => [
 				static::SALES_BOOST,

@@ -77,10 +77,10 @@
 						  ); ?>
 						  
 						  <div class="social-block rounded_block">
-							<? $APPLICATION->IncludeComponent(
-							  "aspro:social.info.next",
-							  ".default",
-							  array(
+							  <?/* $APPLICATION->IncludeComponent(
+								"aspro:social.info.next",
+							  	".default",
+						  		array(
 								"CACHE_TYPE" => "A",
 								"CACHE_TIME" => "3600000",
 								"CACHE_GROUPS" => "N",
@@ -88,10 +88,27 @@
 								"SOCIAL_TITLE" => GetMessage("SOCIAL_TITLE")
 							  ),
 							  false
-							); ?>
-						  </div>
+							   );*/?>
+						 </div>
+
+<div class="contacts-block">
+    <h3 class="contacts-title">Оставайтесь на связи</h3>
+    <div class="social-links">
+        <a href="http://t.me/aleksandrafaneraosb" class="social-link" target="_blank" rel="noopener">
+            <img src="https://fanera-osb.ru/bitrix/images/telegram.png" alt="Telegram" class="social-icon">
+        </a>
+       <!-- <a href="https://wa.me/+79257760408?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C.%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%81%D0%BB%D0%B5%D0%B4%D1%83%D1%8E%D1%89%D0%B8%D0%B9%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%3A" class="social-link" target="_blank" rel="noopener">
+            <img src="https://fanera-osb.ru/bitrix/images/whatsapp.png" alt="WhatsApp" class="social-icon">
+        </a> -->
+        <a href="https://max.ru/u/f9LHodD0cOIsW5a_KbQH57pxw2NC658tkzxDht7ZVb8aezv2jZtPvaoDDkA" class="social-link" target="_blank" rel="noopener">
+            <img src="https://fanera-osb.ru/bitrix/images/max.png" alt="MAX" class="social-icon">
+        </a>
+    </div>
+</div>
+
+
 						</div>
-						
+
 							<div class="col-lg-6 col-md-12 col-sm-6 offset-sm-2">
 							  <div class="info contacts_block_footer">
 									<? $APPLICATION->IncludeFile(
@@ -134,7 +151,7 @@
 				<br>
 				<div class="row p_con">
 					<p>Все права защищены и охраняются законом. Перепечатка материалов и использование фотографий допускается только с письменного разрешения владельцев сайта и при наличии активной ссылки на fanera-osb.ru. Информация на сайте, носит ознакомительный характер и ни при каких условиях не является публичной офертой, определяемой положениями Статьи 437 Гражданского кодекса РФ.</p>
-					<a href="https://fanera-osb.ru/include/licenses_detail.php">Политика конфиденциальности.</a>
+					Рег. номер оператора ПДн в реестре РКН 77-22-092204 <a href="https://fanera-osb.ru/contacts/#rekv">Реквизиты</a> <a href="https://fanera-osb.ru/include/licenses_detail.php">Политика конфиденциальности</a>
 					<br><dr>
 				<div class="copy-block">
 					<div class="copy">

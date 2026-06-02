@@ -223,6 +223,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				var getDataObj = this.getData(eventArgs.action, eventArgs.actionData);				
 				extraDeliveryButtons["9CError"] = "";
 				extraDeliveryButtons["12CError"] = "";
+				var hasValidationErrors = false;
 				if(getDataObj != undefined){
 					var i;
 					if(getDataObj.order.DELIVERY_EXTRA_SERVICES && getDataObj.order.DELIVERY_EXTRA_SERVICES[7]){//Fedot 2024-07-18 check object is defined to avoid errors
@@ -243,49 +244,57 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 								flag = true;
 							}
 						}else if(i == '9C'){							
-							if(getDataObj.order.DELIVERY_EXTRA_SERVICES[7][9].length > 0 && extraDeliveryButtons[i] != "Y"){								
-								extraDeliveryButtons[i] = "Y";
-							}else{								
-								extraDeliveryButtons[i] = "N";
-								if(getDataObj.order.DELIVERY_EXTRA_SERVICES[7][9].length == 0 && currentServiceV == "Y"){
+							 if(getDataObj.order.DELIVERY_EXTRA_SERVICES[7][9].length > 0){
+									// Поле заполнено - разрешить галочку
+									extraDeliveryButtons[i] = "Y";
+								} else if(currentServiceV == "Y") {
+									// Галочка поставлена, но поле пустое - оставить галочку, показать ошибку
+									extraDeliveryButtons[i] = "Y";
 									extraDeliveryButtons["9CError"] = "поле обязательно к заполнению";
+									flag = true;
+								} else {
+									// Галочка не поставлена - сбросить
+									extraDeliveryButtons[i] = "N";
+									getDataObj.order.DELIVERY_EXTRA_SERVICES[7][9] = '';
+									flag = true;
 								}
-								getDataObj.order.DELIVERY_EXTRA_SERVICES[7][9] = '';
-								extraDeliveryButtons[9] = '';
-								flag = true;
-							}								
 						}						
 						else if(i == '12C'){														
-							if(getDataObj.order.DELIVERY_EXTRA_SERVICES[7][12].length > 0 && extraDeliveryButtons[i] != "Y"){								
+							if(getDataObj.order.DELIVERY_EXTRA_SERVICES[7][12].length > 0){
+								// Поле заполнено - разрешить галочку
 								extraDeliveryButtons[i] = "Y";
-							}else{								
-								extraDeliveryButtons[i] = "N";
-								if(getDataObj.order.DELIVERY_EXTRA_SERVICES[7][12].length == 0 && currentServiceV == "Y"){
-									extraDeliveryButtons["12CError"] = "поле обязательно к заполнению";
-								}
-								getDataObj.order.DELIVERY_EXTRA_SERVICES[7][12] = '';
-								extraDeliveryButtons[12] = '';
+							} else if(currentServiceV == "Y") {
+								// Галочка поставлена, но поле пустое - оставить галочку, показать ошибку
+								extraDeliveryButtons[i] = "Y";
+								extraDeliveryButtons["12CError"] = "поле обязательно к заполнению";
 								flag = true;
-							}								
+							} else {
+								// Галочка не поставлена - сбросить
+								extraDeliveryButtons[i] = "N";
+								getDataObj.order.DELIVERY_EXTRA_SERVICES[7][12] = '';
+								flag = true;
+							}					
 						}
-						/* old
+
 						else{								
 							if(!flag){
 								extraDeliveryButtons[i] = currentServiceV;
 							}	
 						}
-						end of old*/		
+
 						// fedot 2025-08-20 модифицировано так как flag всегда !. Видимо имелось ввиду полвеока флага после if
+						/*
 							if(!flag){
 								extraDeliveryButtons[i] = currentServiceV;
 								getDataObj.order.DELIVERY_EXTRA_SERVICES[7][i] = currentServiceV;// добавлено Fedott
 							}					
 							// end of mod
+						*/
 					}
 					}
 				}
-				/*leann andrewb Loader service END*/
-				BX.ajax({
+				
+			BX.ajax({
 					method: 'POST',
 					dataType: 'json',
 					url: this.ajaxUrl,
@@ -421,6 +430,19 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					this.deliveryCachedInfo = [];
 
 				this.result = result.order;
+				    // Добавить описания для дополнительных услуг
+					if (this.result.DELIVERY) {
+						for (var deliveryId in this.result.DELIVERY) {
+							if (this.result.DELIVERY[deliveryId].EXTRA_SERVICES) {
+								var services = this.result.DELIVERY[deliveryId].EXTRA_SERVICES;
+								for (var i = 0; i < services.length; i++) {
+									if (services[i].id == 9 || services[i].id == 12) {
+										services[i].description = (services[i].description || '') + ' Введите значение в поле. Галочка выставится автоматически.';
+									}
+								}
+							}
+						}
+					}
 				this.prepareLocations(result.locations);
 				this.locationsInitialized = false;
 				this.maxWaitTimeExpired = false;

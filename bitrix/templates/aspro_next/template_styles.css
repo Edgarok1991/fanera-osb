@@ -29986,7 +29986,7 @@ display: block;
 }
 
 .top-msg__contents {
-	max-width: 1000px;
+	max-width: 1181px;
 	margin: 0 auto;
 	position: relative;
 	text-align: center;
@@ -30038,7 +30038,7 @@ display: block;
 }
 
 .top-msg__contents-title {
-	font-size: 22px;
+	font-size: 13px;
 	display: inline-block;
 	vertical-align: middle;
 	margin-left: -46px;

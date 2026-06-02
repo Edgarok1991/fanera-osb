@@ -15,6 +15,12 @@ $arComponentParameters = array(
 			"TYPE" => "STRING",
 			"DEFAULT" => ""
 		),
+		"SOCIAL_MAX" => array( // Добавлено поле для MAX
+			"PARENT" => "BASE",
+			"NAME" => GetMessage("SOCIAL_MAX"),
+			"TYPE" => "STRING",
+			"DEFAULT" => "",
+		),
 	),
 );
 ?>

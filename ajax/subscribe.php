@@ -19,6 +19,16 @@
 		</div>
 	</div>
 	<div class="form_footer">
+				<?$bShowLicenses = (isset($arParams["SHOW_LICENCE"]) ? $arParams["SHOW_LICENCE"] : COption::GetOptionString("aspro.next", "SHOW_LICENCE", "Y"));?>
+			<?if($bShowLicenses == "Y"):?>
+				<div class="licence_block filter label_block">
+					<input type='hidden' name='aspro_next_form_validate'/>
+					<input type="checkbox" id="licenses_popup" name="licenses_popup" <?=(COption::GetOptionString("aspro.next", "LICENCE_CHECKED", "N") == "Y" ? "checked" : "");?> required value="Y">
+					<label for="licenses_popup">
+						<?$APPLICATION->IncludeFile(SITE_DIR."include/licenses_text.php", Array(), Array("MODE" => "html", "NAME" => "LICENSES")); ?>
+					</label>
+				</div>
+			<?endif;?>
 		<input type="submit" class="btn btn-default" value="<?=\Bitrix\Main\Localization\Loc::getMessage('SUBSCRIBE_SEND');?>" name="web_form_submit">
 	</div>
 </form>

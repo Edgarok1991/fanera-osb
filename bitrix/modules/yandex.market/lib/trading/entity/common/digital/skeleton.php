@@ -64,8 +64,9 @@ abstract class Skeleton extends TradingReference\Digital
 			$new = $this->makeBasketItemCodes($order, $basketCode, $iblockElement, $quantity - count($exists));
 			$codes = array_merge($exists, $new);
 			$codes = $this->extendCodes($codes, [
+                'IBLOCK_ELEMENT_ID' => $iblockElement['ID'],
 				'SLIP' => $slip,
-				'ACTIVATE_TILL' => $activateTill,
+				'ACTIVATE_TILL' => $activateTill
 			]);
 
 			$this->testBasketItemCodes($order, $basketCode, $quantity, $codes);

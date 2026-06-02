@@ -142,7 +142,7 @@ function OnYandexAfterCalculatePriceHandler(&$a, $b, $c){
     $a += 20000;
   }  
   if($b["order"]["orderDeliveryFast"] == "true"){
-    $a *= 2;
+    $a *= 2.5;
   }
   if($b["order"]["orderDeliveryTime"] == "true"){
     $a *= 2;
@@ -223,6 +223,42 @@ function OnBeforeEventSendHandler(&$arFields, &$arTemplate){
       $arFields["EXTRA_SERVICE"] = "Дополнительная услуга: ".implode(" ", $EXTRA_SERVICE)."<br /><br />";
     }
   }          
+}
+
+use Bitrix\Main\Loader;
+use Bitrix\Sale\Delivery\Services\Manager;
+Loader::includeModule('sale');
+function getDeliveryExtraServices($deliveryId)
+{
+    // Получаем объект службы доставки
+    $deliveryService = Manager::getObjectById($deliveryId);
+    
+    if (!$deliveryService) {
+        return [];
+    }
+    
+    // Получаем дополнительные сервисы доставки
+    $extraServicesManager = $deliveryService->getExtraServices();
+    
+    if (!$extraServicesManager) {
+        return [];
+    }
+    
+    // Получаем массив дополнительных сервисов
+    $extraServices = $extraServicesManager->getItems();
+    
+    $result = [];
+    foreach ($extraServices as $extraService) {
+        $result[$extraService->getId()] = [
+            'id' => $extraService->getId(),
+            'code' => $extraService->getCode(),
+            'name' => $extraService->getName(),
+            'value' => $extraService->getValue(),
+            'price' => $extraService->getPrice()
+        ];
+    }
+    
+    return $result;
 }
 
 /*leann разбивка отгрузок по лимиту на вес товаров в одной отгрузке */
@@ -411,6 +447,33 @@ function addCustomTextToOrderComment(\Bitrix\Sale\Order $order)
 		// Отчищаем данные о информации из сессий
 		unset($_SESSION["local"]["raspil_info"]);
 		//$order->save();
+	}
+	
+	$text_additional = "";
+	// @var $shipmentCollection \Bitrix\Sale\ShipmentCollection
+	$shipmentCollection = $order->getShipmentCollection();
+	foreach ($shipmentCollection as $key=>$shipmentItem) {
+		if ($shipmentItem->isSystem()) { continue; }
+		$shipmentItemFieldValues = $shipmentItem->getFieldValues();
+		$shipmentExtraServices = $shipmentItem->getExtraServices();
+		$extraServicesCaptions = getDeliveryExtraServices($shipmentItemFieldValues["DELIVERY_ID"]);
+		if (!empty($shipmentExtraServices)) {
+			foreach ($shipmentExtraServices as $key => $value) {
+				if (!empty($value) && $value != "N") {
+					if ($value == "Y") {
+						$text_additional .= $extraServicesCaptions[$key]["name"]."\n";
+					} elseif (!empty($extraServicesCaptions[$key]["name"])) {
+						$text_additional .= $extraServicesCaptions[$key]["name"].": ".$value."\n";
+					} else {
+						$text_additional .= "Услуга с ключём ".$key.": ".$value."\n";
+					}
+				}
+			}
+		}
+	}
+	if (!empty($text_additional)) {
+		$text_additional = "Доп сервисы для ".$shipmentItemFieldValues["DELIVERY_NAME"]."(ID: ".$shipmentItemFieldValues["DELIVERY_ID"].")"."\n".$text_additional;
+		$order->setField('COMMENTS', $order->getField('COMMENTS').$text_additional);
 	}
 	
 	// Возвращаем успешный результат

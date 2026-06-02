@@ -20,10 +20,11 @@ class extraDeliveryLoaderClassFourHours extends \Bitrix\Sale\Delivery\ExtraServi
 		return "Доставка за 4ч";
 	}
 
+	// на сколько я понял это добавочная стоимость доставки
 	public function getCost()
 	{
 		if($this->value == "Y")			
-			$result = $this->priceDelivery;
+			$result = $this->priceDelivery * 1.5 ;
 		else
 			$result = 0;
 

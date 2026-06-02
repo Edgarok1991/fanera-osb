@@ -15,4 +15,5 @@ $MESS['PINTEREST'] = 'Pinterest';
 $MESS['SNAPCHAT'] = 'Snapchat';
 $MESS['ZEN'] = 'Яндекс.Дзен';
 $MESS['LINKEDIN'] = 'LinkedIn';
+$MESS['MAX'] = 'MAX'; // Добавлено для социальной сети MAX
 ?>

@@ -25,8 +25,7 @@ class PublishedReloader
             $offers = $this->offers($offerMappings->getOfferIds());
             $skuMap = array_column($offers, 'ELEMENT_ID', 'SKU');
             $offerCampaigns = $this->offerCampaigns($offers);
-            $conflictCategoryProducts = $this->resolveCategoryConflict($offers, $offerMappings);
-            list($assortment, $placement, $endpoints) = $this->compile($offerMappings, $skuMap, $offerCampaigns, $conflictCategoryProducts);
+            list($assortment, $placement, $endpoints) = $this->compile($offerMappings, $skuMap, $offerCampaigns);
 
             $this->writeAssortment($assortment);
             $this->writePlacement($placement);
@@ -77,40 +76,19 @@ class PublishedReloader
         $query = Storage\OfferTable::getList([
             'filter' => [
                 '=CATALOG_ID' => $this->processor->getSetup()->getId(),
-                '=SKU' => $skus,
+                '=BINARY_SKU' => $skus,
             ],
             'select' => [
                 'SKU',
-                'CATALOG_ID',
                 'ELEMENT_ID',
                 'STATUS',
-                'IBLOCK_NAME' => 'IBLOCK.NAME',
-                'IBLOCK_TYPE' => 'IBLOCK.IBLOCK_TYPE_ID',
-                'XML_ID' => 'PRODUCT.XML_ID',
-                'IBLOCK_ID' => 'PRODUCT.IBLOCK_ID',
-                'ASSORTMENT_CATEGORY_ID' => 'ASSORTMENT.CATEGORY_ID'
             ],
             'runtime' => [
-                new \Bitrix\Main\Entity\ReferenceField(
-                    'PRODUCT',
-                    '\Bitrix\Iblock\ElementTable',
-                    [
-                        "=this.ELEMENT_ID" => "ref.ID",
-                    ],
-                    [
-                        "join_type" => "inner"
-                    ]
-                ),
-                new \Bitrix\Main\Entity\ReferenceField(
-                    'IBLOCK',
-                    '\Bitrix\Iblock\IblockTable',
-                    [
-                        "=this.IBLOCK_ID" => "ref.ID",
-                    ],
-                    [
-                        "join_type" => "inner"
-                    ]
-                ),
+                new \Bitrix\Main\Entity\ExpressionField(
+                    'BINARY_SKU',
+                    'BINARY %s',
+                    ['SKU']
+                )
             ]
         ]);
 
@@ -155,7 +133,7 @@ class PublishedReloader
         return $result;
     }
 
-    private function compile(OfferMappings\OfferMappingCollection $offerMappings, array $skuMap, array $offerCampaigns, array $conflictCategoryProducts)
+    private function compile(OfferMappings\OfferMappingCollection $offerMappings, array $skuMap, array $offerCampaigns)
     {
         $assortment = [];
         $placement = [];
@@ -209,10 +187,6 @@ class PublishedReloader
                         ? Storage\PlacementTable::STATUS_ARCHIVED
                         : Storage\PlacementTable::STATUS_PUBLISHED,
                 ];
-            }
-
-            if (isset($conflictCategoryProducts[$catalogId][$sku])) {
-                continue;
             }
 
             $assortment[] = [
@@ -274,52 +248,6 @@ class PublishedReloader
         if (empty($endpoints)) { return; }
 
         Storage\QueueTable::addBatch($endpoints, true);
-    }
-
-    private function resolveCategoryConflict(array $offers, OfferMappings\OfferMappingCollection $offerMappings): array
-    {
-        $result = [];
-        if (!empty($offers)) {
-            $business = $this->processor->getSetup()->getBusiness();
-            foreach ($offers as $skuId => $skuInfo) {
-                $offerMapping = $offerMappings->getItemByOfferId($skuId);
-                $marketCategoryId = $offerMapping->getMapping()->getMarketCategoryId();
-                if ($skuInfo['ASSORTMENT_CATEGORY_ID'] != $marketCategoryId) {
-                    $categoryConflict[$skuInfo['IBLOCK_ID']][] = $skuInfo;
-                    $result[$skuInfo['CATALOG_ID']][$skuId] = $skuInfo;
-                }
-            }
-            if (!empty($categoryConflict)) {
-                foreach ($categoryConflict as $iblockId => $skuInfo) {
-                    $uri = new Main\Web\Uri('/bitrix/admin/iblock_element_admin.php');
-                    $uri->addParams([
-                        'IBLOCK_ID' => $iblockId,
-                        'type' => end($skuInfo)['IBLOCK_TYPE'],
-                        'apply_filter' => 'Y',
-                        'EXTERNAL_ID' => array_column($skuInfo, 'XML_ID')
-
-                    ]);
-                    \CAdminNotify::Add(
-                        [
-                            'MESSAGE' => static::getLang(
-                                'RUN_STEPS_DOWNLOADER_TEXT_NOTIFY_TEXT',
-                                [
-                                    '#BUSSINES_NAME#' => $business->getName(),
-                                    '#BUSSINES_ID#' => $business->getId(),
-                                    '#COUNT#' => count($categoryConflict),
-                                    '#LINK#' => $uri->getUri()
-                                ]
-                            ),
-                            'TAG' => \Yandex\Market\Config::getModuleName() . '_product_category_conflict_iblock_' . $iblockId,
-                            'MODULE_ID' => \Yandex\Market\Config::getModuleName(),
-                            'ENABLE_CLOSE' => 'Y',
-                        ]
-                    );
-                }
-            }
-        }
-
-        return $result;
     }
 }
 

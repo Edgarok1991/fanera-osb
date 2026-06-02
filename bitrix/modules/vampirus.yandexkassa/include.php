@@ -9,6 +9,7 @@ use \Bitrix\Main\Localization;
 use \Bitrix\Main\Config\Option;
 use \Bitrix\Main\Localization\Loc;
 use \VampiRUS\Yookassa\MeasureCodeToStringMapper;
+use \VampiRUS\Yookassa\Helper as YooKassaHelper;
 use \VampiRUS\Yookassa\Api as YooKassaApi;
 use \VampiRUS\Yookassa\OldApi as YandexKassaAPI;
 use \VampiRUS\Yookassa\Orm\PaymentTable;
@@ -38,11 +39,13 @@ class CVampiRUSYandexKassaPayment {
 	const VAT_10  = 3;
 	const VAT_18  = 4;
 	const VAT_20  = 4;
+	const VAT_22  = 11;
 	const VAT_105 = 9;
 	const VAT_107 = 10;
 	const VAT_110 = 5;
 	const VAT_118 = 6;
 	const VAT_120 = 6;
+	const VAT_122 = 12;
 	const VAT_7_B2B = -1;
 	const VAT_18_B2B  = -2;
 
@@ -142,6 +145,14 @@ class CVampiRUSYandexKassaPayment {
 						$taxId = self::VAT_120;
 					} else {
 						$taxId = self::VAT_20;
+					}
+
+				break;
+				case 22:
+					if(!$vatIncluded) {
+						$taxId = self::VAT_122;
+					} else {
+						$taxId = self::VAT_22;
 					}
 
 				break;
@@ -595,6 +606,11 @@ class CVampiRUSYandexKassaPayment {
 		if (!empty($params['YANDEX_CHECKOUT_SNO'])) {
 			$receipt['tax_system_code'] = $params['YANDEX_CHECKOUT_SNO'];
 		}
+
+		if (!empty($params['YANDEX_CHECKOUT_TIMEZONE']) && YooKassaHelper::receiptHasMarking($receipt)) {
+			$receipt['timezone'] = intval($params['YANDEX_CHECKOUT_TIMEZONE']);
+		}
+
 		$url = 'https://api.yookassa.ru/v3/receipts';
 		$headers                    = YooKassaApi::getHeaders($params);
 		$headers['Idempotence-Key'] = YooKassaApi::getIdempotenceKey();

@@ -45,9 +45,9 @@ return array (
       array (
         'className' => '\\Bitrix\\Main\\DB\\MysqliConnection',
         'host' => 'localhost',
-        'database' => 'sitemanager',
-        'login' => 'bitrix0',
-        'password' => '{L84r40-Uyi+9]fBDST-',
+        'database' => 'dbfanera-osb',
+        'login' => 'userfanera-osb',
+        'password' => 'dE@?vt&fbvHbDY]',
         'options' => 2.0,
       ),
     ),

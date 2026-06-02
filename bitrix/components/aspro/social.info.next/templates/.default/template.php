@@ -21,7 +21,8 @@
 			!empty($arResult["SOCIAL_PINTEREST"]) ||
 			!empty($arResult["SOCIAL_SNAPCHAT"]) ||
 			!empty($arResult["SOCIAL_TIKTOK"]) ||
-			!empty($arResult["SOCIAL_LINKEDIN"])
+			!empty($arResult["SOCIAL_LINKEDIN"]) ||
+			true // Всегда показываем заголовок, если есть MAX (или оставляем проверку)
 		)
 	):?>
 		<div class="small_title"><?=$arParams["SOCIAL_TITLE"];?></div>
@@ -163,6 +164,14 @@
 				</a>
 			</li>
 		<?endif;?>
+		
+		<!-- Блок для MAX - всегда отображается -->
+		<li class="max">
+			<a href="<?=$arResult['SOCIAL_MAX']?>" class="dark-color" target="_blank" rel="nofollow" title="<?=GetMessage('TEMPL_SOCIAL_MAX')?>">
+				<?=GetMessage('TEMPL_SOCIAL_MAX')?>
+			</a>
+		</li>
+		
 	</ul>
 	<!-- /noindex -->
 </div>

@@ -16,7 +16,7 @@ $aMenuLinks = Array(
 	),
 	Array(
 		"Условия доставки", 
-		"https://fanera-osb.ru/help/delivery/", 
+		"https://fanera-osb.ru/dostavka-i-oplata/", 
 		Array(), 
 		Array(), 
 		"" 

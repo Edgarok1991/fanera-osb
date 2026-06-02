@@ -50,6 +50,7 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 	const PAYMENT_METHOD_B2B            = 'b2b_sberbank';
 	const PAYMENT_METHOD_SBP            = 'sbp';
 	const PAYMENT_METHOD_SBER_LOAN      = 'sber_loan';
+	const PAYMENT_METHOD_SBER_BNPL      = 'sber_bnpl';
 	const PAYMENT_METHOD_ECERT          = 'e_certificate';
 
 	const URL = 'https://api.yookassa.ru/v3';
@@ -416,13 +417,14 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 			$vatCodes[$item['vat_code']] = 1;
 		}
 		if (count($vatCodes) != 1) {
-			throw new Exception("Unsupporded VAT", 1);
+			throw new \Exception("Unsupporded VAT", 1);
 		}
 		$vatXref = [
 			\CVampiRUSYandexKassaPayment::VAT_10     => 10,
 			\CVampiRUSYandexKassaPayment::VAT_20     => 20,
 			\CVampiRUSYandexKassaPayment::VAT_18_B2B => 18,
 			\CVampiRUSYandexKassaPayment::VAT_7_B2B  => 7,
+			\CVampiRUSYandexKassaPayment::VAT_22     => 22,
 		];
 		$vat                = key($vatCodes);
 		$fields['vat_data'] = [];
@@ -528,6 +530,7 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 			"customer"        => $customer,
 			"items"           => $this->getReceiptItems($payment, $paymentShouldPay, $forceFullPayment, $commitPayment),
 		];
+
 		if ($this->getBusinessValue($payment, 'BUYER_PERSON_INN')) {
 			$receipt["customer"]["inn"]       = $this->getBusinessValue($payment, 'BUYER_PERSON_INN');
 			$receipt["customer"]["full_name"] = $this->getBusinessValue($payment, 'BUYER_PERSON_NAME');
@@ -543,6 +546,8 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 					$productVat = \CVampiRUSYandexKassaPayment::VAT_110; break;
 				case \CVampiRUSYandexKassaPayment::VAT_20:
 					$productVat = \CVampiRUSYandexKassaPayment::VAT_120; break;
+				case \CVampiRUSYandexKassaPayment::VAT_22:
+					$productVat = \CVampiRUSYandexKassaPayment::VAT_122; break;
 				case \CVampiRUSYandexKassaPayment::VAT_5:
 					$productVat = \CVampiRUSYandexKassaPayment::VAT_105; break;
 				case \CVampiRUSYandexKassaPayment::VAT_7:
@@ -558,6 +563,8 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 					$productVat = \CVampiRUSYandexKassaPayment::VAT_5; break;
 				case \CVampiRUSYandexKassaPayment::VAT_107:
 					$productVat = \CVampiRUSYandexKassaPayment::VAT_7; break;
+				case \CVampiRUSYandexKassaPayment::VAT_122:
+					$productVat = \CVampiRUSYandexKassaPayment::VAT_22; break;
 			}
 		}
 		return $productVat;
@@ -595,7 +602,7 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 				}
 
 				if ($commonVat != $itemVat) {
-					return \CVampiRUSYandexKassaPayment::VAT_120;
+					return \CVampiRUSYandexKassaPayment::VAT_122;
 				}
 
 			}
@@ -610,6 +617,8 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 				$commonVat = \CVampiRUSYandexKassaPayment::VAT_110; break;
 			case \CVampiRUSYandexKassaPayment::VAT_20:
 				$commonVat = \CVampiRUSYandexKassaPayment::VAT_120; break;
+			case \CVampiRUSYandexKassaPayment::VAT_22:
+				$commonVat = \CVampiRUSYandexKassaPayment::VAT_122; break;
 		}
 		return $commonVat;
 	}
@@ -762,7 +771,7 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 					//discount on collection
 					$finalPrice = $basketItem->getParentBasketItem()->getFinalPrice();
 					$basePrice = $basketItem->getParentBasketItem()->getBasePrice();
-					if ($finalPrice != $basePrice) {
+					if ($finalPrice != $basePrice && $itemPrice == $basketItem->getBasePrice()) {
 						$discountCoef = round($finalPrice/$basePrice,2);
 						$itemPrice = $itemPrice * $discountCoef;
 					}
@@ -803,7 +812,13 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 
 				if ($truField) {
 					$mxResult = \CCatalogSku::GetProductInfo($basketItem->getProductId());
-					$productId = $mxResult?$mxResult['ID']:$basketItem->getProductId();
+					//simple & variable product
+					if($mxResult && $mxResult['IBLOCK_ID'] == $truBlockId) {
+						$productId = $mxResult['ID'];
+					} else {
+						$productId = $basketItem->getProductId();
+					}
+
 					$iterator = \CIBlockElement::GetPropertyValues($truBlockId, ['ID' => $productId, 'ACTIVE' => 'Y'], false);
 
 					$property = $iterator->Fetch();
@@ -885,7 +900,7 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 				}
 
 			}
-			if ($noDelivery != 2 && !$shipment->isSystem() && $shipment->getPrice()) {
+			if ($noDelivery != 2 && !$shipment->isSystem() && $shipment->getPrice() > 0) {
 				$itemVat = $deliveryVat ? $deliveryVat : \CVampiRUSYandexKassaPayment::getShipmentVat($shipment);
 				$itemVat = $this->correctVatValue($itemVat, $paymentMode);
 				$deliveryItem = array(
@@ -1547,6 +1562,7 @@ class YandexCheckoutVSHandler extends PaySystem\ServiceHandler implements Yandex
 			static::PAYMENT_METHOD_B2B          => Localization\Loc::getMessage('VAMPIRUS.YANDEXKASSA_CHECKOUT_B2B'),
 			static::PAYMENT_METHOD_SBP          => Localization\Loc::getMessage('VAMPIRUS.YANDEXKASSA_CHECKOUT_SBP'),
 			static::PAYMENT_METHOD_SBER_LOAN    => Localization\Loc::getMessage('VAMPIRUS.YANDEXKASSA_CHECKOUT_SBER_LOAN'),
+			static::PAYMENT_METHOD_SBER_BNPL    => Localization\Loc::getMessage('VAMPIRUS.YANDEXKASSA_CHECKOUT_SBER_BNPL'),
 			static::PAYMENT_METHOD_ECERT        => Localization\Loc::getMessage('VAMPIRUS.YANDEXKASSA_CHECKOUT_ECERT'),
 		);
 	}

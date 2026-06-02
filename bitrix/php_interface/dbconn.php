@@ -1,12 +1,11 @@
-<?define("BX_CRONTAB_SUPPORT", true);?><? define("BX_CRONTAB_SUPPORT", true);?>
 <?php define("BX_USE_MYSQLI", true);
 $DBDebug = false;
 $DBDebugToFile = false;
 $DBType = "mysql";
 $DBHost = "localhost";
-$DBLogin = "bitrix0";
-$DBPassword = "{L84r40-Uyi+9]fBDST-";
-$DBName = "sitemanager";
+$DBLogin = "userfanera-osb";
+$DBPassword = "dE@?vt&fbvHbDY]";
+$DBName = "dbfanera-osb";
 
 define("CACHED_b_file", 3600);
 define("CACHED_b_file_bucket_size", 10);
@@ -17,6 +16,7 @@ define("CACHED_b_site_template", 3600);
 define("CACHED_b_event", 3600);
 define("CACHED_b_agent", 3660);
 define("CACHED_menu", 3600);
+define('BX_CRONTAB_SUPPORT', true);
 
 define("BX_FILE_PERMISSIONS", 0644);
 define("BX_DIR_PERMISSIONS", 0755);

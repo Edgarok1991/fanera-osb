@@ -164,4 +164,20 @@ class Helper
 		$measure = $basketItem->getField('MEASURE_CODE');
 		return MeasureCodeToStringMapper::getStringValue($measure);
 	}
+
+	static public function receiptHasMarking($receipt)
+	{
+		foreach($receipt['items'] as $item) {
+			if (!empty($item['mark_code_info']['gs_1m'])) {
+				return true;
+			}
+			if (!empty($item['mark_code_info']['short'])) {
+				return true;
+			}
+			if (!empty($item['mark_code_info']['fur'])) {
+				return true;
+			}
+		}
+		return false;
+	}
 }

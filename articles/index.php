@@ -1,7 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetPageProperty("description", "На этой странице вы можете прочитать интересные статьи о фанере, OSB и других плитных материалах. ГОСТы, по которым производится фанера.");
-$APPLICATION->SetPageProperty("title", "ГОСТ и ТУ на фанеру, ОСП, ЦСП, ДВП");
+$APPLICATION->SetPageProperty("title", "Статьи и ГОСТы на плитные материалы");
 $APPLICATION->SetTitle("Статьи и ГОСТы на плитные материалы");
 ?>
 <?$APPLICATION->IncludeComponent(

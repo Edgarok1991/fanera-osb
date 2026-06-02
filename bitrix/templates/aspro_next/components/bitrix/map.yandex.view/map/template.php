@@ -159,6 +159,7 @@ function BX_SetPlacemarks_<?echo $arParams['MAP_ID']?>(map)
 	/**/
 }
 </script>
+<?/*
 <!-- commented Fedot 
 <div class="bx-yandex-view-layout swipeignore">
 	<div class="bx-yandex-view-map">
@@ -168,13 +169,15 @@ function BX_SetPlacemarks_<?echo $arParams['MAP_ID']?>(map)
 	</div>
 </div>
  end of comment-->
+ */?>
  <?/* Вот все, что ниже это новая карта*/?>
 <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
 <div class="g_map" id="g_map" style="width: 100%;height: 500px;"></div>
 <script>
     ymaps.ready(function () {
         var myMap = new ymaps.Map('g_map', {
-            center: [56.000269, 37.528607],
+            //center: [56.000269, 37.528607],
+			center: [56.00210441917454,37.5370414576714],
             zoom: 18,
             controls: ["zoomControl"],
 
@@ -195,7 +198,7 @@ function BX_SetPlacemarks_<?echo $arParams['MAP_ID']?>(map)
                 iconImageSize: [100, 100],
             });
 			myPlacemark.events.add('click', function (e) {
-				location = 'https://yandex.ru/maps/?rtext=~56.000269,37.528607';
+				location = 'https://yandex.ru/maps/?rtext=~56.00210441917454,37.5370414576714';
 			});
         myMap.geoObjects.add(myPlacemark);
         myMap.behaviors.disable('scrollZoom');

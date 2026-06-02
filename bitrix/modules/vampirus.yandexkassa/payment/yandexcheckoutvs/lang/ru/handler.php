@@ -10,6 +10,7 @@ $MESS["VAMPIRUS.YANDEXKASSA_CHECKOUT_INSTALLMENTS"]   = "Оплата по ча�
 $MESS["VAMPIRUS.YANDEXKASSA_CHECKOUT_B2B"]            = "Сбербанк Бизнес Онлайн";
 $MESS["VAMPIRUS.YANDEXKASSA_CHECKOUT_SBP"]            = "Система Быстрых Платежей";
 $MESS["VAMPIRUS.YANDEXKASSA_CHECKOUT_SBER_LOAN"]      = "«Покупки в кредит» от СберБанка";
+$MESS["VAMPIRUS.YANDEXKASSA_CHECKOUT_SBER_BNPL"]      = "«Плати частями» от СберБанка";
 $MESS["VAMPIRUS.YANDEXKASSA_CHECKOUT_ECERT"]          = "Электронные сертификаты";
 
 $MESS["VAMPIRUS.YANDEXKASSA_CHECKOUT_TRANSACTION"]            = "Транзакция ";

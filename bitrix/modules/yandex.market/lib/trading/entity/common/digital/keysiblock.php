@@ -17,6 +17,8 @@ class KeysIblock extends Skeleton
 {
 	use Concerns\HasMessage;
 
+    protected const DG_POOL_PER_ITEM = 10;
+
 	public function getTitle()
 	{
 		return self::getMessage('TITLE');
@@ -143,9 +145,10 @@ class KeysIblock extends Skeleton
 		$basketProperty = $this->basketPropertyCode();
 
 		Assert::notNull($iblockId, 'DIGITAL_SETTINGS[IBLOCK]');
+        $fetchCount = max((int)$quantity * self::DG_POOL_PER_ITEM, (int)$quantity);
 
-		$query = \CIBlockElement::GetList(
-			[ 'ID' => 'ASC' ],
+        $query = \CIBlockElement::GetList(
+            ['RAND' => 'ASC'],
 			[
 				'IBLOCK_ID' => $iblockId,
 				'ACTIVE' => 'Y',
@@ -155,34 +158,53 @@ class KeysIblock extends Skeleton
 				'!' . $keyProperty => false,
 			],
 			false,
-			[ 'nTopCount' => $quantity ],
+			[ 'nTopCount' => $fetchCount],
 			[ 'IBLOCK_ID', 'ID', $keyProperty ]
 		);
 
-		while ($row = $query->Fetch())
-		{
-			$key = $this->propertyValue($row, $keyProperty);
+        $candidates = [];
 
-			if (Utils\Value::isEmpty($key))
-			{
-				throw new Main\SystemException(self::getMessage('KEY_EMPTY', [
-					'#ID#' => $row['ID'],
-				]));
-			}
+		while ($row = $query->Fetch()) {
+            $key = $this->propertyValue($row, $keyProperty);
 
-			$this->updateKey($row['ID'], [
-				'ACTIVE' => 'N',
-				$orderProperty => $order->getId(),
-				$basketProperty => $basketCode,
-				$this->statusPropertyCode() => 'RESERVE',
-			]);
+            if (Utils\Value::isEmpty($key)) {
+                throw new Main\SystemException(self::getMessage('KEY_EMPTY', [
+                    '#ID#' => $row['ID'],
+                ]));
+            }
 
-			$result[] = [
-				'ID' => $row['ID'],
-				'BASKET_CODE' => $basketCode,
-				'CODE' => $key,
-			];
-		}
+            $candidates[(int)$row['ID']] = $key;
+        }
+
+        if (empty($candidates)) { return []; }
+
+        $ids = array_keys($candidates);
+        shuffle($ids);
+
+        foreach ($ids as $id) {
+            if (count($result) >= (int)$quantity) { break; }
+
+            $key = $candidates[$id];
+
+            try {
+                // Резервируем выбранный ключ
+                $this->updateKey($id, [
+                    'ACTIVE'                    => 'N',
+                    $orderProperty              => $order->getId(),
+                    $basketProperty             => $basketCode,
+                    $this->statusPropertyCode() => 'RESERVE',
+                ]);
+
+                $result[] = [
+                    'ID'          => $id,
+                    'BASKET_CODE' => $basketCode,
+                    'CODE'        => $key,
+                ];
+            } catch (\Throwable $e) {
+                // если был гонка и ключ уже забрали — пробуем следующий
+                continue;
+            }
+        }
 
 		return $result;
 	}

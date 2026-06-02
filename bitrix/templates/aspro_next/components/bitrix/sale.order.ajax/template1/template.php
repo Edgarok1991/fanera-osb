@@ -456,6 +456,17 @@ else
 					],
 					minTime:"09:00",
 					maxTime:"18:00",
+					locale: {
+							firstDayOfWeek: 1,
+							weekdays: {
+								shorthand: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+								longhand: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота']
+							},
+							months: {
+								shorthand: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
+								longhand: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь']
+							}
+					},
 					onOpen:function(){
 						const el = $(".bx-soa-pp-company-block [name=DELIVERY_EXTRA_SERVICES\\[7\\]\\[9\\]]");
 						el.off('change');
@@ -485,9 +496,6 @@ else
 							return (date.getDay() === 0 );
 						}
 					],
-					"locale": {
-						"firstDayOfWeek": 1 
-					}
 				});
 			}
 			BX.Sale.OrderAjaxComponent.initAddons();
