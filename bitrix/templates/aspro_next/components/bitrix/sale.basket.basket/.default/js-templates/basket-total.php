@@ -71,6 +71,12 @@ use Bitrix\Main\Localization\Loc;
 						data-entity="basket-checkout-button" OnClick="ym(4901359,'reachGoal','createorder')">
 						<?=Loc::getMessage('SBB_ORDER')?>
 					</button>
+					<span class="oneclickbuy btn btn-default btn-lg fast_order" onclick="oneClickBuyBasket()">
+						<?=Loc::getMessage('SBB_FAST_ORDER')?>
+					</span>
+					<a href="/cutt-calc/" class="btn btn-default btn-lg fast_order raspil_order">
+						<?=Loc::getMessage('SBB_RASPIL')?>
+					</a>
 				</div>
 			</div>
 		</div>

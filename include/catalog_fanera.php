@@ -1,3 +1,4 @@
+<?ob_start();?>
 <a name="list"></a>
 <div class="section_block">
 	<div class="sections_wrapper compact-view-mobile">
@@ -68,3 +69,12 @@
 	</div>
 </div>
  <br>
+<?
+$catalogHtml = ob_get_clean();
+$catalogHtml = str_replace(
+	array('https://fanera-osb.ru//', 'https://fanera-osb.ru/', 'https://fanera-osb.ru'),
+	'/',
+	$catalogHtml
+);
+echo $catalogHtml;
+?>

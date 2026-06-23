@@ -44,7 +44,7 @@ return array (
       'default' => 
       array (
         'className' => '\\Bitrix\\Main\\DB\\MysqliConnection',
-        'host' => 'localhost',
+        'host' => getenv('BITRIX_DB_HOST') ?: 'localhost',
         'database' => 'dbfanera-osb',
         'login' => 'userfanera-osb',
         'password' => 'dE@?vt&fbvHbDY]',

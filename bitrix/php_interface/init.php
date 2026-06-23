@@ -487,6 +487,7 @@ function addCustomTextToOrderComment(\Bitrix\Sale\Order $order)
 AddEventHandler("sale", "OnBeforeSaleBasketItemEntityDeleted", "clearSessionSawedOnBasketDelete");
 function clearSessionSawedOnBasketDelete(\Bitrix\Sale\BasketItem $basketItem)
 {
+	$basketItemId = (int)$basketItem->getId();
 	// Получаем ID товара
 	$productId = $basketItem->getProductId();
 	// Получаем ID инфоблока товара
@@ -495,6 +496,92 @@ function clearSessionSawedOnBasketDelete(\Bitrix\Sale\BasketItem $basketItem)
 	// Если товар из инфоблока с ID 29 - распилы, очищаем $_SESSION["local"]["raspil_info"]
 	if ($iblockId == 29) {
 		unset($_SESSION["local"]["raspil_info"][$productId]);
+	}
+
+	// Если удаляется основная товарная позиция, удаляем все привязанные к ней строки распила.
+	if ($iblockId != 29 && $basketItemId > 0) {
+		$fUserId = (int)$basketItem->getField('FUSER_ID');
+		$siteId = (string)$basketItem->getField('LID');
+		$linkedRaspilBasketIds = [];
+
+		$dbBasketItems = CSaleBasket::GetList(
+			[],
+			[
+				'FUSER_ID' => $fUserId,
+				'LID' => $siteId,
+				'ORDER_ID' => 'NULL',
+			]
+		);
+
+		while ($arBasket = $dbBasketItems->Fetch()) {
+			$currentBasketId = (int)$arBasket['ID'];
+			if ($currentBasketId <= 0 || $currentBasketId === $basketItemId) {
+				continue;
+			}
+
+			$dbParentProp = CSaleBasket::GetPropsList(
+				[],
+				[
+					'BASKET_ID' => $currentBasketId,
+					'CODE' => 'RASPIL_PARENT_BASKET_ID',
+				],
+				false,
+				false,
+				['VALUE']
+			);
+			$arParentProp = $dbParentProp->Fetch();
+			if ((int)$arParentProp['VALUE'] === $basketItemId) {
+				$linkedRaspilBasketIds[$currentBasketId] = $currentBasketId;
+			}
+		}
+
+		// Fallback: ищем привязку напрямую по props, если цикл корзины не нашел элементы.
+		if (empty($linkedRaspilBasketIds)) {
+			$dbPropsFallback = CSaleBasket::GetPropsList(
+				[],
+				[
+					'CODE' => 'RASPIL_PARENT_BASKET_ID',
+					'VALUE' => (string)$basketItemId,
+				]
+			);
+
+			while ($arPropFallback = $dbPropsFallback->Fetch()) {
+				$propBasketId = (int)$arPropFallback['BASKET_ID'];
+				if ($propBasketId > 0 && $propBasketId !== $basketItemId) {
+					$linkedRaspilBasketIds[$propBasketId] = $propBasketId;
+				}
+			}
+		}
+
+		foreach ($linkedRaspilBasketIds as $linkedBasketId) {
+			if ($linkedBasketId === $basketItemId) {
+				continue;
+			}
+
+			$arLinkedBasketItem = CSaleBasket::GetList(
+				[],
+				[
+					'ID' => $linkedBasketId,
+					'ORDER_ID' => 'NULL',
+				],
+				false,
+				false,
+				['ID', 'PRODUCT_ID']
+			)->Fetch();
+
+			if (!$arLinkedBasketItem) {
+				continue;
+			}
+
+			$linkedProductId = (int)$arLinkedBasketItem['PRODUCT_ID'];
+			$linkedIblockId = (int)CIBlockElement::GetIBlockByID($linkedProductId);
+			if ($linkedIblockId != 29) {
+				continue;
+			}
+
+			unset($_SESSION["local"]["raspil_info"][$linkedProductId]);
+			CSaleBasket::Delete($linkedBasketId);
+		}
 	}
 	
 	// Возвращаем успешный результат

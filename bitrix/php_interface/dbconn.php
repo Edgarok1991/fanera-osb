@@ -2,7 +2,7 @@
 $DBDebug = false;
 $DBDebugToFile = false;
 $DBType = "mysql";
-$DBHost = "localhost";
+$DBHost = getenv('BITRIX_DB_HOST') ?: 'localhost';
 $DBLogin = "userfanera-osb";
 $DBPassword = "dE@?vt&fbvHbDY]";
 $DBName = "dbfanera-osb";

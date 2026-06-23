@@ -1,4 +1,9 @@
-<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+<?php
+if (!isset($_GET['legacy']) || $_GET['legacy'] !== 'Y') {
+	header('Location: /cutt-calc/');
+	exit;
+}
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetPageProperty("title", "Фанера с распилом в Москве раскрой по размерам - OSB плита ДВП распил по размерам заказчика ⭐");
 $APPLICATION->SetPageProperty("description", "Распил фанеры,  OSB плит в Москве. Распил по размерам заказчика.⭐ ⭐⭐ Распиливание на профессиональных   форматно-раскроечных станках");
 

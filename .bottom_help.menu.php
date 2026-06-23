@@ -9,14 +9,14 @@ $aMenuLinks = Array(
 	),
 	Array(
 		"Доставка и оплата", 
-		"https://fanera-osb.ru/dostavka-i-oplata/", 
+		"/dostavka-i-oplata/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
 		"Условия доставки", 
-		"https://fanera-osb.ru/dostavka-i-oplata/", 
+		"/dostavka-i-oplata/", 
 		Array(), 
 		Array(), 
 		"" 

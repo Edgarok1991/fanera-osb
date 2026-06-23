@@ -55,6 +55,7 @@ test
 
 # Project files
 node_modules
+db.sql
 #*cache
 tmp
 

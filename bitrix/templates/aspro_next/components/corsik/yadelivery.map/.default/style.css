@@ -101,6 +101,35 @@
     color: #999
 }
 
+.corsik_yaDeliveryMap__coastBlock__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.corsik_yaDeliveryMap__coastBlock__header .corsik_yaDelivery__total {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+.corsik_yaDeliveryMap__addToBasket {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.corsik_yaDeliveryMap__addToBasket:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.corsik_yaDeliveryMap__addToBasket.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
 .corsik_yaDeliveryMap__inputGroup {
     position: relative;
     margin-top: var(--margins);

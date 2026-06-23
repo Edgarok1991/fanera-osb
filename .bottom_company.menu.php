@@ -9,21 +9,21 @@ $aMenuLinks = Array(
 	),
 	Array(
 		"Фанера", 
-		"https://fanera-osb.ru/fanera/", 
+		"/fanera/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
 		"OSB-плиты", 
-		"https://fanera-osb.ru/osb/", 
+		"/osb/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
 		"Цементно-стружечные плиты (ЦСП)", 
-		"https://fanera-osb.ru/csp-cementno-struzhechnaya-plita/", 
+		"/csp-cementno-struzhechnaya-plita/", 
 		Array(), 
 		Array(), 
 		"" 

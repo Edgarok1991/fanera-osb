@@ -1,0 +1,40 @@
+services:
+  web:
+    image: webdevops/php-apache:8.2
+    ports:
+      - "8080:80"
+    environment:
+      WEB_DOCUMENT_ROOT: /app
+      PHP_DISPLAY_ERRORS: "1"
+      PHP_MEMORY_LIMIT: 512M
+      PHP_SHORT_OPEN_TAG: "1"
+      PHP_MAX_INPUT_VARS: "10000"
+      BITRIX_DB_HOST: mysql
+    volumes:
+      - .:/app
+      - ./docker/php/bitrix.ini:/usr/local/etc/php/conf.d/99-bitrix.ini:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: dbfanera-osb
+      MYSQL_USER: userfanera-osb
+      MYSQL_PASSWORD: "dE@?vt&fbvHbDY]"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db.sql:/docker-entrypoint-initdb.d/01-dump.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+volumes:
+  mysql_data:

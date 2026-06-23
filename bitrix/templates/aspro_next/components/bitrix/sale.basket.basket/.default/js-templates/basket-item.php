@@ -9,10 +9,11 @@ use Bitrix\Main\Localization\Loc;
  */
 
 $usePriceInAdditionalColumn = in_array('PRICE', $arParams['COLUMNS_LIST']) && $arParams['PRICE_DISPLAY_MODE'] === 'Y';
+$useRaspilColumn = in_array('PRICE', $arParams['COLUMNS_LIST']);
 $useSumColumn = in_array('SUM', $arParams['COLUMNS_LIST']);
 $useActionColumn = in_array('DELETE', $arParams['COLUMNS_LIST']);
 
-$restoreColSpan = 2 + $usePriceInAdditionalColumn + $useSumColumn + $useActionColumn;
+$restoreColSpan = 2 + $useRaspilColumn + $usePriceInAdditionalColumn + $useSumColumn + $useActionColumn;
 
 $positionClassMap = array(
 	'left' => 'basket-item-label-left',
@@ -42,8 +43,8 @@ if (!empty($arParams['LABEL_PROP_POSITION']))
 }
 ?>
 <script id="basket-item-template" type="text/html">
-	<tr class="basket-items-list-item-container{{#SHOW_RESTORE}} basket-items-list-item-container-expend{{/SHOW_RESTORE}}"
-		id="basket-item-{{ID}}" data-entity="basket-item" data-id="{{ID}}">
+	<tr class="basket-items-list-item-container{{#SHOW_RESTORE}} basket-items-list-item-container-expend{{/SHOW_RESTORE}}{{#IS_RASPIL_SERVICE}} basket-item-raspil-service-row{{/IS_RASPIL_SERVICE}}{{#IS_DELIVERY_SERVICE}} basket-item-delivery-service-row{{/IS_DELIVERY_SERVICE}}"
+		id="basket-item-{{ID}}" data-entity="basket-item" data-id="{{ID}}"{{#IS_RASPIL_SERVICE}} data-raspil-service="Y" data-raspil-parent-id="{{RASPIL_PARENT_BASKET_ID}}" data-raspil-calc-mode="{{RASPIL_CALC_MODE}}"{{/IS_RASPIL_SERVICE}}{{#IS_DELIVERY_SERVICE}} data-delivery-service="Y"{{/IS_DELIVERY_SERVICE}}>
 		{{#SHOW_RESTORE}}
 			<td class="basket-items-list-item-notification" colspan="<?=$restoreColSpan?>">
 				<div class="basket-items-list-item-notification-inner basket-items-list-item-notification-removed" id="basket-item-height-aligner-{{ID}}">
@@ -123,7 +124,7 @@ if (!empty($arParams['LABEL_PROP_POSITION']))
 								<a href="{{DETAIL_PAGE_URL}}" class="basket-item-info-name-link">
 							{{/DETAIL_PAGE_URL}}
 	
-							<span data-entity="basket-item-name">{{NAME}}</span>
+							<span data-entity="basket-item-name" data-raspil-server-name="{{NAME}}">{{NAME}}</span>
 
 							{{#DETAIL_PAGE_URL}}
 								</a>
@@ -331,6 +332,34 @@ if (!empty($arParams['LABEL_PROP_POSITION']))
 				</div>
 			</td>
 			<?
+			if ($useRaspilColumn)
+			{
+				?>
+				<td class="basket-items-list-item-raspil<?=(!isset($mobileColumns['PRICE']) ? ' hidden-xs' : '')?>">
+					{{#SHOW_RASPIL_LINK}}
+					<div class="basket-item-block-raspil">
+						<a href="/dostavka-i-oplata/" class="basket-item-delivery-link">
+							<?=Loc::getMessage('SBB_DELIVERY')?>
+						</a>
+						<a href="/cutt-calc/" class="basket-item-raspil-link">
+							<?=Loc::getMessage('SBB_RASPIL')?>
+						</a>
+					</div>
+					{{/SHOW_RASPIL_LINK}}
+					{{#SHOW_CUTTING_LINK}}
+					<div class="basket-item-block-raspil">
+						<a href="/cutt-calc/"
+							class="basket-item-cutting-link"
+							data-raspil-parent-id="{{RASPIL_PARENT_BASKET_ID}}"
+							data-raspil-thickness="{{RASPIL_THICKNESS}}">
+							<?=Loc::getMessage('SBB_CUTTING')?>
+						</a>
+					</div>
+					{{/SHOW_CUTTING_LINK}}
+				</td>
+				<?
+			}
+
 			if ($usePriceInAdditionalColumn)
 			{
 				?>

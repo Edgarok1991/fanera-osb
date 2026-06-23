@@ -80,6 +80,7 @@ $MESS["CT_BST_SEARCH2_BUTTON"] = "Найти";
 $MESS["BASKET_PRINT_BUTTON"] = "Распечатать";
 $MESS["BASKET_CLEAR_ALL_BUTTON"] = "Очистить";
 $MESS["BASKET_QUICK_ORDER_BUTTON"] = "Быстрый заказ";
+$MESS["BASKET_RASPIL_BUTTON"] = "Распил";
 $MESS["BASKET_CONTINUE_BUTTON"] = "Продолжить покупки";
 $MESS["BASKET_ORDER_BUTTON"] = "Оформить заказ";
 $MESS["SHARE_BUTTON"] = "Поделиться";

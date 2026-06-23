@@ -7431,7 +7431,677 @@ if(!funcDefined('basketActions')){
 				}));
 			});
 
+			var getRowName = function($row){
+				return $.trim($row.find('[data-entity="basket-item-name"]').first().text()).replace(/\s+/g, ' ');
+			};
+
+			var getBasketRowsContainer = function(){
+				var $table = $('#basket-root #basket-item-table');
+				if(!$table.length){
+					$table = $('#basket-root table.basket-items-list-table').first();
+				}
+				if(!$table.length){
+					return $();
+				}
+
+				var $tbody = $table.children('tbody');
+				return $tbody.length ? $tbody : $table;
+			};
+
+			var getRaspilParentIdFromRow = function($row){
+				var fromAttr = Number($row.attr('data-raspil-parent-id')) || 0;
+				if(fromAttr > 0){
+					return fromAttr;
+				}
+
+				var $parentValue = $row.find('.basket-item-property-value[data-property-code="RASPIL_PARENT_BASKET_ID"]').first();
+				var rawValue = $.trim($parentValue.text());
+				var parentId = Number(rawValue);
+				return parentId > 0 ? parentId : 0;
+			};
+
+			var isRaspilServiceRow = function($row){
+				if(($row.attr('data-raspil-service') || '').toUpperCase() === 'Y'){
+					return true;
+				}
+
+				var parentBasketId = getRaspilParentIdFromRow($row);
+				if(parentBasketId > 0){
+					return true;
+				}
+
+				var propFlag = $.trim($row.find('.basket-item-property-value[data-property-code="RASPIL_SERVICE"]').first().text()).toUpperCase();
+				if(propFlag === 'Y'){
+					return true;
+				}
+
+				var rowName = getRowName($row);
+				return /^распил\b/i.test(rowName);
+			};
+
+			var getRaspilCalcModeFromRow = function($row, originalName){
+				var modeRaw = $.trim($row.attr('data-raspil-calc-mode') || '').toLowerCase();
+				if(modeRaw){
+					return modeRaw;
+				}
+
+				modeRaw = $.trim($row.find('.basket-item-property-value[data-property-code="RASPIL_CALC_MODE"]').first().text()).toLowerCase();
+				if(modeRaw){
+					return modeRaw;
+				}
+
+				var sourceName = originalName || getRowName($row);
+				if(/индивидуальным/i.test(sourceName)){
+					return 'individual';
+				}
+				if(/одинаковым/i.test(sourceName)){
+					return 'fragments';
+				}
+
+				var hasIndividualProps = $row.find('.basket-item-property-value[data-property-code="RASPIL_PART_LENGTH"], .basket-item-property-value[data-property-code="RASPIL_PARTS_JSON"]').length > 0;
+				var hasFragmentProps = $row.find('.basket-item-property-value[data-property-code="RASPIL_FRAGMENT_VARIANT"], .basket-item-property-value[data-property-code="RASPIL_METERS_PER_SHEET"]').length > 0;
+				if(hasIndividualProps){
+					return 'individual';
+				}
+				if(hasFragmentProps){
+					return 'fragments';
+				}
+
+				return 'fragments';
+			};
+
+			var setRaspilRowDisplayName = function($row, $parentRow){
+				var $nameNode = $row.find('[data-entity="basket-item-name"]').first();
+				if(!$nameNode.length){
+					return;
+				}
+
+				var serverName = $.trim($nameNode.attr('data-raspil-server-name') || $nameNode.text());
+
+				var parentName = '';
+				if($parentRow && $parentRow.length){
+					parentName = $.trim($parentRow.find('[data-entity="basket-item-name"]').first().text());
+				}
+
+				var modeRaw = getRaspilCalcModeFromRow($row, serverName);
+				var modeSuffix = modeRaw === 'individual'
+					? 'по индивидуальным размерам'
+					: 'по одинаковым размерам';
+
+				if(parentName){
+					$nameNode.text('Распил ' + parentName + ' ' + modeSuffix);
+				} else {
+					$nameNode.text(serverName);
+				}
+			};
+
+			var clearRaspilTreeDecor = function($scope){
+				$scope.find('.basket-raspil-tree-stem, .basket-raspil-tree-connector, .basket-raspil-tree-branch').remove();
+			};
+
+			var applyRaspilChildLayout = function($parentRow, $childRows){
+				var $parentInfo = $parentRow.find('.basket-item-block-info').first();
+				if(!$parentInfo.length || !$childRows.length){
+					return;
+				}
+
+				var parentTextLeft = Math.round($parentInfo.position().left);
+				var childIndent = 80;
+				var textOffset = parentTextLeft + childIndent;
+
+				$childRows.forEach(function($childRow){
+					$childRow.find('.basket-item-block-info').first().css('padding-left', textOffset + 'px');
+				});
+			};
+
+			var appendRaspilTreeDecor = function($parentRow, $childRows){
+				if(!$parentRow || !$parentRow.length || !$childRows || !$childRows.length){
+					return;
+				}
+
+				$parentRow.addClass('basket-raspil-parent-row basket-raspil-has-children');
+
+				$childRows.forEach(function($childRow, index){
+					$childRow
+						.addClass('basket-raspil-child-row')
+						.toggleClass('basket-raspil-child-first', index === 0)
+						.toggleClass('basket-raspil-child-last', index === $childRows.length - 1)
+						.toggleClass('basket-raspil-child-middle', index > 0 && index < $childRows.length - 1);
+
+					setRaspilRowDisplayName($childRow, $parentRow);
+				});
+
+				applyRaspilChildLayout($parentRow, $childRows);
+				window.requestAnimationFrame(function(){
+					applyRaspilChildLayout($parentRow, $childRows);
+				});
+			};
+
+			var getLinkedRaspilRowsByParentId = function(parentId){
+				var $basketBody = getBasketRowsContainer();
+				if(!$basketBody.length || !parentId){
+					return $();
+				}
+
+				return $basketBody.children('tr.basket-items-list-item-container').filter(function(){
+					var $candidate = $(this);
+					if(!isRaspilServiceRow($candidate)){
+						return false;
+					}
+
+					var candidateParentId = getRaspilParentIdFromRow($candidate);
+					if(candidateParentId > 0){
+						return candidateParentId === parentId;
+					}
+
+					var prevNonService = $candidate.prevAll('tr.basket-items-list-item-container').filter(function(){
+						return !isRaspilServiceRow($(this));
+					}).first();
+
+					return prevNonService.length && (Number(prevNonService.attr('data-id')) || 0) === parentId;
+				});
+			};
+
+			var basketDeleteTimers = {};
+
+			var clearBasketDeleteTimer = function(rowId){
+				if(!rowId || !basketDeleteTimers[rowId]){
+					return;
+				}
+				clearTimeout(basketDeleteTimers[rowId]);
+				delete basketDeleteTimers[rowId];
+			};
+
+			var scheduleBasketDeleteCommit = function(rowId){
+				if(!rowId || basketDeleteTimers[rowId]){
+					return;
+				}
+
+				basketDeleteTimers[rowId] = setTimeout(function(){
+					delete basketDeleteTimers[rowId];
+
+					var $row = $('#basket-item-' + rowId);
+					if(!$row.length){
+						return;
+					}
+
+					if(!$row.hasClass('basket-items-list-item-container-expend')){
+						return;
+					}
+
+					var $closeBtn = $row.find('[data-entity="basket-item-close-restore-button"]').first();
+					if($closeBtn.length){
+						$closeBtn.trigger('click');
+					}
+				}, 3000);
+			};
+
+			var cleanupBasketDeleteTimers = function(){
+				$.each(basketDeleteTimers, function(rowId){
+					if(!$('#basket-item-' + rowId).length){
+						clearBasketDeleteTimer(Number(rowId));
+					}
+				});
+			};
+
+			var arrangeRaspilRows = function(){
+				var $basketBody = getBasketRowsContainer();
+				if(!$basketBody.length){
+					return;
+				}
+
+				var $rows = $basketBody.children('tr.basket-items-list-item-container');
+				if(!$rows.length){
+					return;
+				}
+
+				$basketBody.find('.basket-inline-raspil-grid').remove();
+				clearRaspilTreeDecor($basketBody);
+				$rows.removeClass(
+					'basket-item-raspil-inline-hidden basket-item-raspil-parent-row basket-raspil-parent-row ' +
+					'basket-raspil-has-children basket-raspil-child-row basket-raspil-child-first basket-raspil-child-last ' +
+					'basket-raspil-child-middle basket-raspil-pending-hidden'
+				);
+
+				$rows.each(function(){
+					var $row = $(this);
+					$row.find('.basket-raspil-branch').remove();
+					$row.find('.basket-item-block-info').css('padding-left', '');
+					$row.find('.basket-item-property-value[data-property-code^="RASPIL_"]').each(function(){
+						$(this).closest('.basket-item-property').hide();
+					});
+
+					if(isRaspilServiceRow($row)){
+						$row.addClass('basket-item-raspil-service-row');
+						$row.find('.basket-item-raspil-link, .basket-item-cutting-link, .basket-item-delivery-link').remove();
+					} else {
+						$row.removeClass('basket-item-raspil-service-row');
+						$row.find('.basket-item-block-raspil').show();
+
+						var $nameNode = $row.find('[data-entity="basket-item-name"]').first();
+						var originalName = $nameNode.attr('data-raspil-original-name');
+						if($nameNode.length && originalName){
+							$nameNode.text(originalName);
+							$nameNode.removeAttr('data-raspil-original-name');
+						}
+					}
+				});
+
+				var servicesByParent = {};
+				var orphanServices = [];
+				var processedServiceIds = {};
+
+				$rows.filter(function(){
+					return isRaspilServiceRow($(this));
+				}).each(function(){
+					var $serviceRow = $(this);
+					var serviceId = Number($serviceRow.attr('data-id')) || 0;
+					var parentBasketId = getRaspilParentIdFromRow($serviceRow);
+
+					if(!parentBasketId){
+						var $fallbackParent = $serviceRow.prevAll('tr.basket-items-list-item-container').filter(function(){
+							return !isRaspilServiceRow($(this));
+						}).first();
+						if($fallbackParent.length){
+							parentBasketId = Number($fallbackParent.attr('data-id')) || 0;
+						}
+					}
+
+					if(parentBasketId){
+						if(!servicesByParent[parentBasketId]){
+							servicesByParent[parentBasketId] = [];
+						}
+						servicesByParent[parentBasketId].push($serviceRow);
+					} else {
+						orphanServices.push($serviceRow);
+					}
+
+					if(serviceId){
+						processedServiceIds[serviceId] = true;
+					}
+				});
+
+				var orderedRows = [];
+				$rows.each(function(){
+					var $productRow = $(this);
+					if(isRaspilServiceRow($productRow)){
+						return;
+					}
+
+					var productId = Number($productRow.attr('data-id')) || 0;
+					orderedRows.push($productRow[0]);
+
+					var childRows = servicesByParent[productId] || [];
+					childRows.forEach(function($childRow){
+						orderedRows.push($childRow[0]);
+						var childId = Number($childRow.attr('data-id')) || 0;
+						if(childId){
+							processedServiceIds[childId] = true;
+						}
+					});
+				});
+
+				$rows.filter(function(){
+					var $row = $(this);
+					if(!isRaspilServiceRow($row)){
+						return false;
+					}
+					var rowId = Number($row.attr('data-id')) || 0;
+					return !processedServiceIds[rowId];
+				}).each(function(){
+					orderedRows.push(this);
+				});
+
+				if(orderedRows.length){
+					$(orderedRows).appendTo($basketBody);
+				}
+
+				Object.keys(servicesByParent).forEach(function(parentId){
+					var $parentRow = $basketBody.children('tr.basket-items-list-item-container[data-id="' + parentId + '"]');
+					var childRows = servicesByParent[parentId] || [];
+					if(!$parentRow.length || !childRows.length){
+						return;
+					}
+					appendRaspilTreeDecor($parentRow, childRows);
+				});
+
+				orphanServices.forEach(function($serviceRow){
+					$serviceRow.removeClass('basket-item-raspil-inline-hidden');
+					setRaspilRowDisplayName($serviceRow, $());
+				});
+			};
+
+			$(document).off('click.raspil-inline-remove').on('click.raspil-inline-remove', '.basket-inline-raspil-remove', function(e){
+				e.preventDefault();
+				e.stopPropagation();
+
+				var rowId = Number($(this).attr('data-raspil-row-id')) || Number($(this).closest('.basket-inline-raspil-item').attr('data-raspil-row-id')) || 0;
+				if(!rowId){
+					return false;
+				}
+
+				var $row = getBasketRowsContainer().children('tr.basket-items-list-item-container[data-id="' + rowId + '"]');
+				if(!$row.length){
+					return false;
+				}
+
+				$row.find('[data-entity="basket-item-delete"]').first().trigger('click');
+				return false;
+			});
+
+			$(document).off('click.raspil-parent-delete').on('click.raspil-parent-delete', '#basket-root tr.basket-items-list-item-container [data-entity="basket-item-delete"]', function(){
+				var $row = $(this).closest('tr.basket-items-list-item-container');
+				if(!$row.length){
+					return;
+				}
+
+				var parentId = Number($row.attr('data-id')) || 0;
+				if(!parentId){
+					return;
+				}
+
+				scheduleBasketDeleteCommit(parentId);
+
+				if(isRaspilServiceRow($row)){
+					return;
+				}
+
+				getLinkedRaspilRowsByParentId(parentId).each(function(){
+					var $linkedRow = $(this);
+					var linkedRowId = Number($linkedRow.attr('data-id')) || 0;
+					if(linkedRowId){
+						scheduleBasketDeleteCommit(linkedRowId);
+					}
+					$linkedRow.addClass('basket-raspil-pending-hidden');
+
+					var $linkedDeleteBtn = $linkedRow.find('[data-entity="basket-item-delete"]').first();
+					if($linkedDeleteBtn.length && !$linkedRow.hasClass('basket-items-list-item-container-expend')){
+						$linkedDeleteBtn.trigger('click');
+					}
+				});
+			});
+
+			$(document).off('click.raspil-restore-sync').on('click.raspil-restore-sync', '#basket-root tr.basket-items-list-item-container [data-entity="basket-item-restore-button"]', function(){
+				var $row = $(this).closest('tr.basket-items-list-item-container');
+				if(!$row.length){
+					return;
+				}
+
+				var parentId = Number($row.attr('data-id')) || 0;
+				if(!parentId){
+					return;
+				}
+
+				clearBasketDeleteTimer(parentId);
+				if(isRaspilServiceRow($row)){
+					return;
+				}
+
+				getLinkedRaspilRowsByParentId(parentId).each(function(){
+					var $linkedRow = $(this);
+					var linkedRowId = Number($linkedRow.attr('data-id')) || 0;
+					if(linkedRowId){
+						clearBasketDeleteTimer(linkedRowId);
+					}
+					$linkedRow.removeClass('basket-raspil-pending-hidden');
+
+					var $restoreBtn = $linkedRow.find('[data-entity="basket-item-restore-button"]').first();
+					if($restoreBtn.length && $linkedRow.hasClass('basket-items-list-item-container-expend')){
+						$restoreBtn.trigger('click');
+					}
+				});
+			});
+
+			$(document).off('click.raspil-close-sync').on('click.raspil-close-sync', '#basket-root tr.basket-items-list-item-container [data-entity="basket-item-close-restore-button"]', function(){
+				var $row = $(this).closest('tr.basket-items-list-item-container');
+				if(!$row.length){
+					return;
+				}
+
+				var parentId = Number($row.attr('data-id')) || 0;
+				if(!parentId){
+					return;
+				}
+				clearBasketDeleteTimer(parentId);
+
+				if(isRaspilServiceRow($row)){
+					return;
+				}
+
+				getLinkedRaspilRowsByParentId(parentId).each(function(){
+					var $linkedRow = $(this);
+					var linkedRowId = Number($linkedRow.attr('data-id')) || 0;
+					if(linkedRowId){
+						clearBasketDeleteTimer(linkedRowId);
+					}
+					$linkedRow.addClass('basket-raspil-pending-hidden');
+					var $linkedCloseBtn = $linkedRow.find('[data-entity="basket-item-close-restore-button"]').first();
+					if($linkedCloseBtn.length && $linkedRow.hasClass('basket-items-list-item-container-expend')){
+						$linkedCloseBtn.trigger('click');
+					}
+				});
+			});
+
+			var buildCuttCalcUrl = function($sourceRow, $trigger){
+				var parseNumber = function(text){
+					if(!text){
+						return 0;
+					}
+					var match = text.toString().replace(',', '.').match(/(\d+(?:\.\d+)?)/);
+					return match ? Number(match[1]) : 0;
+				};
+
+				var parseThickness = function(text){
+					if(!text){
+						return 0;
+					}
+
+					var values = [];
+					var regex = /(\d+(?:[.,]\d+)?)\s*мм/gi;
+					var match = regex.exec(text);
+					while(match){
+						var value = Number(match[1].replace(',', '.'));
+						if(value > 0 && value <= 100){
+							values.push(value);
+						}
+						match = regex.exec(text);
+					}
+
+					return values.length ? Math.min.apply(null, values) : 0;
+				};
+
+				var parseSizePair = function(text){
+					if(!text){
+						return null;
+					}
+
+					var regex = /(\d{3,4})\s*[xх*]\s*(\d{3,4})/gi;
+					var match = regex.exec(text);
+					while(match){
+						var a = Number(match[1]);
+						var b = Number(match[2]);
+						if(a >= 300 && b >= 300){
+							return [Math.max(a, b), Math.min(a, b)];
+						}
+						match = regex.exec(text);
+					}
+
+					return null;
+				};
+
+				var readRaspilProp = function($row, code){
+					return $.trim($row.find('.basket-item-property-value[data-property-code="' + code + '"]').first().text());
+				};
+
+				var resolveProductRow = function($row, $btn){
+					var $productRow = $row;
+
+					if(isRaspilServiceRow($row)){
+						var parentId = Number($btn && $btn.length ? $btn.attr('data-raspil-parent-id') : 0) || getRaspilParentIdFromRow($row);
+						if(parentId){
+							var $parentRow = getBasketRowsContainer().children('tr.basket-items-list-item-container[data-id="' + parentId + '"]');
+							if($parentRow.length){
+								$productRow = $parentRow;
+							}
+						}
+
+						if($productRow.is($row)){
+							var $fallbackParent = $row.prevAll('tr.basket-items-list-item-container').filter(function(){
+								return !isRaspilServiceRow($(this));
+							}).first();
+							if($fallbackParent.length){
+								$productRow = $fallbackParent;
+							}
+						}
+					}
+
+					return $productRow;
+				};
+
+				if(!$sourceRow || !$sourceRow.length){
+					return '/cutt-calc/?source=basket';
+				}
+
+				var $productRow = resolveProductRow($sourceRow, $trigger);
+				var productName = $.trim($productRow.find('[data-entity="basket-item-name"]').first().text());
+				var basketItemId = Number($productRow.attr('data-id')) || 0;
+				var propsText = '';
+				var sheetLength = 0;
+				var sheetWidth = 0;
+				var thickness = 0;
+
+				if(isRaspilServiceRow($sourceRow) && !basketItemId){
+					basketItemId = Number($trigger && $trigger.length ? $trigger.attr('data-raspil-parent-id') : 0)
+						|| getRaspilParentIdFromRow($sourceRow);
+				}
+
+				if(isRaspilServiceRow($sourceRow) && $productRow.is($sourceRow)){
+					var serviceName = getRowName($sourceRow);
+					var serviceNameMatch = serviceName.match(/^распил\s+(.+?)\s+по\s+/i);
+					if(serviceNameMatch && serviceNameMatch[1]){
+						productName = $.trim(serviceNameMatch[1]);
+					}
+				}
+
+				$productRow.find('.basket-item-property, .basket-item-property-custom').each(function(){
+					var $prop = $(this);
+					var propName = $.trim($prop.find('.basket-item-property-name, .basket-item-property-custom-name').first().text()).toLowerCase();
+					var propValue = $.trim($prop.find('.basket-item-property-value, .basket-item-property-custom-value').first().text());
+
+					if(!propName || !propValue){
+						return;
+					}
+
+					propsText += ' ' + propName + ' ' + propValue;
+
+					if(!thickness && propName.indexOf('толщ') !== -1){
+						thickness = parseNumber(propValue);
+					}
+
+					if(propName.indexOf('длин') !== -1 && !sheetLength){
+						sheetLength = parseNumber(propValue);
+					}
+
+					if(propName.indexOf('ширин') !== -1 && !sheetWidth){
+						sheetWidth = parseNumber(propValue);
+					}
+
+					if((propName.indexOf('размер') !== -1 || propName.indexOf('формат') !== -1) && (!sheetLength || !sheetWidth)){
+						var pairFromProp = parseSizePair(propValue);
+						if(pairFromProp){
+							sheetLength = pairFromProp[0];
+							sheetWidth = pairFromProp[1];
+						}
+					}
+				});
+
+				if((!sheetLength || !sheetWidth) && productName){
+					var pairFromName = parseSizePair(productName);
+					if(pairFromName){
+						sheetLength = pairFromName[0];
+						sheetWidth = pairFromName[1];
+					}
+				}
+
+				if((!sheetLength || !sheetWidth) && isRaspilServiceRow($sourceRow)){
+					var pairFromServiceName = parseSizePair(getRowName($sourceRow));
+					if(pairFromServiceName){
+						sheetLength = pairFromServiceName[0];
+						sheetWidth = pairFromServiceName[1];
+					}
+				}
+
+				if(!thickness){
+					thickness = parseThickness((propsText + ' ' + productName).trim());
+				}
+
+				if(isRaspilServiceRow($sourceRow)){
+					var serviceThickness = Number($trigger && $trigger.length ? $trigger.attr('data-raspil-thickness') : 0)
+						|| parseNumber(readRaspilProp($sourceRow, 'RASPIL_THICKNESS'));
+					if(serviceThickness > 0){
+						thickness = serviceThickness;
+					}
+				}
+
+				var query = [];
+				if(sheetLength){
+					query.push('sheetLength=' + encodeURIComponent(sheetLength));
+				}
+				if(sheetWidth){
+					query.push('sheetWidth=' + encodeURIComponent(sheetWidth));
+				}
+				if(thickness){
+					query.push('thickness=' + encodeURIComponent(thickness));
+				}
+				query.push('source=basket');
+				if(basketItemId){
+					query.push('basketItemId=' + encodeURIComponent(basketItemId));
+				}
+				if(productName){
+					query.push('productName=' + encodeURIComponent(productName));
+				}
+
+				return '/cutt-calc/' + (query.length ? '?' + query.join('&') : '');
+			};
+
+			$(document).off('click.raspil-link').on('click.raspil-link', '.basket-item-raspil-link, .raspil_order', function(e){
+				e.preventDefault();
+				e.stopPropagation();
+
+				var $row = $(this).closest('.basket-items-list-item-container');
+				if(!$row.length){
+					$row = $('.basket-items-list-item-container').filter(function(){
+						return !isRaspilServiceRow($(this));
+					}).first();
+				}
+				if(!$row.length){
+					$row = $('.basket-items-list-item-container').first();
+				}
+
+				window.location.assign(buildCuttCalcUrl($row, $(this)));
+				return false;
+			});
+
+			$(document).off('click.cutting-link').on('click.cutting-link', '.basket-item-cutting-link', function(e){
+				e.preventDefault();
+				e.stopPropagation();
+
+				var $row = $(this).closest('.basket-items-list-item-container');
+				if(!$row.length){
+					return false;
+				}
+
+				window.location.assign(buildCuttCalcUrl($row, $(this)));
+				return false;
+			});
+
 			$('.bx_item_list_section .bx_catalog_item').sliceHeight({row:'.bx_item_list_slide', item:'.bx_catalog_item'});
+
+			BX.addCustomEvent('OnBasketChange', function() {
+				appendBasketCheckoutButtons();
+				arrangeRaspilRows();
+				cleanupBasketDeleteTimers();
+			});
 
 			BX.addCustomEvent('onAjaxSuccess', function(e) {
 				checkMinPrice();
@@ -7450,8 +8120,12 @@ if(!funcDefined('basketActions')){
 						basketFly('open', 'N');
 					}
 				}
+				arrangeRaspilRows();
+				cleanupBasketDeleteTimers();
 				
 			});
+			arrangeRaspilRows();
+			cleanupBasketDeleteTimers();
 			$(document).on('click', '.bx_ordercart_order_pay_center .checkout, .basket-checkout-section-inner .basket-btn-checkout', function(){
 				if(checkCounters('google')){
 					checkoutCounter(1, 'start order');
@@ -7459,6 +8133,25 @@ if(!funcDefined('basketActions')){
 			})
 		}
 	}
+}
+
+if(!funcDefined('appendBasketCheckoutButtons')){
+	appendBasketCheckoutButtons = function(){
+		var fastOrderBtn = '<span class="oneclickbuy btn btn-default btn-lg fast_order" onclick="oneClickBuyBasket()">'+BX.message("BASKET_QUICK_ORDER_BUTTON")+'</span>';
+
+		$('#basket-root .basket-checkout-section-inner > .fastorder').remove();
+
+		var $btnBlock = $('#basket-root .basket-checkout-block-btn');
+		if($btnBlock.length && !$btnBlock.find('.icon_error_wrapper').length && !$btnBlock.find('.basket-btn-checkout.disabled').length){
+			if(arNextOptions["THEME"]["SHOW_ONECLICKBUY_ON_BASKET_PAGE"] != "Y")
+				$btnBlock.find('.oneclickbuy.fast_order').remove();
+			else if(!$btnBlock.find('.oneclickbuy.fast_order').length)
+				$btnBlock.append(fastOrderBtn);
+		}else if($('.bx_ordercart_order_pay_center').length){
+			if(!$('.oneclickbuy.fast_order').length && arNextOptions["THEME"]["SHOW_ONECLICKBUY_ON_BASKET_PAGE"] == "Y")
+				$('.bx_ordercart_order_pay_center').append(fastOrderBtn);
+		}
+	};
 }
 
 if(!funcDefined('checkMinPrice')){
@@ -7515,34 +8208,20 @@ if(!funcDefined('checkMinPrice')){
 					if($('.icon_error_wrapper').length)
 						$('.icon_error_wrapper').remove();
 
-					if($('.basket-checkout-container').length)
-					{
-						if(!$('.oneclickbuy.fast_order').length && arNextOptions["THEME"]["SHOW_ONECLICKBUY_ON_BASKET_PAGE"] == "Y" && !$('.basket-btn-checkout.disabled').length)
-							$('.basket-checkout-section-inner').append('<div class="fastorder"><span class="oneclickbuy btn btn-default btn-lg fast_order" onclick="oneClickBuyBasket()">'+BX.message("BASKET_QUICK_ORDER_BUTTON")+'</span></div>');
-					}
-					else
+					if(!$('.basket-checkout-container').length)
 					{
 						if($('.bx_ordercart_order_pay .checkout').length)
 							$('.bx_ordercart .bx_ordercart_order_pay .checkout').css('opacity','1');
 						else
 							$('.bx_ordercart_order_pay_center').append('<a href="javascript:void(0)" onclick="checkOut();" class="checkout" style="opacity: 1;">'+BX.message("BASKET_ORDER_BUTTON")+'</a>');
-						if(!$('.oneclickbuy.fast_order').length && arNextOptions["THEME"]["SHOW_ONECLICKBUY_ON_BASKET_PAGE"] == "Y")
-							$('.bx_ordercart_order_pay_center').append('<span class="oneclickbuy btn btn-default btn-lg fast_order" onclick="oneClickBuyBasket()">'+BX.message("BASKET_QUICK_ORDER_BUTTON")+'</span>');
 					}
 				}
 			}else{
-				if($('.basket-checkout-container').length)
-				{
-					if(!$('.oneclickbuy.fast_order').length && arNextOptions["THEME"]["SHOW_ONECLICKBUY_ON_BASKET_PAGE"] == "Y" && !$('.basket-btn-checkout.disabled').length)
-						$('.basket-checkout-section-inner').append('<div class="fastorder"><span class="oneclickbuy btn btn-default btn-lg fast_order" onclick="oneClickBuyBasket()">'+BX.message("BASKET_QUICK_ORDER_BUTTON")+'</span></div>');
-				}
-				else
-				{
+				if(!$('.basket-checkout-container').length)
 					$('.bx_ordercart .bx_ordercart_order_pay .checkout').css('opacity','1');
-					if(!$('.oneclickbuy.fast_order').length && arNextOptions["THEME"]["SHOW_ONECLICKBUY_ON_BASKET_PAGE"] == "Y")
-						$('.bx_ordercart_order_pay_center').append('<span class="oneclickbuy btn btn-default btn-lg fast_order" onclick="oneClickBuyBasket()">'+BX.message("BASKET_QUICK_ORDER_BUTTON")+'</span>');
-				}
 			}
+
+			appendBasketCheckoutButtons();
 
 			$('#basket-root .basket-checkout-container .basket-checkout-section .basket-checkout-block .basket-btn-checkout').addClass('white');
 			$('#basket-root .basket-checkout-container').addClass('visible');

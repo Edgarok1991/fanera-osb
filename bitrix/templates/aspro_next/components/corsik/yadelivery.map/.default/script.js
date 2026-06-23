@@ -19,13 +19,16 @@ const classNames = {
   orderLoaderElevator: `${prefixClassName}__orderLoaderElevator`,
   orderLoaderFloor: `${prefixClassName}__orderLoaderFloor`,
   orderLoaderFloorNumber: `${prefixClassName}__orderLoaderFloorNumber`,
+  addToBasket: `${prefixClassName}__addToBasket`,
 };
 
 class YaDeliveryMapComponent {
   constructor(api) {
     this.api = api;
     this.total = {};
+    this.isAddingToBasket = false;
     this.addressInput = document.getElementById(classNames.address);
+    this.addToBasketBtn = document.getElementById(classNames.addToBasket);
     this.setSuggestionSettings();
     this.api.afterCalculate = this.onAfterCalculate;
   }
@@ -52,6 +55,33 @@ class YaDeliveryMapComponent {
 
   init = () => {
     this.initEvents();
+    this.applyBasketPrefill();
+  };
+
+  applyBasketPrefill = () => {
+    const parameters = window.jsonMapsParameters || {};
+    const total = parameters.TOTAL || {};
+    const weightInput = document.getElementById(classNames.orderWeight);
+    const priceInput = document.getElementById(classNames.orderPrice);
+    const weight = Number(total.ORDER_WEIGHT) || 0;
+    const price = Number(total.ORDER_TOTAL_PRICE) || 0;
+
+    if (priceInput && price > 0 && !Number(priceInput.value)) {
+      priceInput.value = price;
+    }
+
+    if (weightInput && weight > 0 && !Number(weightInput.value)) {
+      weightInput.value = weight;
+    }
+
+    if (weightInput && Number(weightInput.value) > 0) {
+      this.total.ORDER_WEIGHT = weightInput.value;
+      if (priceInput && Number(priceInput.value) > 0) {
+        this.total.PRICE_WITHOUT_DISCOUNT_VALUE = priceInput.value;
+      }
+      this.api.setResult({ TOTAL: this.total });
+      this.recalculateAddress();
+    }
   };
 
   /**
@@ -59,7 +89,81 @@ class YaDeliveryMapComponent {
    * @param resultCalculate
    */
   onAfterCalculate = (resultCalculate) => {
-    console.log(resultCalculate);
+    const price = Number(resultCalculate?.delivery?.price) || this.getDisplayedDeliveryPrice();
+    this.updateAddToBasketButton(price);
+  };
+
+  getDisplayedDeliveryPrice = () => {
+    const priceNode = document.querySelector(`.${classNames.totalPrice}`);
+    if (!priceNode) {
+      return 0;
+    }
+
+    const normalized = String(priceNode.textContent || "")
+      .replace(/\s/g, "")
+      .replace(",", ".")
+      .replace(/[^\d.]/g, "");
+
+    const price = Number(normalized);
+    return Number.isFinite(price) && price > 0 ? price : 0;
+  };
+
+  updateAddToBasketButton = (price = 0) => {
+    if (!this.addToBasketBtn || this.isAddingToBasket) {
+      return;
+    }
+
+    this.addToBasketBtn.disabled = !(Number(price) > 0);
+  };
+
+  addDeliveryToBasket = async () => {
+    if (this.isAddingToBasket || !this.addToBasketBtn) {
+      return;
+    }
+
+    const price = this.getDisplayedDeliveryPrice();
+    if (price <= 0) {
+      return;
+    }
+
+    const address = _.trim(this.addressInput?.value || "");
+    this.isAddingToBasket = true;
+    this.addToBasketBtn.disabled = true;
+    this.addToBasketBtn.classList.add("loading");
+
+    try {
+      const response = await fetch("/local/ajax/add_delivery_to_basket.php", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Requested-With": "XMLHttpRequest",
+        },
+        body: JSON.stringify({ price, address }),
+      });
+
+      let result = null;
+      try {
+        result = await response.json();
+      } catch (error) {
+        result = null;
+      }
+
+      if (!response.ok || !result || result.status !== "ok") {
+        window.alert(
+          (result && result.message) || "Не удалось добавить доставку в корзину"
+        );
+        return;
+      }
+
+      window.location.href = "/basket/";
+    } catch (error) {
+      window.alert("Не удалось добавить доставку в корзину");
+    } finally {
+      this.isAddingToBasket = false;
+      this.addToBasketBtn.classList.remove("loading");
+      this.updateAddToBasketButton(this.getDisplayedDeliveryPrice());
+    }
   };
 
   getSettings = () => {
@@ -113,7 +217,11 @@ class YaDeliveryMapComponent {
       .addEventListener("change", this.setTotalValue2());      
     document
       .getElementById(classNames.orderDeliveryStandart)
-      .addEventListener("change", this.setTotalValue2());        
+      .addEventListener("change", this.setTotalValue2());
+    if (this.addToBasketBtn) {
+      this.addToBasketBtn.addEventListener("click", this.addDeliveryToBasket);
+      this.updateAddToBasketButton(this.getDisplayedDeliveryPrice());
+    }
   };
 
   recalculateAddress = () => {

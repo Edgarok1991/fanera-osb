@@ -423,6 +423,11 @@
 							this.bindTotalEvents(totalNodes[i]);
 						}
 					}
+
+					if (typeof checkMinPrice === 'function')
+					{
+						checkMinPrice();
+					}
 				}
 			}
 

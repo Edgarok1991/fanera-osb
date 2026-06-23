@@ -1,3 +1,4 @@
+<?ob_start();?>
 <div class="megadrop">
     <div class="wrp maxwidth-theme">
         <div class="closebtn">
@@ -146,3 +147,4 @@
         </div>
     </div>
 </div>
+<?echo str_replace('https://fanera-osb.ru', '', ob_get_clean());?>

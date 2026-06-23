@@ -7,6 +7,11 @@ use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\Page\Asset;
 use Corsik\YaDelivery\Helper;
 
+require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/php_interface/include/basket_delivery_prefill.php';
+$basketDeliveryPrefill = faneraGetBasketDeliveryPrefill();
+$prefillWeightKg = (float)($basketDeliveryPrefill['weightKg'] ?? 0);
+$prefillPrice = (float)($basketDeliveryPrefill['price'] ?? 0);
+
 /**
  * @var array $arParams
  * @var array $arResult
@@ -60,14 +65,14 @@ $isYandexPrompts = $typePrompts === 'yandex';
                             <?= Loc::getMessage('CORSIK_YADELIVERY_MAP_DELIVERY_ORDER_PRICE') ?>
                         </label>
                         <input type="number" class="form-control" id="corsik_yaDeliveryMap__orderPrice"
-                               placeholder="0">
+                               placeholder="0"<?= $prefillPrice > 0 ? ' value="' . (int)$prefillPrice . '"' : '' ?>>
                     </div>
                     <div class="corsik_yaDeliveryMap__inputGroup">
                         <label for="corsik_yaDeliveryMap__orderWeight">
                             <?= Loc::getMessage('CORSIK_YADELIVERY_MAP_DELIVERY_ORDER_WEIGHT') ?>, кг.
                         </label>
                         <input type="number" class="form-control" id="corsik_yaDeliveryMap__orderWeight"
-                               placeholder="0">
+                               placeholder="0"<?= $prefillWeightKg > 0 ? ' value="' . htmlspecialchars((string)$prefillWeightKg) . '"' : '' ?>>
                     </div>
                 <!--
                     Пример расчета заказа весом до 500 кг
@@ -148,14 +153,22 @@ $isYandexPrompts = $typePrompts === 'yandex';
             </div>
         </div>
         <div class="corsik_yaDeliveryMap__coastBlock">
-            <p class="corsik_yaDelivery__total">
-                 <span class="corsik_yaDelivery__total__price">
-                     <?= max($arParams['START_PRICE'], 0) ?>
-                 </span>
-                <span class="corsik_yaDelivery__total__currency">
-                    <?= Loc::getMessage('CORSIK_YADELIVERY_MAP_DELIVERY_CURRENCY') ?>
-                </span>
-            </p>
+            <div class="corsik_yaDeliveryMap__coastBlock__header">
+                <p class="corsik_yaDelivery__total">
+                     <span class="corsik_yaDelivery__total__price">
+                         <?= max($arParams['START_PRICE'], 0) ?>
+                     </span>
+                    <span class="corsik_yaDelivery__total__currency">
+                        <?= Loc::getMessage('CORSIK_YADELIVERY_MAP_DELIVERY_CURRENCY') ?>
+                    </span>
+                </p>
+                <button type="button"
+                        class="btn btn-default corsik_yaDeliveryMap__addToBasket"
+                        id="corsik_yaDeliveryMap__addToBasket"
+                        disabled>
+                    В корзину
+                </button>
+            </div>
             <p class="corsik_yaDelivery__route" style="display:none">
                 <span class="corsik_yaDelivery__route__value">0</span>
                 <span class="corsik_yaDelivery__route__unit">
@@ -189,8 +202,9 @@ $jsData = CUtil::PhpToJSObject([
         'addZonePrice' => $arParams['ADD_ZONE_PRICE'],
     ],
     'TOTAL' => [
-        'ORDER_TOTAL_PRICE' => 0,
-        'ORDER_WEIGHT' => 0,
+        'ORDER_TOTAL_PRICE' => $prefillPrice > 0 ? $prefillPrice : 0,
+        'ORDER_WEIGHT' => $prefillWeightKg > 0 ? $prefillWeightKg : 0,
+        'SHEETS_COUNT' => (float)($basketDeliveryPrefill['sheetsCount'] ?? 0),
     ]
 ]);
 

@@ -25380,6 +25380,25 @@ body #basket-root .basket-item-label-ring {
   padding-left: 15px;
   text-align: right;
 }
+#basket-root .basket-checkout-container .basket-checkout-block-btn {
+  white-space: normal;
+}
+#basket-root .basket-checkout-container .basket-checkout-block-btn .basket-btn-checkout,
+#basket-root .basket-checkout-container .basket-checkout-block-btn .oneclickbuy,
+#basket-root .basket-checkout-container .basket-checkout-block-btn .raspil_order {
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 8px;
+}
+#basket-root .basket-checkout-container .basket-checkout-block-btn .basket-btn-checkout {
+  margin-left: 0;
+}
+#basket-root .basket-checkout-container .basket-checkout-block-btn .raspil_order.fast_order {
+  color: #fff !important;
+  text-decoration: none;
+  min-width: 132px;
+  text-align: center;
+}
 #basket-root .basket-checkout-section .btn-default:active,
 #basket-root .basket-checkout-section .btn-default:focus {
   color: #fff !important;

@@ -16,56 +16,56 @@ $aMenuLinks = Array(
 	),
 	Array(
 		"Фанера", 
-		"https://fanera-osb.ru/fanera/", 
+		"/fanera/", 
 		Array(), 
 		Array("PICTURE"=>"Array"), 
 		"" 
 	),
 	Array(
 		"OSB", 
-		"https://fanera-osb.ru/osb/", 
+		"/osb/", 
 		Array(), 
 		Array("PICTURE"=>"Array"), 
 		"" 
 	),
 	Array(
 		"ЦСП", 
-		"https://fanera-osb.ru/csp-cementno-struzhechnaya-plita/", 
+		"/csp-cementno-struzhechnaya-plita/", 
 		Array(), 
 		Array("PICTURE"=>"Array"), 
 		"" 
 	),
 	Array(
 		"Оргалит", 
-		"https://fanera-osb.ru/dvp-orgalit/", 
+		"/dvp-orgalit/", 
 		Array(), 
 		Array("PICTURE"=>"Array"), 
 		"" 
 	),
 	Array(
 		"Распил", 
-		"https://fanera-osb.ru/raspil/", 
+		"/raspil/", 
 		Array(), 
 		Array("PICTURE"=>"Array"), 
 		"" 
 	),
 	Array(
 		"Новинки", 
-		"https://fanera-osb.ru/novinki/", 
+		"/novinki/", 
 		Array(), 
 		Array("PICTURE"=>"Array"), 
 		"" 
 	),
 	Array(
 		"Распродажа", 
-		"https://fanera-osb.ru/sales/", 
+		"/sales/", 
 		Array(), 
 		Array("PICTURE"=>"Array"), 
 		"" 
 	),
 	Array(
 		"Контакты", 
-		"https://fanera-osb.ru/contacts/", 
+		"/contacts/", 
 		Array(), 
 		Array("ONLY_MOBILE"=>"Y"), 
 		"" 

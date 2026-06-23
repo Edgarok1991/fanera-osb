@@ -393,6 +393,83 @@ foreach ($this->basketItems as $row)
 		$rowData['LABEL_VALUES'] = $labels;
 	}
 
+	$isRaspilService = false;
+	$isDeliveryService = false;
+	$raspilParentBasketId = 0;
+	$raspilThickness = 0;
+	$raspilCalcMode = '';
+	if (!empty($row['PROPS']) && is_array($row['PROPS']))
+	{
+		foreach ($row['PROPS'] as $prop)
+		{
+			$propCode = isset($prop['CODE']) ? (string)$prop['CODE'] : '';
+			$propValue = isset($prop['~VALUE']) ? (string)$prop['~VALUE'] : (string)($prop['VALUE'] ?? '');
+
+			if ($propCode === 'DELIVERY_SERVICE' && strtoupper($propValue) === 'Y')
+			{
+				$isDeliveryService = true;
+			}
+
+			if ($propCode === 'RASPIL_SERVICE' && strtoupper($propValue) === 'Y')
+			{
+				$isRaspilService = true;
+			}
+
+			if ($propCode === 'RASPIL_PARENT_BASKET_ID')
+			{
+				$raspilParentBasketId = (int)$propValue;
+				if ($raspilParentBasketId > 0)
+				{
+					$isRaspilService = true;
+				}
+			}
+
+			if ($propCode === 'RASPIL_THICKNESS')
+			{
+				$raspilThickness = (int)$propValue;
+			}
+
+			if ($propCode === 'RASPIL_CALC_MODE')
+			{
+				$raspilCalcMode = strtolower(trim($propValue));
+			}
+		}
+	}
+
+	if (!$isRaspilService && !empty($rowData['NAME']))
+	{
+		$isRaspilService = (bool)preg_match('/^распил/ui', trim(strip_tags($rowData['NAME'])));
+	}
+
+	if (!$isDeliveryService && !empty($rowData['NAME']))
+	{
+		$isDeliveryService = (bool)preg_match('/^доставка/ui', trim(strip_tags($rowData['NAME'])));
+	}
+
+	if ($isRaspilService && $raspilCalcMode === '')
+	{
+		if (preg_match('/индивидуальным/ui', $rowData['NAME']))
+		{
+			$raspilCalcMode = 'individual';
+		}
+		elseif (preg_match('/одинаковым/ui', $rowData['NAME']))
+		{
+			$raspilCalcMode = 'fragments';
+		}
+	}
+
+	$rowData['IS_RASPIL_SERVICE'] = $isRaspilService;
+	$rowData['IS_DELIVERY_SERVICE'] = $isDeliveryService;
+	$rowData['SHOW_RASPIL_LINK'] = !$isRaspilService && !$isDeliveryService;
+	$rowData['SHOW_CUTTING_LINK'] = false;
+	if ($isDeliveryService)
+	{
+		$rowData['DETAIL_PAGE_URL'] = '';
+	}
+	$rowData['RASPIL_PARENT_BASKET_ID'] = $raspilParentBasketId;
+	$rowData['RASPIL_THICKNESS'] = $raspilThickness;
+	$rowData['RASPIL_CALC_MODE'] = $raspilCalcMode;
+
 	$result['BASKET_ITEM_RENDER_DATA'][] = $rowData;
 }
 
