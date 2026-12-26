@@ -341,7 +341,9 @@ if (!empty($arParams['LABEL_PROP_POSITION']))
 						<a href="/dostavka-i-oplata/" class="basket-item-delivery-link">
 							<?=Loc::getMessage('SBB_DELIVERY')?>
 						</a>
-						<a href="/cutt-calc/" class="basket-item-raspil-link">
+						<a href="/cutt-calc/" class="basket-item-raspil-link"
+							data-blank-number="{{RASPIL_BLANK_NUMBER}}"
+							data-order-number="{{PROVISIONAL_ORDER_NUMBER}}">
 							<?=Loc::getMessage('SBB_RASPIL')?>
 						</a>
 					</div>

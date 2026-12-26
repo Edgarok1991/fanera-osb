@@ -36,6 +36,8 @@ if (!$state['found']) {
     'status' => 'ok',
     'parts' => [],
     'productName' => $state['productName'] ?? '',
+    'materialSectionId' => (int)($state['materialSectionId'] ?? 0),
+    'materialSortEnumId' => (int)($state['materialSortEnumId'] ?? 0),
   ]);
   die();
 }
@@ -49,5 +51,7 @@ echo Json::encode([
   'calcMode' => (string)($state['calcMode'] ?? ''),
   'fragmentVariant' => (string)($state['fragmentVariant'] ?? ''),
   'productName' => (string)($state['productName'] ?? ''),
+  'materialSectionId' => (int)($state['materialSectionId'] ?? 0),
+  'materialSortEnumId' => (int)($state['materialSortEnumId'] ?? 0),
 ]);
 die();

@@ -29,6 +29,13 @@ use Bitrix\Main\Localization\Loc;
 		}
 		?>
 		<div class="basket-checkout-section">
+			{{#SHOW_PROVISIONAL_ORDER_NUMBER}}
+			<div class="basket-checkout-block" style="margin-bottom:10px;">
+				<div class="basket-checkout-block-total-title">
+					Номер заказа: <strong>{{PROVISIONAL_ORDER_NUMBER}}</strong>
+				</div>
+			</div>
+			{{/SHOW_PROVISIONAL_ORDER_NUMBER}}
 			<div class="basket-checkout-section-inner">
 				<div class="basket-checkout-block basket-checkout-block-total">
 					<div class="basket-checkout-block-total-inner">

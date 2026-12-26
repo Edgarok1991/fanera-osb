@@ -240,10 +240,26 @@ $basket2->save();
 				}
 			}
 		}
-		if ($successfulAdd)
-			$addResult = array('STATUS' => 'OK', 'MESSAGE' => 'CATALOG_SUCCESSFUL_ADD_TO_BASKET', 'MESSAGE_EXT' => $strErrorExt);
-		else
+		if ($successfulAdd) {
+			$orderNumber = 0;
+			if (function_exists('faneraOrderNumberEnsureOnce')) {
+				// Same reservation as raspil-tab calculate — never a second number.
+				$orderNumber = (int)faneraOrderNumberEnsureOnce('basket');
+			} elseif (function_exists('faneraOrderNumberEnsure')) {
+				$orderNumber = (int)faneraOrderNumberEnsure();
+				if (function_exists('faneraOrderNumberMarkBasketActive')) {
+					faneraOrderNumberMarkBasketActive();
+				}
+			}
+			$addResult = array(
+				'STATUS' => 'OK',
+				'MESSAGE' => 'CATALOG_SUCCESSFUL_ADD_TO_BASKET',
+				'MESSAGE_EXT' => $strErrorExt,
+				'ORDER_NUMBER' => $orderNumber > 0 ? (string)$orderNumber : '',
+			);
+		} else {
 			$addResult = array('STATUS' => 'ERROR', 'MESSAGE' => $strError, 'MESSAGE_EXT' => $strErrorExt);
+		}
 
 		if(class_exists('\Bitrix\Main\Web\Json'))
 		{

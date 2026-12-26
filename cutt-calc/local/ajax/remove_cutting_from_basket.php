@@ -6,6 +6,7 @@ define('NO_AGENT_CHECK', true);
 define('DisableEventsCheck', true);
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
+require __DIR__ . '/basket_cutting_helpers.php';
 
 use Bitrix\Main\Loader;
 use Bitrix\Main\Web\Json;
@@ -139,6 +140,10 @@ while ($arBasket = $dbBasketItems->Fetch()) {
 
   if (isset($_SESSION['local']['raspil_info'][$productId]) && is_array($_SESSION['local']['raspil_info'][$productId])) {
     unset($_SESSION['local']['raspil_info'][$productId]);
+  }
+
+  if (function_exists('faneraCuttingClearLayoutPartsSession')) {
+    faneraCuttingClearLayoutPartsSession($parentBasketId);
   }
 
   if (CSaleBasket::Delete($currentBasketId)) {

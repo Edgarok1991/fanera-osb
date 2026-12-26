@@ -165,12 +165,54 @@ if ($calcMode === 'individual') {
 
 $fUserId = (int)CSaleBasket::GetBasketUserID();
 $parentBasketName = '';
+$replacedParentBasketId = 0;
 
 $isRaspilCatalogProduct = static function (int $productId): bool {
   if ($productId <= 0) {
     return false;
   }
   return (int)CIBlockElement::GetIBlockByID($productId) === 29;
+};
+
+$cleanupLinkedRaspilServices = static function (int $targetParentBasketId) use ($fUserId): void {
+  if ($targetParentBasketId <= 0) {
+    return;
+  }
+
+  $dbBasketItems = CSaleBasket::GetList(
+    [],
+    [
+      'FUSER_ID' => $fUserId,
+      'LID' => SITE_ID,
+      'ORDER_ID' => 'NULL',
+    ],
+    false,
+    false,
+    ['ID', 'PRODUCT_ID']
+  );
+
+  while ($basketItem = $dbBasketItems->Fetch()) {
+    $currentBasketId = (int)($basketItem['ID'] ?? 0);
+    if ($currentBasketId <= 0) {
+      continue;
+    }
+
+    $linkedParentId = (int)faneraCuttingGetBasketPropValue($currentBasketId, 'RASPIL_PARENT_BASKET_ID');
+    if ($linkedParentId !== $targetParentBasketId) {
+      continue;
+    }
+
+    if (faneraCuttingGetBasketPropValue($currentBasketId, 'RASPIL_SERVICE') !== 'Y') {
+      continue;
+    }
+
+    $serviceProductId = (int)($basketItem['PRODUCT_ID'] ?? 0);
+    if ($serviceProductId > 0 && isset($_SESSION['local']['raspil_info'][$serviceProductId])) {
+      unset($_SESSION['local']['raspil_info'][$serviceProductId]);
+    }
+
+    CSaleBasket::Delete($currentBasketId);
+  }
 };
 
 $parentBasketId = 0;
@@ -189,8 +231,37 @@ if ($source === 'basket' && $basketItemId > 0) {
   )->Fetch();
 
   if ($parentBasketItem && !$isRaspilCatalogProduct((int)$parentBasketItem['PRODUCT_ID'])) {
-    $parentBasketId = (int)$parentBasketItem['ID'];
-    $parentBasketName = trim((string)$parentBasketItem['NAME']);
+    $currentParentBasketId = (int)$parentBasketItem['ID'];
+    $currentParentProductId = (int)$parentBasketItem['PRODUCT_ID'];
+
+    if ($productId > 0 && $productId !== $currentParentProductId) {
+      if ($isRaspilCatalogProduct($productId)) {
+        echo Json::encode([
+          'status' => 'error',
+          'message' => 'Нельзя выбрать услугу распила как материал',
+        ]);
+        die();
+      }
+
+      $replaceWithSelectedProduct = faneraRaspilAddProductToBasket($productId, $sheetsCount);
+      if (!$replaceWithSelectedProduct['added']) {
+        echo Json::encode([
+          'status' => 'error',
+          'message' => $replaceWithSelectedProduct['message'] ?? 'Не удалось добавить выбранный материал в корзину',
+        ]);
+        die();
+      }
+
+      $parentBasketId = (int)$replaceWithSelectedProduct['basketItemId'];
+      $selectedProductRow = CIBlockElement::GetByID($productId)->Fetch();
+      if ($selectedProductRow && !empty($selectedProductRow['NAME'])) {
+        $parentBasketName = trim((string)$selectedProductRow['NAME']);
+      }
+      $replacedParentBasketId = $currentParentBasketId;
+    } else {
+      $parentBasketId = $currentParentBasketId;
+      $parentBasketName = trim((string)$parentBasketItem['NAME']);
+    }
   } else {
     echo Json::encode([
       'status' => 'error',
@@ -247,6 +318,9 @@ if ($parentBasketId <= 0) {
     }
   }
 }
+
+// Keep only one raspil service row per parent basket position.
+$cleanupLinkedRaspilServices($parentBasketId);
 
 if ($parentBasketId <= 0) {
   echo Json::encode([
@@ -427,14 +501,8 @@ if ($sheetWidth > 0) {
   ];
 }
 
-if (!empty($layoutParts)) {
-  $basketProps[] = [
-    'NAME' => 'Детали раскроя (JSON)',
-    'CODE' => 'RASPIL_LAYOUT_PARTS_JSON',
-    'VALUE' => Json::encode($layoutParts, JSON_UNESCAPED_UNICODE),
-    'SORT' => 195,
-  ];
-}
+// Full layout JSON is stored after add via chunked props + session
+// (b_sale_basket_props.VALUE is varchar(255) and truncates long JSON).
 
 $rewriteFields = [
   'NAME' => $serviceName,
@@ -496,6 +564,47 @@ if ($parentBasketId > 0 && $sheetsCount > 0) {
   faneraCuttingUpdateParentBasketQuantity($parentBasketId, $sheetsCount);
 }
 
+if ($parentBasketId > 0 && !empty($layoutParts)) {
+  faneraCuttingPersistLayoutParts($parentBasketId, (int)$addedBasketId, $layoutParts);
+} elseif ($parentBasketId > 0 && !empty($individualParts)) {
+  // Fallback: individual payload still restores a usable parts list.
+  $fallbackParts = [];
+  foreach ($individualParts as $partRow) {
+    if (!is_array($partRow)) {
+      continue;
+    }
+    $fallbackParts[] = [
+      'id' => isset($partRow['id']) ? (int)$partRow['id'] : null,
+      'length' => (int)round($toPositiveNumber($partRow['length'] ?? 0)),
+      'width' => (int)round($toPositiveNumber($partRow['width'] ?? 0)),
+      'quantity' => max(1, (int)floor($toPositiveNumber($partRow['quantity'] ?? 1))),
+      'label' => trim((string)($partRow['label'] ?? '')),
+      'canRotate' => !isset($partRow['canRotate']) || (bool)$partRow['canRotate'],
+      'sourceType' => 'individual',
+    ];
+  }
+  $fallbackParts = array_values(array_filter($fallbackParts, static function ($row) {
+    return ($row['length'] ?? 0) > 0 && ($row['width'] ?? 0) > 0;
+  }));
+  if ($fallbackParts) {
+    faneraCuttingPersistLayoutParts($parentBasketId, (int)$addedBasketId, $fallbackParts);
+  }
+}
+
+if ($replacedParentBasketId > 0 && $replacedParentBasketId !== $parentBasketId) {
+  $cleanupLinkedRaspilServices($replacedParentBasketId);
+  CSaleBasket::Delete($replacedParentBasketId);
+}
+
+$orderNumber = 0;
+$blankNumber = 0;
+require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/php_interface/include/provisional_order_number.php';
+if (function_exists('faneraOrderNumberEnsureOnce')) {
+  // Reuse number if it was already issued on the raspil tab (or earlier basket add).
+  $orderNumber = (int)faneraOrderNumberEnsureOnce('basket');
+  $blankNumber = (int)faneraOrderNumberGetBlankForBasketItem((int)$parentBasketId);
+}
+
 echo Json::encode([
   'status' => 'ok',
   'message' => 'Распил добавлен в корзину',
@@ -503,5 +612,7 @@ echo Json::encode([
   'parentBasketId' => $parentBasketId,
   'productBasketId' => $parentBasketId,
   'productId' => $productId > 0 ? $productId : null,
+  'orderNumber' => $orderNumber > 0 ? (string)$orderNumber : '',
+  'blankNumber' => $blankNumber > 0 ? (string)$blankNumber : '',
 ]);
 die();

@@ -1,8 +1,8 @@
 <?php
 
-/* ------���������� ������ � ������ ������ � ������------ */
+require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/php_interface/include/provisional_order_number.php';
 
-//-- ���������� ����������� �������
+AddEventHandler('sale', 'OnBeforeOrderAccountNumberSet', 'faneraOnBeforeOrderAccountNumberSet');
 
 AddEventHandler("sale", "OnOrderNewSendEmail", "bxModifySaleMails");
 
@@ -582,6 +582,18 @@ function clearSessionSawedOnBasketDelete(\Bitrix\Sale\BasketItem $basketItem)
 			unset($_SESSION["local"]["raspil_info"][$linkedProductId]);
 			CSaleBasket::Delete($linkedBasketId);
 		}
+	}
+
+	// After the item is actually removed, burn the reserved number if the cart is empty.
+	if (function_exists('faneraOrderNumberMaybeBurnIfBasketEmpty')) {
+		AddEventHandler('main', 'OnAfterEpilog', static function () {
+			static $done = false;
+			if ($done) {
+				return;
+			}
+			$done = true;
+			faneraOrderNumberMaybeBurnIfBasketEmpty();
+		});
 	}
 	
 	// Возвращаем успешный результат

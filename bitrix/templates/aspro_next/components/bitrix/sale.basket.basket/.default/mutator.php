@@ -11,10 +11,18 @@ use Bitrix\Sale\PriceMaths;
  * @var array $result
  */
 
+require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/php_interface/include/provisional_order_number.php';
+
 $mobileColumns = isset($this->arParams['COLUMNS_LIST_MOBILE'])
 	? $this->arParams['COLUMNS_LIST_MOBILE']
 	: $this->arParams['COLUMNS_LIST'];
 $mobileColumns = array_fill_keys($mobileColumns, true);
+
+$faneraOrderNumber = (int)faneraOrderNumberSessionGet();
+if ($faneraOrderNumber <= 0) {
+	$faneraOrderNumber = (int)faneraOrderNumberFindReserved(faneraOrderNumberFuserId());
+}
+$faneraBlankMap = faneraOrderNumberGetBlankMap();
 
 $result['BASKET_ITEM_RENDER_DATA'] = array();
 
@@ -469,6 +477,10 @@ foreach ($this->basketItems as $row)
 	$rowData['RASPIL_PARENT_BASKET_ID'] = $raspilParentBasketId;
 	$rowData['RASPIL_THICKNESS'] = $raspilThickness;
 	$rowData['RASPIL_CALC_MODE'] = $raspilCalcMode;
+	$rowData['PROVISIONAL_ORDER_NUMBER'] = $faneraOrderNumber > 0 ? (string)$faneraOrderNumber : '';
+	$blankForRow = (int)($faneraBlankMap[(int)$row['ID']] ?? 0);
+	$rowData['RASPIL_BLANK_NUMBER'] = $blankForRow > 0 ? (string)$blankForRow : '';
+	$rowData['SHOW_RASPIL_BLANK_NUMBER'] = $blankForRow > 0 && !$isRaspilService && !$isDeliveryService;
 
 	$result['BASKET_ITEM_RENDER_DATA'][] = $rowData;
 }
@@ -517,6 +529,14 @@ if ($this->hideCoupon !== 'Y' && !empty($result['COUPON_LIST']))
 			$coupon['CLASS'] = 'danger';
 		}
 	}
+}
+
+if ($faneraOrderNumber > 0) {
+	$totalData['PROVISIONAL_ORDER_NUMBER'] = (string)$faneraOrderNumber;
+	$totalData['SHOW_PROVISIONAL_ORDER_NUMBER'] = true;
+} else {
+	$totalData['PROVISIONAL_ORDER_NUMBER'] = '';
+	$totalData['SHOW_PROVISIONAL_ORDER_NUMBER'] = false;
 }
 
 $result['TOTAL_RENDER_DATA'] = $totalData;

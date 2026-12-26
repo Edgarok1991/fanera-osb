@@ -8061,6 +8061,21 @@ if(!funcDefined('basketActions')){
 					query.push('productName=' + encodeURIComponent(productName));
 				}
 
+				var orderNumber = $.trim($trigger && $trigger.length ? ($trigger.attr('data-order-number') || '') : '');
+				var blankNumber = $.trim($trigger && $trigger.length ? ($trigger.attr('data-blank-number') || '') : '');
+				if(!orderNumber){
+					orderNumber = $.trim($productRow.find('[data-order-number]').first().attr('data-order-number') || '');
+				}
+				if(!blankNumber){
+					blankNumber = $.trim($productRow.find('[data-blank-number]').first().attr('data-blank-number') || '');
+				}
+				if(orderNumber){
+					query.push('orderNumber=' + encodeURIComponent(orderNumber));
+				}
+				if(blankNumber){
+					query.push('blankNumber=' + encodeURIComponent(blankNumber));
+				}
+
 				return '/cutt-calc/' + (query.length ? '?' + query.join('&') : '');
 			};
 
