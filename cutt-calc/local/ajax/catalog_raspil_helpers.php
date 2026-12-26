@@ -8,11 +8,15 @@ const RASPIL_DVP_SECTION_ID = 208;
 const RASPIL_BAKELITE_SECTION_ID = 209;
 const RASPIL_FK_SECTION_ID = 211;
 const RASPIL_FSF_SECTION_ID = 250;
+const RASPIL_FSF_BIRCH_SECTION_ID = 220;
+const RASPIL_FSF_CONIFER_SECTION_ID = 229;
 const RASPIL_LAMINATED_SECTION_ID = 210;
+const RASPIL_HPL_SECTION_ID = 258;
 
 const FANERA_PROP_SORT = 'SORT_FANERY';
 const FANERA_PROP_FORMAT = 'FORMAT_FANERY';
 const FANERA_PROP_THICKNESS = 'TOLSHCHINA_FANERY';
+const FANERA_PROP_COLOR = 'TSVET';
 
 if (!function_exists('faneraRaspilSectionBelongsTo')) {
   function faneraRaspilSectionBelongsTo(int $sectionId, int $rootSectionId): bool
@@ -97,6 +101,19 @@ if (!function_exists('faneraRaspilGetCategoryConfig')) {
           'formatProperty' => FANERA_PROP_FORMAT,
           'thicknessProperty' => FANERA_PROP_THICKNESS,
           'sortLabel' => 'Вид',
+          'requiresSort' => true,
+          'priceUnit' => 'лист',
+        ];
+      }
+
+      // HPL plywood is sold by color; grade is unused ("не указан").
+      if (faneraRaspilSectionBelongsTo($sectionId, RASPIL_HPL_SECTION_ID)) {
+        return $cache[$sectionId] = [
+          'materialType' => 'fanera',
+          'sortProperty' => FANERA_PROP_COLOR,
+          'formatProperty' => FANERA_PROP_FORMAT,
+          'thicknessProperty' => FANERA_PROP_THICKNESS,
+          'sortLabel' => 'Цвет',
           'requiresSort' => true,
           'priceUnit' => 'лист',
         ];
@@ -403,6 +420,40 @@ if (!function_exists('faneraRaspilGetCategories')) {
       $sectionId = (int)$section['ID'];
       if ($sectionId <= 0) {
         continue;
+      }
+
+      // Catalog splits FSF into birch and conifer; expose those as calculator categories.
+      if ($sectionId === RASPIL_FSF_SECTION_ID) {
+        $rsFsfChildren = CIBlockSection::GetList(
+          ['SORT' => 'ASC', 'NAME' => 'ASC'],
+          [
+            'IBLOCK_ID' => FANERA_CATALOG_IBLOCK_ID,
+            'SECTION_ID' => $sectionId,
+            'ACTIVE' => 'Y',
+            'GLOBAL_ACTIVE' => 'Y',
+          ],
+          false,
+          ['ID', 'NAME', 'CODE']
+        );
+
+        $fsfChildrenAdded = 0;
+        while ($child = $rsFsfChildren->Fetch()) {
+          $childId = (int)$child['ID'];
+          if ($childId <= 0) {
+            continue;
+          }
+
+          $categories[] = faneraRaspilAppendCategoryMeta([
+            'id' => $childId,
+            'code' => (string)($child['CODE'] ?? ''),
+            'name' => trim((string)($child['NAME'] ?? '')),
+          ]);
+          $fsfChildrenAdded++;
+        }
+
+        if ($fsfChildrenAdded > 0) {
+          continue;
+        }
       }
 
       $categories[] = faneraRaspilAppendCategoryMeta([
@@ -1335,7 +1386,7 @@ if (!function_exists('faneraRaspilGetCatalogTree')) {
   function faneraRaspilGetCatalogTree(): array
   {
     $cacheTtl = 86400;
-    $cacheId = 'raspil_catalog_tree_v5';
+    $cacheId = 'raspil_catalog_tree_v6';
     $cacheDir = '/cutt_calc/raspil_catalog';
 
     if (class_exists('\Bitrix\Main\Data\Cache') && class_exists('\Bitrix\Main\Application')) {

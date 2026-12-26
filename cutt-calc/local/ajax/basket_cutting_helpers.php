@@ -346,6 +346,14 @@ if (!function_exists('faneraCuttingResolveCategorySectionId')) {
       return (int)RASPIL_DVP_SECTION_ID;
     }
 
+    if (defined('RASPIL_FSF_BIRCH_SECTION_ID') && faneraRaspilSectionBelongsTo($sectionId, (int)RASPIL_FSF_BIRCH_SECTION_ID)) {
+      return (int)RASPIL_FSF_BIRCH_SECTION_ID;
+    }
+
+    if (defined('RASPIL_FSF_CONIFER_SECTION_ID') && faneraRaspilSectionBelongsTo($sectionId, (int)RASPIL_FSF_CONIFER_SECTION_ID)) {
+      return (int)RASPIL_FSF_CONIFER_SECTION_ID;
+    }
+
     if (!defined('FANERA_ROOT_SECTION_ID') || !faneraRaspilSectionBelongsTo($sectionId, (int)FANERA_ROOT_SECTION_ID)) {
       return 0;
     }
